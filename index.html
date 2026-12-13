@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>OpenAA · 美国华人生活入口 | 华人导航、DMV、找工作、二手</title>
+  <meta name="description" content="OpenAA 为在美华人提供一站式中文导航与实用服务：DMV/移民/找工作/168招聘/二手市场/银行/生活资讯。覆盖纽约、洛杉矶、旧金山等城市，帮助在美华人快速获取本地服务与信息。" />
+  <meta name="keywords" content="美国华人, 美华人, meihuaren, 华人OpenAA, 美国华人168, 华人导航, DMV, 移民服务, 找工作, 168招聘, 二手市场, 华人资讯, 在美生活, 华人社区" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OpenAA" />
+  <meta property="og:title" content="OpenAA · 美国华人生活入口" />
+  <meta property="og:description" content="搜索网络，也搜索华人生活。连接美国华人生活服务、DMV、实用工具、旅游攻略与本地资讯。" />
+  <meta property="og:url" content="https://go.openaa.com/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:image" content="https://go.openaa.com/logo.png" />
+  <meta property="og:image:alt" content="OpenAA 美国华人生活入口" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="OpenAA · 美国华人生活入口" />
+  <meta name="twitter:description" content="搜索网络，也搜索华人生活。连接美国华人生活服务、DMV、实用工具、旅游攻略与本地资讯。" />
+  <meta name="twitter:image" content="https://go.openaa.com/logo.png" />
+  <link rel="icon" href="https://go.openaa.com/favicon.ico" sizes="any" />
+  <link rel="shortcut icon" href="https://go.openaa.com/favicon.ico" />
+  <link rel="apple-touch-icon" href="https://go.openaa.com/logo.png" />
+  
+  <style>
+    :root{--bg:#fff;--text:#202124;--muted:#70757a;--line:#dfe1e5;--soft:#f1f3f4;--brand:#1a73e8;--shadow:0 1px 6px rgba(32,33,36,.22);--content-width:1040px}
+    *{box-sizing:border-box}html,body{width:100%;min-height:100%;margin:0}body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}button,input,select{font:inherit}a{color:inherit;text-decoration:none}
+    
+    .page{width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(48px,8vh,92px) 28px 44px}.main{width:min(100%,var(--content-width));text-align:center}.search-wrap,.engine-tabs{width:min(100%,820px);margin-left:auto;margin-right:auto}.brand{margin:0;display:inline-flex;align-items:center;justify-content:center;gap:12px;line-height:1;user-select:none}.brand-logo{width:clamp(56px,5vw,72px);height:clamp(56px,5vw,72px);display:block;object-fit:contain;border-radius:50%}.brand-name{font-family:var(--brand-display-font,Arial,sans-serif);font-size:clamp(50px,5vw,72px);font-weight:var(--brand-display-weight,700);font-style:var(--brand-display-style,normal);letter-spacing:var(--brand-display-spacing,-2.4px);cursor:pointer;-webkit-tap-highlight-color:transparent}.brand-name:active{opacity:.85}.brand-name:focus-visible{outline:2px solid #1a73e8;outline-offset:5px}.brand-name.easter-egg-active{animation:openaa-easter-egg .7s ease-in-out 4;filter:drop-shadow(0 0 8px rgba(26,115,232,.28))}@keyframes openaa-easter-egg{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}.brand-open{color:#1769ff}.brand-aa{color:#202124}.tagline{margin:12px 0 28px;color:var(--muted);font-size:14px;letter-spacing:.2px;cursor:pointer;display:table;margin-left:auto;margin-right:auto;padding:3px 8px;border-radius:6px;-webkit-tap-highlight-color:transparent;transition:color .15s ease}.tagline:hover{color:#3c4043}.tagline:focus-visible{outline:2px solid #1a73e8;outline-offset:3px}.tagline:active{background:transparent}
+    .search-wrap{position:relative;width:100%}.search-box{width:100%;min-height:56px;display:grid;grid-template-columns:auto minmax(0,1fr) 44px;align-items:center;border:1px solid var(--line);border-radius:28px;background:#fff;transition:border-color .18s ease,box-shadow .18s ease}.search-box:hover,.search-box:focus-within{border-color:transparent;box-shadow:var(--shadow)}.engine-select-wrap{position:relative;display:flex;align-items:center;height:100%;margin-left:9px;padding-right:5px}.engine-select{height:34px;max-width:106px;padding:0 27px 0 10px;border:0;border-radius:17px;outline:none;background:transparent;color:#3c4043;font-size:13px;cursor:pointer;appearance:none;-webkit-appearance:none}.engine-select:hover,.engine-select:focus{background:var(--soft)}.select-arrow{position:absolute;right:13px;width:7px;height:7px;border-right:1.5px solid #5f6368;border-bottom:1.5px solid #5f6368;transform:rotate(45deg) translateY(-2px);pointer-events:none}.search-input{width:100%;min-width:0;height:54px;padding:0 8px;border:0;outline:none;background:transparent;color:var(--text);font-size:17px}.search-input::placeholder{color:#9aa0a6}.search-button{width:46px;height:46px;display:grid;place-items:center;margin-right:4px;padding:0;border:0;border-radius:50%;background:transparent;color:#5f6368;cursor:pointer}.search-button:hover,.search-button:focus-visible{background:var(--soft);outline:none}.search-button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+    .engine-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 10px;margin-top:15px}.engine-tab{padding:5px 7px;border:0;border-radius:13px;background:transparent;color:var(--muted);font-size:13px;cursor:pointer}.engine-tab:hover{background:var(--soft);color:var(--text)}.engine-tab[aria-pressed="true"]{color:var(--brand);font-weight:600}
+    .shortcuts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px;margin-top:42px}.shortcuts:not(.is-expanded){row-gap:0}.shortcut[hidden]{display:none!important}.shortcut-more{border:0;background:transparent;font:inherit;cursor:pointer}.shortcut-more .shortcut-label{display:flex;align-items:center;justify-content:center;gap:5px}.shortcut-more .more-chevron{width:12px;height:12px;flex:none;transition:transform .18s ease}.shortcuts.is-expanded .shortcut-more .more-chevron{transform:rotate(180deg)}.shortcut{min-width:0;display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 8px 12px;border-radius:12px;color:#3c4043;font-size:13px;-webkit-tap-highlight-color:transparent}.shortcut:hover,.shortcut:focus,.shortcut:focus-visible,.shortcut:active{background:transparent;outline:none}.shortcut-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:#5f6368}.shortcut-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.shortcut-label{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.noscript{max-width:640px;margin:10px auto;padding:10px 14px;border-radius:8px;background:#fff4e5;color:#8a4b08;font-size:13px}
+    .featured{width:min(100%,var(--content-width));margin-top:42px}.main{display:flex;flex-direction:column;min-height:calc(100vh - 124px);min-height:calc(100svh - 124px)}.site-row{margin-top:auto;padding-top:38px;text-align:center;font-size:13px}.site-row a{color:var(--brand)}.divider{width:min(100%,var(--content-width));margin-top:18px;border-top:1px solid var(--line)}.morelinks{width:min(100%,var(--content-width));margin-top:30px;text-align:left}.morelinks-group{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;padding:7px 0}.morelinks-label{flex:0 0 4.6em;color:var(--muted);font-size:13px;font-weight:600}.morelinks a{font-size:13.5px;color:#3c4043;padding:2px 0}.morelinks a:hover{color:var(--brand);text-decoration:underline}.featured-title{margin:0 0 16px;font-size:17px;font-weight:600;color:var(--text)}.featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:left}.featured-card{display:flex;align-items:center;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#3c4043;font-size:14px;line-height:1.55;transition:border-color .18s ease,box-shadow .18s ease}.featured-card:hover,.featured-card:focus-visible{border-color:transparent;box-shadow:var(--shadow);outline:none}
+    @media(max-width:680px){.featured{margin-top:30px}.featured-grid{grid-template-columns:1fr}.morelinks{margin-top:24px}.morelinks-label{flex-basis:100%}.site-row{padding-top:30px}}
+    @media(min-width:681px){.brand{gap:14px}.tagline{margin-top:14px;margin-bottom:32px;font-size:15px}.engine-tabs{margin-top:18px}.shortcut-label{font-size:14px}}
+    @media(max-width:680px){.page{align-items:flex-start;padding:clamp(56px,10vh,92px) 16px 26px}.brand{gap:10px}.brand-name{letter-spacing:-1.8px}.tagline{margin-top:10px;margin-bottom:24px}.search-wrap,.engine-tabs{width:100%}.shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px;margin-top:27px}.shortcut{padding:10px 4px 8px;font-size:13px}.shortcut-icon{width:48px;height:48px}.shortcut-icon svg{width:22px;height:22px}}
+    @media(max-width:390px){.page{padding-left:12px;padding-right:12px}.engine-select{max-width:92px;padding-left:8px;padding-right:23px}.search-input{font-size:15px}.engine-tabs{gap:4px 5px}.engine-tab{padding-left:6px;padding-right:6px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+    @media(max-width:680px){.page{align-items:center}.main{min-height:calc(100vh - 120px);min-height:calc(100svh - 120px)}}
+    .brand-logo-button{position:relative;border:0;background:none;padding:0;cursor:pointer;border-radius:50%;touch-action:manipulation}.brand-logo-button:focus-visible{outline:2px solid #1a73e8;outline-offset:5px}.brand-festive{position:absolute;right:-9px;top:-10px;font-size:23px;pointer-events:none}.brand-discovery{position:fixed;top:0;left:0;margin:auto;inset:0;width:min(340px,calc(100% - 32px));height:fit-content;box-sizing:border-box;border:1px solid #dfe1e5;border-radius:16px;padding:24px;text-align:center;color:#202124;background:white;box-shadow:0 12px 48px #0002;z-index:1000}.brand-discovery::backdrop{background:#0003}.brand-discovery a,.brand-discovery button{display:inline-block;margin:8px 4px;padding:9px 14px;border:1px solid #dfe1e5;border-radius:20px;background:white;color:#1a73e8;font:inherit;cursor:pointer;text-decoration:none}.brand-logo-button.egg-spin img{animation:oa-logo-spin .8s ease-in-out}@keyframes oa-logo-spin{to{transform:rotate(360deg)}}
+  </style>
+  <script>
+    (() => {
+      const families = [
+        'Arial,sans-serif','"Trebuchet MS",sans-serif','Verdana,sans-serif','Georgia,serif','"Arial Black",sans-serif','"Helvetica Neue",sans-serif',
+        '"Times New Roman",serif','"Courier New",monospace','Impact,sans-serif','Arial,sans-serif','Arial,sans-serif','Georgia,serif',
+        '"Palatino Linotype",serif','Baskerville,serif','"Arial Narrow",sans-serif','"Lucida Console",monospace',
+        'cursive','cursive','cursive','cursive','cursive','cursive','"Palatino Linotype",serif','Impact,sans-serif'
+      ];
+      const styles = [
+        [700,'normal','-2px'],[700,'normal','-1px'],[700,'normal','-2px'],[700,'normal','-1px'],[900,'normal','-2px'],[700,'normal','-2px'],
+        [700,'normal','-1px'],[700,'normal','-1px'],[700,'normal','-1px'],[400,'italic','-1px'],[700,'italic','-2px'],[700,'italic','-1px'],
+        [700,'normal','-1px'],[700,'normal','-1px'],[700,'normal','-1px'],[700,'normal','-1px'],
+        [700,'normal','0'],[700,'italic','0'],[400,'italic','0'],[400,'normal','0'],[400,'normal','0'],[400,'italic','0'],[400,'italic','0'],[700,'normal','-1px']
+      ];
+      const taglines = [
+        "发现更多可能",
+        "让每一次探索，都有收获",
+        "打开视野，连接生活",
+        "让有用的信息触手可及",
+        "生活在美国，发现更多精彩",
+        "每一天，都有新的发现",
+        "每一次发现，都值得期待",
+        "世界很大，值得多看一点",
+        "让好奇心带你发现新世界",
+        "多一点发现，多一种可能",
+        "打开视野，发现不一样的精彩",
+        "生活，总有新的惊喜",
+        "让生活，多一点便利",
+        "把生活过成自己喜欢的样子",
+        "生活的美好，藏在每一次发现里",
+        "让每一天都有新的收获",
+        "让远方不再遥远",
+        "认真生活，发现美好",
+        "生活向前，精彩不断",
+        "让日常生活多一些可能",
+        "让有价值的信息触手可及",
+        "连接你与更广阔的世界",
+        "让每一份需要，都更容易找到方向",
+        "好信息，让生活更简单",
+        "让有用的发现彼此连接",
+        "连接生活中的每一种可能",
+        "让信息更有价值，让生活更有方向",
+        "从这里，遇见更多可能",
+        "今天的发现，明天的可能",
+        "让每一步前行更有方向",
+        "眼界更开阔，生活更多彩",
+        "向前一步，发现更多",
+        "保持好奇，持续成长",
+        "让每一个想法都有新的起点",
+        "世界不断变化，可能始终存在",
+        "探索当下，遇见未来",
+        "发现不止于此",
+        "让可能发生",
+        "探索更广阔的世界",
+        "生活自有精彩",
+        "遇见更多可能",
+        "向更广阔处出发",
+        "让每一次发现都有意义",
+        "世界，因探索而不同",
+        "把有用的信息带进日常",
+        "从一个好发现开始",
+        "让寻找更简单，让生活更从容",
+        "好生活，从发现开始",
+        "多看一点，多懂一点",
+        "在熟悉之外，发现新可能"
+      ];
+      let previous=-1;
+      try{previous=Number(sessionStorage.getItem("openaa-go-brand-font-index"))}catch(_){}
+      let current=Math.floor(Math.random()*families.length);
+      if(current===previous)current=(current+1+Math.floor(Math.random()*(families.length-1)))%families.length;
+      try{const saved=localStorage.getItem("openaa-go-font-choice");if(saved!==null&&/^\d+$/.test(saved)&&Number(saved)<families.length)current=Number(saved)}catch(_){}
+      let previousTagline=-1;
+      try{previousTagline=Number(sessionStorage.getItem("openaa-go-tagline-index"))}catch(_){}
+      let currentTagline=Math.floor(Math.random()*taglines.length);
+      if(currentTagline===previousTagline)currentTagline=(currentTagline+1+Math.floor(Math.random()*(taglines.length-1)))%taglines.length;
+      function applyTagline(i){
+        currentTagline=(i+taglines.length)%taglines.length;
+        const tagline=document.getElementById("brandTagline");
+        if(tagline)tagline.textContent=taglines[currentTagline];
+        try{sessionStorage.setItem("openaa-go-tagline-index",String(currentTagline))}catch(_){}
+      }
+      function applyFont(i){
+        current=(i+families.length)%families.length;
+        const root=document.documentElement.style,style=styles[current];
+        root.setProperty("--brand-display-font",families[current]);
+        root.setProperty("--brand-display-weight",String(style[0]));
+        root.setProperty("--brand-display-style",style[1]);
+        root.setProperty("--brand-display-spacing",style[2]);
+        try{sessionStorage.setItem("openaa-go-brand-font-index",String(current))}catch(_){}
+      }
+      document.addEventListener("DOMContentLoaded",()=>{
+        const wordmark=document.getElementById("brandWordmark");
+        if(!wordmark)return;
+        let wordmarkActivations=[];
+        let lastEasterEggAt=0;
+        let easterEggTimer=0;
+        function activateWordmark(){
+          applyFont(current+1);
+          try{localStorage.setItem("openaa-go-font-choice",String(current))}catch(_){}
+          const now=Date.now();
+          wordmarkActivations=wordmarkActivations.filter(time=>now-time<=3000);
+          wordmarkActivations.push(now);
+          if(wordmarkActivations.length<5||now-lastEasterEggAt<5000)return;
+          lastEasterEggAt=now;
+          wordmarkActivations=[];
+          wordmark.classList.remove("easter-egg-active");
+          void wordmark.offsetWidth;
+          wordmark.classList.add("easter-egg-active");
+          const logo=document.getElementById("brandExplore");if(logo){logo.classList.remove("egg-spin");void logo.offsetWidth;logo.classList.add("egg-spin");setTimeout(()=>logo.classList.remove("egg-spin"),900);}
+          const tagline=document.getElementById("brandTagline");
+          if(tagline){
+            const previousText=tagline.textContent;
+            tagline.textContent="探索更多，让生活更简单。";
+            if(easterEggTimer)clearTimeout(easterEggTimer);
+            easterEggTimer=setTimeout(()=>{
+              tagline.textContent=taglines[currentTagline];
+              wordmark.classList.remove("easter-egg-active");
+              easterEggTimer=0;
+            },5000);
+          }else{
+            setTimeout(()=>wordmark.classList.remove("easter-egg-active"),2800);
+          }
+        }
+        wordmark.addEventListener("click",activateWordmark);
+        wordmark.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activateWordmark()}});
+        const tagline=document.getElementById("brandTagline");
+        if(tagline){
+          tagline.addEventListener("click",()=>applyTagline(currentTagline+1));
+          tagline.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();applyTagline(currentTagline+1)}});
+          applyTagline(currentTagline);
+          const h=new Date().getHours();
+          function updateGreeting(){
+            const [mark,line]=window.OpenAAHomeGreeting||[];
+            document.getElementById('brandFestive').textContent=mark||'';
+            tagline.textContent=line||'探索更多，让生活更简单。';
+          }
+          window.addEventListener('oa-greeting',updateGreeting);
+          if(window.OpenAAHomeGreeting?.[1])updateGreeting();
+          else if(Math.random()<.5)tagline.textContent=h<6?"夜深了，愿你今晚有个好梦":h<12?"早上好，美好的一天从这里开始":h<18?"下午好，今天想发现些什么？":"晚上好，探索更多生活可能";
+        }
+        const explore=document.getElementById("brandExplore"),dialog=document.getElementById("brandDiscovery");
+        const entries=[["OpenAA生活平台","发现华人生活信息","https://openaa.com/"],["Box百宝箱","发现实用小工具","https://box.openaa.com/"],["生活英语","每天学习一点英语","https://en.openaa.com/"],["美国旅游攻略","发现下一个旅行目的地","https://go.openaa.com/travel/"],["生活指南","发现实用生活知识","https://go.openaa.com/guides/"],["DMV题库","练习美国驾照题目","https://dmv.openaa.com/"],["OpenAA工具库","探索常用生活工具","https://tools.openaa.com/"],["美国常用 App","发现实用应用","https://go.openaa.com/nav/apps.html"]];
+        let last=-1,hold=0,longPress=false,startX=0,startY=0;
+        function showDiscovery(history=false){
+          let item;if(history)item=["OpenAA 时光机","探索 OpenAA 的历史网页","https://web.archive.org/web/20090221/http://openaa.com/"];
+          else{let n=Math.floor(Math.random()*entries.length);if(n===last)n=(n+1)%entries.length;last=n;item=entries[n];}
+          document.getElementById("brandDiscoveryTitle").textContent=item[0];document.getElementById("brandDiscoveryText").textContent=item[1];document.getElementById("brandDiscoveryLink").href=item[2];document.getElementById("brandDiscoveryNext").hidden=history;if(!dialog.open)dialog.showModal();
+        }
+        const cancelHold=()=>{clearTimeout(hold);hold=0;};
+        explore.addEventListener("pointerdown",e=>{if(e.button!==0)return;longPress=false;startX=e.clientX;startY=e.clientY;hold=setTimeout(()=>{longPress=true;showDiscovery(true)},2000)});
+        explore.addEventListener("pointermove",e=>{if(Math.hypot(e.clientX-startX,e.clientY-startY)>10)cancelHold()});
+        for(const event of ["pointerup","pointercancel","pointerleave"])explore.addEventListener(event,cancelHold);
+        explore.addEventListener("contextmenu",e=>e.preventDefault());
+        explore.addEventListener("click",()=>{if(longPress){longPress=false;return}showDiscovery()});
+        explore.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.shiftKey){e.preventDefault();showDiscovery(true)}});
+        document.getElementById("brandDiscoveryNext").addEventListener("click",()=>showDiscovery());
+        document.getElementById("brandDiscoveryClose").addEventListener("click",()=>dialog.close());
+        dialog.addEventListener("click",e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});
+        applyFont(current);
+      });
+    })();
+  </script>
+  
+<link rel="stylesheet" href="https://go.openaa.com/footer.css">
+<script src="https://go.openaa.com/assets/openaa-ui/actions.js" defer></script>
+<script src="https://go.openaa.com/assets/home-actions.js" defer></script>
+<link rel="stylesheet" href="https://go.openaa.com/assets/openaa-ui/floating-navigation.css"><script defer src="https://go.openaa.com/assets/openaa-ui/floating-navigation.js"></script><link rel="stylesheet" href="https://go.openaa.com/assets/openaa-ui/progress.css"><script defer src="https://go.openaa.com/assets/openaa-ui/progress.js"></script><script defer src="https://go.openaa.com/assets/openaa-ui/toast.js"></script></head>
+<body>
+  <header class="topbar" aria-label="页面操作">
+    <div class="nav-wrap" id="sitesWrap">
+      <button class="top-action" id="sitesButton" type="button" aria-label="OpenAA 家族站点" title="OpenAA 家族站点" aria-expanded="false" aria-controls="sitesMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></button>
+      <nav class="nav-menu sites-menu" id="sitesMenu" aria-label="OpenAA 家族站点" hidden><a href="https://openaa.com/" target="_blank" rel="noopener noreferrer">OpenAA</a><a href="https://go.openaa.com/" class="sites-self" aria-current="page">Go导航</a><a href="https://en.openaa.com/" target="_blank" rel="noopener noreferrer">EN英语</a><a href="https://dmv.openaa.com/" target="_blank" rel="noopener noreferrer">DMV题库</a><a href="https://tools.openaa.com/" target="_blank" rel="noopener noreferrer">Tools工具</a><a href="https://box.openaa.com/" target="_blank" rel="noopener noreferrer">Box百宝箱</a><a href="https://number.openaa.com/" target="_blank" rel="noopener noreferrer">Number手机靓号</a></nav>
+    </div>
+    <button class="top-action" id="shareButton" type="button" aria-label="分享" title="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7.4 6.6 4.4"/></svg></button>
+  </header>
+  <main class="page">
+    <section class="main" aria-labelledby="page-title">
+      <h1 class="brand" id="page-title" aria-label="OpenAA"><button class="brand-logo-button" id="brandExplore" type="button" aria-label="随机探索 OpenAA，长按查看历史" title="点击随机探索，长按查看历史"><img class="brand-logo" src="https://go.openaa.com/logo.png" alt="" width="180" height="180" /><span class="brand-festive" id="brandFestive" aria-hidden="true"></span></button><span class="brand-name" id="brandWordmark" role="button" tabindex="0" aria-label="OpenAA，点击切换字体" title="点击切换字体"><span class="brand-open">Open</span><span class="brand-aa">AA</span></span></h1>
+      <p class="tagline" id="brandTagline" role="button" tabindex="0" aria-label="点击更换品牌短句" title="点击更换一句">发现更多可能</p>
+      <dialog class="brand-discovery" id="brandDiscovery" aria-labelledby="brandDiscoveryTitle"><h2 id="brandDiscoveryTitle"></h2><p id="brandDiscoveryText"></p><a id="brandDiscoveryLink" target="_blank" rel="noopener noreferrer">立即探索</a><button type="button" id="brandDiscoveryNext">换一个</button><button type="button" id="brandDiscoveryClose">关闭</button></dialog>
+      <form id="searchForm" role="search" autocomplete="off">
+        <div class="search-wrap"><div class="search-box"><div class="engine-select-wrap"><select class="engine-select" id="engineSelect" aria-label="选择搜索引擎"><option value="google">Google</option><option value="bing">Bing</option><option value="baidu">百度</option><option value="ai">AI 搜索</option><option value="openaa">OpenAA</option></select><span class="select-arrow" aria-hidden="true"></span></div><input class="search-input" id="searchInput" name="q" type="search" inputmode="search" enterkeyhint="search" maxlength="300" placeholder="搜索网页或华人生活信息" aria-label="输入搜索内容" autofocus /><button class="search-button" type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg></button></div></div>
+        <div class="engine-tabs" aria-label="快速切换搜索引擎"><button class="engine-tab" type="button" data-engine="google">Google</button><button class="engine-tab" type="button" data-engine="bing">Bing</button><button class="engine-tab" type="button" data-engine="baidu">百度</button><button class="engine-tab" type="button" data-engine="ai">AI</button><button class="engine-tab" type="button" data-engine="openaa">OpenAA</button></div>
+      </form>
+      <nav class="shortcuts" id="shortcuts" aria-label="OpenAA 快捷入口">
+        <a class="shortcut" href="https://openaa.com/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 3l8.5 7.5"></path><path d="M5.5 9.5V21h13V9.5"></path><path d="M9.5 21v-6h5v6"></path></svg></span><span class="shortcut-label">OpenAA生活平台</span></a>
+        <a class="shortcut" href="https://dmv.openaa.com/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"></path><path d="M8 8h8"></path><path d="M8 12h5"></path><path d="m14.5 15 1.5 1.5 3-3"></path></svg></span><span class="shortcut-label">DMV 题库练习</span></a>
+        <a class="shortcut" href="https://number.openaa.com/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"></rect><path d="M10 5h4"></path><path d="M11 18.5h2"></path></svg></span><span class="shortcut-label">手机靓号</span></a>
+        <a class="shortcut" href="https://tools.openaa.com/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5 5L4 17l3 3 5.7-5.7a4 4 0 0 0 5-5l-3 3-3-3 3-3Z"></path></svg></span><span class="shortcut-label">OpenAA工具库</span></a>
+        <a class="shortcut" href="https://go.openaa.com/nav/apps.html" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"></rect><path d="M9 7h6M9 11h6M9 15h3"></path><circle cx="12" cy="18" r=".7" fill="currentColor" stroke="none"></circle></svg></span><span class="shortcut-label">美国常用 App</span></a>
+        <a class="shortcut" href="https://en.openaa.com/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"></path><path d="M8 8h8"></path><path d="M8 12h5"></path><path d="m14.5 15 1.5 1.5 3-3"></path></svg></span><span class="shortcut-label">生活英语</span></a>
+        <a class="shortcut" href="https://go.openaa.com/travel/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5.5 9.5V21h13V9.5M9 21v-6h6v6"></path></svg></span><span class="shortcut-label">美国旅游攻略</span></a>
+        <a class="shortcut" href="https://go.openaa.com/nav/shop.html" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h2l2 10h9l2-7H7"></path><circle cx="10" cy="19" r="1.2"></circle><circle cx="17" cy="19" r="1.2"></circle></svg></span><span class="shortcut-label">购物导航</span></a>
+        <a class="shortcut" href="https://openaa.com/navigation" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><rect x="14" y="14" width="6" height="6" rx="1"></rect></svg></span><span class="shortcut-label">OpenAA导航</span></a>
+        <a class="shortcut" href="https://box.openaa.com/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"></path></svg></span><span class="shortcut-label">Box百宝箱</span></a>
+        <a class="shortcut" href="https://hellonewyork.org/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16"></path><path d="M14 10h5a1 1 0 0 1 1 1v10"></path><path d="M2.5 21h19"></path><path d="M7.5 8h3M7.5 12h3M7.5 16h3"></path></svg></span><span class="shortcut-label">Hello New York</span></a>
+        <a class="shortcut" href="https://opendtv.com/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg></span><span class="shortcut-label">OpenDTV</span></a>
+        <a class="shortcut" href="https://openomg.com/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"></path><circle cx="12" cy="10" r="1.2"></circle></svg></span><span class="shortcut-label">OpenOMG</span></a>
+        <a class="shortcut" href="https://chinabsr.org/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5Z"></path></svg></span><span class="shortcut-label">中国蓝天视界</span></a>
+        <a class="shortcut" href="https://domains.openaa.com/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"></path></svg></span><span class="shortcut-label">OpenAA 域名馆</span></a>
+        <a class="shortcut" href="https://fengshizupu.com/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v16M12 5C9 3 5.5 3 3 4.5v15C5.5 18 9 18 12 20M12 5c3-2 6.5-2 9-.5v15C18.5 18 15 18 12 20"></path></svg></span><span class="shortcut-label">冯氏族谱</span></a>
+        <noscript><div class="noscript">此页面需要启用 JavaScript 才能切换搜索引擎。</div></noscript>
+      </nav>
+      <div class="site-row"><a href="https://openaa.com" target="_blank" rel="noopener noreferrer">OpenAA.com</a></div>
+    </section>
+    <div class="divider" aria-hidden="true"></div>
+    <section class="featured" aria-labelledby="featured-title">
+      <h2 class="featured-title" id="featured-title">精选攻略</h2>
+      <div class="featured-grid">
+        <a class="featured-card" href="https://go.openaa.com/travel/new-york/bryant-park-winter-village/" target="_blank" rel="noopener noreferrer">纽约Bryant Park圣诞集市攻略：免费滑冰、摊位与避坑</a>
+        <a class="featured-card" href="https://go.openaa.com/travel/new-york/free-things-to-do/" target="_blank" rel="noopener noreferrer">纽约免费景点攻略：免费观光、步行路线与省钱建议</a>
+        <a class="featured-card" href="https://go.openaa.com/guides/asylum/asylum-nianfei-zhinan.html" target="_blank" rel="noopener noreferrer">2026美国庇护年费全指南：$105、谁要交、怎么交一次讲清</a>
+        <a class="featured-card" href="https://go.openaa.com/guides/asylum/asylum-shei-xuyao-jiao.html" target="_blank" rel="noopener noreferrer">庇护年费谁要交、谁不用交？I-589 pending满一年判定标准</a>
+        <a class="featured-card" href="https://go.openaa.com/guides/asylum/asylum-wangshang-chaxun-jiaofei.html" target="_blank" rel="noopener noreferrer">庇护年费网上查询+付款实操：A Number和收据号填写中文图解</a>
+        <a class="featured-card" href="https://go.openaa.com/guides/asylum/asylum-30tian-qixian.html" target="_blank" rel="noopener noreferrer">庇护年费30天期限：错过缴费会怎样？拒案/工卡/递解风险</a>
+        <a class="featured-card" href="https://go.openaa.com/places/states/new-york/" target="_blank" rel="noopener noreferrer">纽约州 New York｜中文名称、州缩写及主要城市</a>
+        <a class="featured-card" href="https://go.openaa.com/places/us/ny/new-york/" target="_blank" rel="noopener noreferrer">纽约 New York在哪里？中文英文名称及地图位置</a>
+      </div>
+    </section>
+    <section class="morelinks" aria-label="更多指南与栏目">
+      <div class="morelinks-group"><span class="morelinks-label">庇护指南</span><a href="https://go.openaa.com/guides/" target="_blank" rel="noopener noreferrer">指南首页</a><a href="https://go.openaa.com/guides/asylum/asylum-yijia-yifen.html" target="_blank" rel="noopener noreferrer">庇护年费一家只交一份：按申请计费规则详解</a><a href="https://go.openaa.com/guides/asylum/asylum-meiyou-jianmian.html" target="_blank" rel="noopener noreferrer">庇护年费没有减免：为什么不能申请waiver？交不起怎么办</a></div>
+      <div class="morelinks-group"><span class="morelinks-label">纽约旅游</span><a href="https://go.openaa.com/travel/" target="_blank" rel="noopener noreferrer">旅游首页</a><a href="https://go.openaa.com/travel/new-york/transportation/" target="_blank" rel="noopener noreferrer">纽约地铁和公交怎么坐？游客交通、支付与换乘指南</a><a href="https://go.openaa.com/travel/new-york/best-attractions/" target="_blank" rel="noopener noreferrer">纽约必去景点推荐：第一次去纽约应该怎么玩</a></div>
+      <div class="morelinks-group"><span class="morelinks-label">地名大全</span><a href="https://go.openaa.com/places/" target="_blank" rel="noopener noreferrer">地名首页</a><a href="https://go.openaa.com/places/states/california/" target="_blank" rel="noopener noreferrer">加利福尼亚州 California｜中文名称、州缩写及主要城市</a><a href="https://go.openaa.com/places/states/texas/" target="_blank" rel="noopener noreferrer">得克萨斯州 Texas｜中文名称、州缩写及主要城市</a></div>
+    </section>
+  </main>
+  <script>
+    (()=>{
+      "use strict";
+      const STORAGE_KEY="openaa-go-search-engine";
+      const form=document.getElementById("searchForm"),input=document.getElementById("searchInput"),select=document.getElementById("engineSelect"),tabs=Array.from(document.querySelectorAll(".engine-tab"));
+      const shortcuts=document.getElementById("shortcuts");
+      const shortcutItems=Array.from(shortcuts.querySelectorAll(".shortcut"));
+      const moreButton=document.createElement("button");
+      moreButton.type="button";
+      moreButton.className="shortcut shortcut-more";
+      moreButton.hidden=true;
+      moreButton.setAttribute("aria-expanded","false");
+      moreButton.setAttribute("aria-label","展开全部快捷入口");
+      moreButton.innerHTML='<span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span><span class="shortcut-label"><span class="more-text">更多</span><svg class="more-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>';
+      shortcuts.appendChild(moreButton);
+      let shortcutsExpanded=false;
+      let shortcutsResizeFrame=0;
+      function layoutShortcuts(){
+        const columns=Math.max(1,getComputedStyle(shortcuts).gridTemplateColumns.split(" ").filter(Boolean).length);
+        const rows=window.matchMedia("(max-width:680px)").matches?2:1;
+        const capacity=columns*rows;
+        const needsMore=shortcutItems.length>capacity;
+        moreButton.hidden=!needsMore;
+        shortcuts.classList.toggle("is-expanded",shortcutsExpanded);
+        shortcutItems.forEach((item,index)=>{item.hidden=!shortcutsExpanded&&needsMore&&index>=capacity-1});
+        if(!needsMore){shortcutsExpanded=false;shortcuts.classList.remove("is-expanded");moreButton.hidden=true}
+        moreButton.querySelector(".more-text").textContent=shortcutsExpanded?"收起":"更多";
+        moreButton.setAttribute("aria-expanded",shortcutsExpanded?"true":"false");
+        moreButton.setAttribute("aria-label",shortcutsExpanded?"收起快捷入口":"展开全部快捷入口");
+        moreButton.title=shortcutsExpanded?"收起":"更多快捷入口";
+        if(needsMore) moreButton.hidden=false;
+      }
+      moreButton.addEventListener("click",()=>{shortcutsExpanded=!shortcutsExpanded;layoutShortcuts()});
+      function scheduleShortcutLayout(){
+        if(shortcutsResizeFrame) cancelAnimationFrame(shortcutsResizeFrame);
+        shortcutsResizeFrame=requestAnimationFrame(()=>{shortcutsResizeFrame=0;layoutShortcuts()});
+      }
+      window.addEventListener("resize",scheduleShortcutLayout,{passive:true});
+      if("ResizeObserver" in window){new ResizeObserver(scheduleShortcutLayout).observe(shortcuts)}
+      layoutShortcuts();
+      const engines={google:{placeholder:"搜索网页或华人生活信息",buildUrl:q=>"https://www.google.com/search?q="+encodeURIComponent(q)},bing:{placeholder:"使用 Bing 搜索",buildUrl:q=>"https://www.bing.com/search?q="+encodeURIComponent(q)},baidu:{placeholder:"使用百度搜索",buildUrl:q=>"https://www.baidu.com/s?wd="+encodeURIComponent(q)},ai:{placeholder:"使用 AI 搜索",buildUrl:q=>"https://www.perplexity.ai/search?q="+encodeURIComponent(q)},openaa:{placeholder:"搜索 OpenAA 华人生活信息",buildUrl:q=>"https://openaa.com/search?q="+encodeURIComponent(q)}};
+      function normalizeEngine(v){return Object.prototype.hasOwnProperty.call(engines,v)?v:"google"}
+      function setEngine(k,focus=false){k=normalizeEngine(k);select.value=k;input.placeholder=engines[k].placeholder;tabs.forEach(t=>t.setAttribute("aria-pressed",t.dataset.engine===k?"true":"false"));try{localStorage.setItem(STORAGE_KEY,k)}catch(_){}if(focus)input.focus()}
+      function getSavedEngine(){try{return normalizeEngine(localStorage.getItem(STORAGE_KEY))}catch(_){return"google"}}
+      function looksLikeUrl(v){return /^(https?:\/\/)/i.test(v)||/^(localhost)(:\d+)?(\/.*)?$/i.test(v)||/^[a-z0-9-]+(\.[a-z0-9-]+)+([/:?#].*)?$/i.test(v)}
+      function toUrl(v){return /^https?:\/\//i.test(v)?v:"https://"+v}
+      select.addEventListener("change",()=>setEngine(select.value,true));tabs.forEach(t=>t.addEventListener("click",()=>setEngine(t.dataset.engine,true)));
+      form.addEventListener("submit",e=>{e.preventDefault();const q=input.value.trim();if(!q){input.focus();return}const url=looksLikeUrl(q)?toUrl(q):engines[normalizeEngine(select.value)].buildUrl(q);const opened=window.open(url,"_blank","noopener,noreferrer");if(opened)opened.opener=null});
+      
+      setEngine(getSavedEngine());
+      scheduleShortcutLayout();
+    })();
+  </script>
+<footer class="uft">
+<nav class="uft-row" aria-label="页脚导航"><a href="https://go.openaa.com/about/">关于本站</a><a href="https://go.openaa.com/privacy/">隐私政策</a><a href="https://go.openaa.com/feedback/?site=go">联系与反馈</a><button type="button" class="uft-install" data-install hidden>添加到桌面</button></nav>
+<nav class="uft-row" aria-label="OpenAA 家族站点"><a href="https://openaa.com/" target="_blank" rel="noopener noreferrer">OpenAA</a><a href="https://go.openaa.com/" class="uft-self-link" aria-current="page">Go导航</a><a href="https://en.openaa.com/" target="_blank" rel="noopener noreferrer">EN英语</a><a href="https://dmv.openaa.com/" target="_blank" rel="noopener noreferrer">DMV题库</a><a href="https://tools.openaa.com/" target="_blank" rel="noopener noreferrer">Tools工具</a><a href="https://box.openaa.com/" target="_blank" rel="noopener noreferrer">Box百宝箱</a><a href="https://number.openaa.com/" target="_blank" rel="noopener noreferrer">Number手机靓号</a></nav>
+<p class="uft-copy">© 2026 OpenAA · Go导航 · 美国华人生活入口，网址导航与生活指南一站直达</p>
+</footer>
+
+</body>
+</html>
