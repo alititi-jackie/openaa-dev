@@ -1,27 +1,71 @@
-# DMV题库 · 初始核查档案
+# OpenAA DMV · 完整功能表 V1.0
 
-日期：2026-12-12
+核查日期：2026-12-12
+仓库：alititi-jackie/openaa-dmv（main）
+代码基线：732cb15268079f63a677dcf21e543372dd6cfcb0
+正式域名：https://dmv.openaa.com/
+性质：源码核查版；未独立执行构建、浏览器测试或逐题官方来源复核。
 
-状态：初步仓库目录核查，非完整功能表，未完成生产验收。
+## 01. 定位及独立架构
+美国驾照知识学习站，按州提供题库、练习、模拟、标志、错题、办事指南。Next.js 16 App Router、React19、TypeScript、Tailwind4；静态题库 TS/JSON，浏览器 localStorage，无登录、云同步、Supabase 或管理后台。独立于主站登录版，不混用题库、凭据、部署或存储。
 
-## 01. 项目及代码基线
+## 02. 首页与选州
+首页标题、安装入口、StateSearch 选州（live 州使用实际题库计数，其他使用配置计数）、生态互链、首次考驾照说明、纽约免登录及主站登录入口、热门题库、FAQ及结构化数据。未上线州不能伪装成完整题库。纽约入口单独处理。
 
-项目：dmv.openaa.com
+## 03. 公共外壳
+app/layout.tsx 统一 Header、Footer、StorageNotice、NavProgress、GlobalNavigationButtons、ServiceWorkerRegister。公共 CSS tokens/layout/header/footer/content/install/floating-navigation/theme；主题配置提前加载，安装及浮动导航后加载。同步脚本固定 UI 7fba4484dbc71f25091b64096803eb71720e1990（0.20.0）；同步品牌、七站名单、grid/share SVG 转 JSON。React 菜单自行管理打开、外部点击、Escape、当前站标记；分享头部使用 oa-icon 与公共SVG，非头部保留学习按钮样式。不得改主站或 Go 首页。
 
-业务仓库：alititi-jackie/openaa-dmv
+## 04. 路由
+七州 /california、/new-jersey、/pennsylvania、/massachusetts、/washington、/texas、/florida；各有 questions/practice/mock-test/signs/wrong-questions/guide。纽约 /ny 及相同六子页为显式独立路由；/new-york 指向主站 /dmv，/dmv 为本站历史入口。另有 /guide、/about、/privacy、/dmv-hours、/driving-test、/practice-test、/traffic-signs、/road-test、/chinese-license、/real-id、各州预定义 SEO slug、404、robots、sitemap。保留既有URL及纽约双入口。
 
-分支：main
+## 05. 题库规模及考试配置
+以 scripts/test.mjs 当前回归断言为数量依据（基线CI成功，未独立运行），而非旧README。纽约150、加州263、新泽西193、宾州184、麻州195、华盛顿190、德州180、佛州197，共1562条州题库记录，跨州共享题不视为独立原创题。README仍写NJ188、PA187，已列待讨论。
+纽约20题、4标志、总正确≥14且标志≥2；加州36/46两种历史参考练习模式，80%；NJ50/40；PA18/15；MA25/18、25分钟；WA40/32；TX30、70%练习；FL50/40、60分钟练习倒计时。CA/TX/FL ruleStatus practice；其余 verified 为代码维护标签，不代表本次官方政策核验。
 
-已核查 Git tree：732cb15268079f63a677dcf21e543372dd6cfcb0
+## 06. 七州题库组合
+state-question-bank.ts 拒绝纽约；live州必须有专属配置。NJ专属+标志+过滤共享；PA只返回 PennDOT 184题，不混共享、不按题干去重（同题干不同图或答案）；MA专属+JOL+过滤共享；WA专属+过滤共享；TX专属+限速+过滤共享；FL过滤专属及补充+已审计150题sharedCoreBank，不再对共享核心应用宽泛过程词过滤；CA走基础题库及扩展。组合去重按ID及归一化题干，保留州特例。不得为统一而破坏题源。
 
-## 02. 已核实的代码结构
+## 07. 纽约独立架构
+data/new-york/openaa-ny-dmv-questions-v1.json、new-york-questions.ts、new-york-bank.ts、new-york-english.ts。稳定ID ny-openaa-1至150，概念及题干去重；回归约束150概念、25标志题、全部英文覆盖。new-york-engine.ts 种子组卷4标志+16非标志，再洗牌；双条件判分。通用题库与考试配置明确拒绝ny/new-york。纽约存储命名空间ny，不得迁成new-york。
 
-Next.js；存在 Pages 工作流。
+## 08. 语言
+zh/en/bilingual，按州保存；英文覆盖由 dmv-language.ts 判断，选项位置与中文答案索引对应；不能跨州误套同ID图题。普通题库/练习可中文；TX、FL模拟仅en/bilingual、默认en，州页面有正式语言限制提醒。正式政策需官方复核。英文覆盖测试不等于翻译语义审校。
 
-## 03. 后续核查范围
+## 09. 完整题库
+QuestionsClient：每页20题，全部/收藏/类别过滤；练习模式先作答后解析并计进度，学习模式直接显示答案不计正确率/完成/错题；模式及语言本地记忆；收藏、掌握、标志图片、进度统计。最新一次答题正确性更新 correct 集合，不是累计尝试次数正确率。标志页可独立记忆模式。
 
-逐项阅读实际源码、配置、依赖、权限、数据来源、部署及线上页面，整理完整功能表；区分代码存在与实际可用。不得将本初步档案视为完整规格或开发授权。
+## 10. 随机与顺序练习
+PracticeClient 默认随机、可顺序；全部或收藏范围；种子洗牌、前后题、重新开始、即时答案解析、收藏、掌握、自动下一题（1600ms）、按州语言。显示完成数、正确率、收藏数、准备度。准备度=覆盖率×40+最近模拟分/100×40+掌握数/完成数×20，上限100；仅本站学习指标。顺序模式写 practice-index，但初始索引0，未见读取恢复；是否需要续练先确认。关闭自动下一题时现有定时器未清理，可能仍跳一次。
 
-## 04. 统一规范
+## 11. 通用模拟考试
+MockTestClient、exam-config、exam-engine、random-seed；按州模式、题量、配额、判分组卷，CA选择模式后开始；语言限制；答题卡、未答跳转、移动操作、确认交卷、重新组卷、结果、分类成绩、逐题解析、本次错题复习。未答计错；交卷保存错题；仅完整非bilingual考试更新最近成绩，错题复习及中英对照不覆盖成绩。未提交答案内存保存，刷新离开放弃；清理旧resume键。保留既定行为，不擅自加入续考。
 
-遵循系列规范及全站统一开发规范。业务仓库保持独立。
+## 12. 纽约模拟
+NewYorkMockTestClient 共用考试UI，独立组卷与双通过条件，展示总题及标志要求、分类成绩、错题复习、重新组卷；同样仅完整非bilingual考试更新成绩，未提交刷新放弃。不能用通用百分比替代纽约判分。
+
+## 13. 倒计时
+ExamTimer 根据 startedAt、当前时间、finishedAt 计算，秒级更新，交卷冻结；MA25分钟、FL60分钟。到0仅提示仍可完成，不强制交卷；错题复习无倒计时。属于训练节奏而非严格限时考试，文案需一致。
+
+## 14. 标志专项
+从州实际题库派生，不独立复制题源；QuestionSignImage、sign-library、sign-visuals 及 public/traffic-signs 本地资源。按稳定ID映射、alt、来源及图形语义维护；PA同题干不同图须保留。加州 SOURCES.md 记录来源，MIT代码许可证不自动覆盖素材权利。
+
+## 15. 错题本
+练习/模拟错误进入州错题ID集合；WrongQuestionsClient 订阅 storage 及 openaa-dmv-wrong-update；重新答对后标记已会了移除，清空按钮当前直接清空，无确认。复习使用独立 review 进度命名空间，countAllProgress 避免移除后完成数倒退，但分母仍是当前错题数，可能出现已完成大于总数。清空错题未清复习进度，需确认统计周期。错题复习不覆盖正式模拟成绩。
+
+## 16. 存储与兼容
+browser-storage.ts 封装 localStorage、失败内存Map、失败通知；readIds 去重并过滤非字符串，成绩兼容 exam:last-score、wrong:last-mock-score、last-score。州命名空间及现有ID保留；收藏/answered/correct/mastered/language/auto-next 等本地。无跨设备同步，存储失败或刷新可能丢失内存记录。不要删除真实学习数据做测试。
+
+## 17. 指南及生态
+StateGuideLayout、StateHero、StatePracticeLinks、RuleSection、各州 Rules/SEO 内容；综合指南及主题文章、官方机构链接、主站及生态服务互链。指南、费用、证件、语言、考试政策需要定期官方复核；本站不是政府网站。源码存在的页面不等于已逐篇核查内容。
+
+## 18. PWA与缓存
+manifest、安装引导、SW注册；openaa-dmv-v1 预缓存首页、manifest、图标；Next哈希资源及图片cache-first，页面network-first、离线回缓存或首页，其余同源GET stale-while-revalidate；跨域不接管，清理仅旧openaa-dmv缓存。已缓存页面可部分离线，非全站预下载。固定版本和同路径图片可能长期陈旧；其他同源GET离线未命中可能返回undefined。与公共network-only策略不同，保留离线价值须先评估。
+
+## 19. SEO与统计
+SITE_URL 固定生产域名，环境模板不改变主域。metadata、canonical、OG、Twitter、JSON-LD、robots、sitemap；sitemap列州、纽约及SEO文章，排除external州但显式加入/ny，所有lastModified当前构建时间，需避免虚假更新信号。CONTENT_YEAR=2026，年度更新应与实际内容审查一致。加载主站 analytics/tracker.js，统计由主站维护，本站无统计后台。隐私说明需与真实采集一致。
+
+## 20. 构建与部署
+package-lock存在，CI Node24、npm ci、npm test、GITHUB_PAGES=true npm run build（out静态导出、尾斜杠、图片unoptimized）、本地静态服务8091执行 test-shell.mjs 和 run-browser-tests.sh，再上传Pages artifact并部署。main push及手动触发，未见PR触发或lint步骤。README部分仍描述Node22、Vercel及旧流水线，不能据此部署。基线及最近三次Actions成功：https://github.com/alititi-jackie/openaa-dmv/actions/runs/48456746151 。未独立复跑。
+
+## 21. 验收与维护
+保留题库稳定ID、州差异、纽约双入口、PA专属184题、语言限制、成绩与本地记录。回归覆盖数量、ID、英文选项、组卷、判分、存储、JSON-LD等；浏览器与真实设备、官方规则、图片来源、缓存升级另验。开发建议列tasks.md，未获确认不施工；本次未修改业务仓库。
