@@ -16,8 +16,8 @@ def main():
     args = parser.parse_args()
     failed = False
     counts = {}
-    for folder in sorted(ROOT.iterdir()):
-        if not folder.is_dir() or (folder.name != "template" and "." not in folder.name):
+    for folder in sorted([*ROOT.iterdir(), *(ROOT / "openaa").iterdir()]):
+        if not folder.is_dir() or (folder.name not in ("template", "openaa-ui") and "." not in folder.name):
             continue
         try:
             data = {name: (folder / name).read_text(encoding="utf-8") for name in FILES}
@@ -39,8 +39,8 @@ def main():
         except (OSError, ValueError) as error:
             failed = True
             print(f"ERROR {folder.name}: {error}")
-    try:
-        home = ROOT / "center.html"
+    for home in (ROOT / "center.html", ROOT / "openaa" / "index.html"):
+      try:
         original = home.read_text(encoding="utf-8")
         def update_count(match):
             domain = match[2]
@@ -54,7 +54,7 @@ def main():
             if args.check:
                 raise ValueError("homepage task counts differ from source")
             home.write_text(updated, encoding="utf-8")
-    except (OSError, ValueError) as error:
+      except (OSError, ValueError) as error:
         failed = True
         print(f"ERROR homepage: {error}")
     return int(failed)
