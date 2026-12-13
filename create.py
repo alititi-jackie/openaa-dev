@@ -20,6 +20,7 @@ def main():
     p.add_argument("--repo", default="待填写", help="Business repository owner/name")
     p.add_argument("--branch", default="main")
     p.add_argument("--description", default="待核查并填写网站简介")
+    p.add_argument("--family", action="store_true", help="Create inside OpenAA family")
     args = p.parse_args()
     domain = args.domain.lower()
     if len(domain) > 253 or not re.fullmatch(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?", domain):
@@ -28,8 +29,8 @@ def main():
     for value in (name, args.repo, args.branch, args.description):
         if not value.strip() or "\n" in value or "\r" in value or "{{" in value:
             p.error("metadata must be non-empty single-line text without template tokens")
-    target = ROOT / domain
-    home = ROOT / "center.html"
+    target = (ROOT / "openaa" if args.family else ROOT) / domain
+    home = ROOT / "openaa" / "index.html" if args.family else ROOT / "center.html"
     original = home.read_text(encoding="utf-8")
     if target.exists() or target.is_symlink() or f'data-task-count="{domain}"' in original or f'href="{domain}/index.html"' in original:
         p.error("project already exists; refusing to overwrite")
@@ -54,6 +55,9 @@ def main():
         for filename in FILES:
             raw = (source / filename).read_text(encoding="utf-8")
             if filename == "index.html":
+                raw = raw.replace("commits/main/template/", "commits/main/" + ("openaa/" if args.family else "") + domain + "/")
+                if args.family:
+                    raw = raw.replace('href="../center.html"', 'href="../index.html"')
                 # The embedded JSON will be rebuilt by sync.py; only replace HTML metadata here.
                 raw = re.sub(r'(<script type="application/json" id="archive-data">).*?(</script>)', r'\1{}\2', raw, flags=re.S)
             (target / filename).write_text(fill(raw, filename == "index.html"), encoding="utf-8")
