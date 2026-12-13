@@ -230,27 +230,7 @@ html.oa-layout{background:var(--oa-surround);-webkit-text-size-adjust:100%}html.
     #navProgressBar{height:100%;width:0;background:#2563eb}
     @media (prefers-reduced-motion: reduce){#navProgress{display:none}}
   </style>
-<style>
-html,body{background:#fff!important;color:#222}
-.site-header{background:#fff!important;box-shadow:none!important;border-bottom:1px solid #eee}
-.site-header-inner,.wrap{max-width:1000px!important;width:calc(100% - 28px)!important;margin:auto}
-.finder{background:#fff!important;backdrop-filter:none;padding:10px 0}
-.finderbox{gap:6px}
-.finder input{height:36px;border:1px solid #ddd;border-radius:5px;box-shadow:none;font-size:14px;padding:0 10px}
-.google{height:36px;border-radius:5px;background:#333;font-size:13px;padding:0 12px}
-.board,.card{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;margin:0!important;padding:0!important}
-.board .card{padding:9px 0!important;border-bottom:1px solid #eee!important}
-.card h2{font-size:14px!important;font-weight:700;color:#222;margin:0 0 4px!important}
-.links{gap:0 12px!important;align-items:center}
-.links a,.favorite .links a{display:inline-flex;min-height:30px;padding:2px 0!important;background:none!important;border:0!important;border-radius:0!important;color:#245c99;font-size:14px;line-height:1.5;box-shadow:none}
-.links a:hover{text-decoration:underline;color:#174477}
-.collapse:not(.open) .links{display:none}
-.hidden{display:none!important}
-.top{width:34px;height:34px;background:#555;box-shadow:none;font-size:16px}
-footer{box-shadow:none!important}
-@media(min-width:700px){.board .card{display:grid;grid-template-columns:145px minmax(0,1fr);gap:12px;align-items:start}.card h2{padding-top:5px}.board .card.hidden{display:none!important}}
-@media(max-width:600px){.links{gap:0 13px!important}.links a{min-height:32px;font-size:14px}.board .card{padding:8px 0!important}}
-</style></head>
+<style>html,body{background:#fff!important}body{--bg:#fff;--oa-surface:#fff}</style></head>
   <body>
     <div id="navProgress" aria-hidden="true"><div id="navProgressBar"></div></div>
     <header class="site-header">
@@ -282,7 +262,7 @@ footer{box-shadow:none!important}
       </div>
     </header>
     <main class="wrap">
-      
+      <div class="sub page-intro">个人常用网址 · 快速查找 · 一键直达</div>
       <div class="finder">
         <div class="finderbox">
           <input
@@ -297,7 +277,7 @@ footer{box-shadow:none!important}
 
       <div class="board">
       <section class="card favorite">
-        <h2>常用</h2>
+        <h2>⭐ 常用</h2>
         <div class="links">        
            <a href="https://github.com/">GitHub</a>
           <a href="https://vercel.com/">Vercel</a>
@@ -312,7 +292,7 @@ footer{box-shadow:none!important}
       </section>
       
       <section class="card">
-        <h2>OpenAA / 我的网站</h2>
+        <h2>🌐 OpenAA / 我的网站</h2>
         <div class="links">
           <a href="https://openaa.com/">OpenAA</a>
           <a href="https://go.openaa.com/">Go.OpenAA</a>
@@ -332,7 +312,7 @@ footer{box-shadow:none!important}
       </section>
 
       <section class="card">
-        <h2>域名</h2>
+        <h2>🌍 域名</h2>
         <div class="links">
           <a href="https://www.aizhan.com/">爱站网</a>
           <a href="https://cn.aliyun.com/">阿里云</a>
@@ -356,7 +336,7 @@ footer{box-shadow:none!important}
       </section>
 
       <section class="card">
-        <h2>建站 / 开发</h2>
+        <h2>🛠 建站 / 开发</h2>
         <div class="links">
           <a href="https://github.com/">GitHub</a>
           <a href="https://github.com/search">GitHub Search</a>
@@ -376,7 +356,7 @@ footer{box-shadow:none!important}
       </section>
 
       <section class="card">
-        <h2>网站 / 工具</h2>
+        <h2>🛠 网站 / 工具</h2>
         <div class="links">
           <a href="https://www.similarweb.com/">SimilarWeb访问量、流量来源</a>
           <a href="https://analytics.google.com/analytics/web/provision/#/provision">Google Analytics查网站访客</a>
@@ -395,7 +375,7 @@ footer{box-shadow:none!important}
       </section>
 
       <section class="card">
-        <h2>AI</h2>
+        <h2>🤖 AI</h2>
         <div class="links">
           <a href="https://chatgpt.com/">ChatGPT</a>
           <a href="https://muse.ai/">Muse</a>    
@@ -418,7 +398,7 @@ footer{box-shadow:none!important}
       </section>
 
        <section class="card">
-        <h2>搜索 / SEO</h2>
+        <h2>🔍 搜索 / SEO</h2>
         <div class="links">
           <a href="https://www.google.com/">Google</a>
           <a href="https://www.baidu.com/">百度</a>
@@ -434,7 +414,7 @@ footer{box-shadow:none!important}
       </section>
 
       <section class="card">
-        <h2>实用工具</h2>
+        <h2>📱 实用工具</h2>
         <div class="links">
           <a href="https://tools.openaa.com/tools/qr-generator/">二维码生成器</a>
           <a href="https://www.photopea.com/">在线 PS</a>
@@ -450,7 +430,7 @@ footer{box-shadow:none!important}
       </section>
 
       <section class="card">
-        <h2>邮箱 / 云盘</h2>
+        <h2>📮 邮箱 / 云盘</h2>
         <div class="links">
           <a href="https://mail.google.com/">Gmail</a>
           <a href="https://outlook.live.com/">Outlook</a>
@@ -460,12 +440,12 @@ footer{box-shadow:none!important}
           <a href="https://mail.proton.me/">Proton Mail</a>
           <a href="https://pan.baidu.com/">百度网盘</a>
           <a href="https://www.alipan.com/">阿里云盘</a>
-          <a href="https://www.mediafire.com/">MediaFire</a>
+          <a href="https://www.mediafire.com/">MediaFire</a>>
         </div>
       </section>
 
       <section class="card collapse" id="other">
-        <h2>其它</h2>
+        <h2>📁 其它</h2>
         <div class="links">
           <a href="https://amr.gd.gov.cn/qykbzq/?utm_source=chatgpt.com#/indexOpen">广东省企业登记注册一网通办平台</a>   
           <a href="https://github.com/alititi-jackie/fengshizupu-site/releases/tag/b-20261114">恩平冯氏族谱</a> 
