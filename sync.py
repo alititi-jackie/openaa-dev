@@ -16,7 +16,7 @@ def main():
     args = parser.parse_args()
     failed = False
     counts = {}
-    for folder in sorted([*ROOT.iterdir(), *(ROOT / "openaa").iterdir()]):
+    for folder in sorted([*ROOT.iterdir(), *(ROOT / "openaa").iterdir(), *(ROOT / "fengshizupu").iterdir()]):
         if not folder.is_dir() or (folder.name not in ("template", "openaa-ui") and "." not in folder.name):
             continue
         try:
@@ -39,7 +39,7 @@ def main():
         except (OSError, ValueError) as error:
             failed = True
             print(f"ERROR {folder.name}: {error}")
-    for home in (ROOT / "center.html", ROOT / "openaa" / "index.html"):
+    for home in (ROOT / "center.html", ROOT / "openaa" / "index.html", ROOT / "fengshizupu" / "index.html"):
       try:
         original = home.read_text(encoding="utf-8")
         def update_count(match):
