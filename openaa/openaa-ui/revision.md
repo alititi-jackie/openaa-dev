@@ -1,29 +1,103 @@
-# OpenAA UI 公共组件库 · 初始核查档案
+# OpenAA UI · 公共组件库完整功能表
 
-日期：2026-12-12
+档案版本：V1.0
+核查日期：2026-12-12
+实际组件版本：0.20.0（VERSION）
+仓库：alititi-jackie/openaa-ui，main
+代码基线：7fba4484dbc71f25091b64096803eb71720e1990
+预览站：https://ui.openaa.com/
+状态：现行源码及规范核查完成；各接入站实际版本、生产渲染和业务回归尚未逐站验收。
 
-状态：初步仓库目录核查，非完整功能表，未完成生产验收。
+## 01. 定位与范围
 
-## 01. 项目及代码基线
+静态 CSS、原生 JavaScript、SVG、品牌资源、HTML 模板及主题配置的共享设计系统；无业务数据库、用户权限或独立业务后台。各业务站本地固定提交同步，禁止运行时跨站加载公共 CSS。新增公共资源须站长批准；单站专用组件留本站。主站不使用本库，独立维护，只作为部分视觉基准及家族链接。Go 内页、EN、DMV、Tools、Number、Domains 六站采用公共框架；Box 部分接入 tokens、页首、返回顶部，保留全宽及自有页脚，不要求对齐公共页首。Go 根首页保留独立几何布局，复用品牌、名单、行为与主题。Domains 仍跟版，但不列入菜单或页脚七站名单。共享库发布不等于各站发布。
 
-项目：openaa-ui
+## 02. 家族名单
 
-业务仓库：alititi-jackie/openaa-ui
+sites.json 唯一来源，依次为 OpenAA（openaa.com）、Go导航（go.openaa.com）、EN英语（en.openaa.com）、DMV题库（dmv.openaa.com）、Tools工具（tools.openaa.com）、Box百宝箱（box.openaa.com）、Number手机靓号（number.openaa.com）。当前站加粗，Domains 不出现。名单不等于发布目标清单。主站导航由自己的后台管理。
 
-分支：main
+## 03. 品牌资源
 
-已核查 Git tree：7fba4484dbc71f25091b64096803eb71720e1990
+assets/brand/logo.png、logo.webp、favicon.ico；favicon/ 下 16、32、192、512 像素图标、Apple Touch Icon、ICO 与 webmanifest。icons/grid.svg、share.svg 为原版图标，保留 viewBox、线宽、端点等，不重绘。品牌蓝 #1a73e8，hover #1765cc、active #185abc；清理旧 #2563eb 系蓝。超简与节日主题有明确配色例外。
 
-## 02. 已核实的代码结构
+## 04. 令牌与外框
 
-存在 README、预览首页及 preview-check 工作流。
+tokens.css：--oa-page 默认 560px，768px 起 760px，1024px 起 960px，1280px 起 1040px；--oa-content 跟随外框，--oa-gutter 16px，--oa-article 960px。layout.css：html.oa-layout 底色 #fdfefe，body 透明、居中、最小视口高度、左右 1px #1976d2 蓝线、无外框阴影；oa-wrap 正文容器，oa-wrap-article 最大宽为文章宽加双侧 gutter，仍受父容器约束。页首/页脚经典色带 #f2f7fe，边框令牌 #d5dce6，正文 #111827、次字 #6b7280、白色 surface。全局选中文字淡蓝，键盘焦点蓝色轮廓。内容区不另加淡色背景，功能色除外；标准卡片可有轻阴影。
 
-## 03. 后续核查范围
+## 05. 公共页首
 
-逐项阅读实际源码、配置、依赖、权限、数据来源、部署及线上页面，整理完整功能表；区分代码存在与实际可用。不得将本初步档案视为完整规格或开发授权。
+header.css、templates/header.html。oa-header 吸顶 top 0、z-index 100；oa-header-inner 最小高 56px，桌面左右 16px，Logo 34px，按钮 44px、SVG 21px。实际 CSS 在宽度 ≤760px 时内边距 12px、Logo 32px，≤390px 内边距 10px。品牌行含 OpenAA 字标、圆点、站名；右侧四方格和分享。菜单右对齐，宽 136px、圆角 12px，项最小高 38px，当前站 aria-current 加粗。禁止额外带边距容器导致偏移。模板为骨架，站点负责链接、名称、图标及名单注入。
 
-## 04. 统一规范
+## 06. 公共页脚
 
-遵循系列规范及全站统一开发规范。业务仓库保持独立。
+footer.css、templates/footer.html：三行（站点导航、家族链接、版权），顶部间距 48px，内边距 24px 16px 28px，链接 14px、版权 12px，自动换行；当前站加粗，版权年份由适配代码更新。DMV 专属介绍及州列表保留在公共页脚之前。Box 自有页脚例外。
 
-<div style="color:red">2026-12-12：完成 V1.0 源码功能表，核对 VERSION 0.20.0、组件、主题、适用边界及 CI 记录；未修改公共库代码，未逐站验收。</div>
+## 07. 菜单、复制与分享行为
+
+scripts/actions.js：OpenAAUI.bindMenu(button, menu, beforeToggle) 返回关闭函数；切换 hidden 与 aria-expanded，点击外部或 Escape 关闭。copyText(value) 优先安全上下文 Clipboard API，失败使用临时 textarea 与 execCommand，返回布尔值。share(data, notify) 优先 navigator.share，用户取消不提示，其他失败回退复制 URL 并调用 notify。通过 Object.assign 合并命名空间，不冻结或替换，允许与 toast 任意加载顺序。
+
+## 08. 一级导航、面包屑与筛选
+
+navigation.css：oa-crumbs 13px、上下 14px、CSS 生成 ›、当前页深色加粗；文字返回链接用“返回 + 上级页名”。oa-sitenav 吸顶 top 57px、横滑、白底、14px、选中蓝字加粗与 2px 下划线。oa-chips 30px 圆角、14px、选中品牌色白字；oa-chips-scroll 横滑；oa-chips-bar 吸顶 top 56px，手机横滑；oa-chips-pin 手机首项固定。oa-close 44px 圆形关闭按钮，弹窗右上 8px，父容器 relative。业务内部标签不强制套用。
+
+## 09. 二级及三级导航
+
+subnav.css：oa-subnav 不吸顶，宽度随正文减双侧 gutter，12px 圆角浅底容器；oa-subnav-in 横滑隐藏滚动条，链接或 button 项 13px、8px 圆角，.on 或链接 aria-current=page 选中白底深蓝加粗轻阴影；≤640px 缩为 12px。按钮状态由业务 JS 同步。oa-jump 为不吸顶的页内锚点胶囊横滑行，12px 字、999px 圆角。
+
+## 10. 控件套
+
+controls.css：oa-btn 主按钮最小高 44px、圆角 12px、14px/800、品牌蓝白字；oa-btn-secondary 独立次按钮；oa-btn-sm 36px、oa-btn-block 全宽、oa-text-btn 文字按钮。oa-field 输入/下拉/多行最小高 48px、16px、圆角 12px，textarea 最小高 96px；聚焦品牌色边及光圈。oa-search 48px 胶囊搜索框，内部按钮最小高 38px。Go 首页搜索等业务控件例外。
+
+## 11. 内容套与文章
+
+content.css：oa-card 白底、16px 圆角及内边距、轻阴影；标题 16px、描述 13px。oa-content 16px/1.9，段距 14px，h1 28px、h2 21px 加 4px 蓝左线、h3 17px、列表项距 7px。正文链接品牌色，悬停下划线，0.20.0 排除 oa-btn 与 oa-btn-secondary，防蓝底蓝字。oa-article-meta 分类及双日期；oa-lead 无底色导语（一篇一个）；oa-toc 目录；oa-faq details 手风琴；oa-note 功能提示框；oa-sources 来源；oa-related 相关阅读。oa-empty 一般空状态，最大宽 420px，不再用于 404。
+
+## 12. 文章及 SEO 规范
+
+README 0.17.0 定版：slug/title/description/category/publishedAt/updatedAt 必备；JSON-LD Article 含 headline、description、inLanguage、datePublished、dateModified、articleSection、author、publisher、mainEntityOfPage，作者 Organization；双日期同步。页面标题“页面标题｜OpenAA 站名”，meta theme-color 与 manifest theme_color #1a73e8。此为接入规范，库不提供业务文章数据或自动 SEO 生成器。上一篇/下一篇、tags、分页、封面及 figure/blockquote/table 未定为统一硬项。
+
+## 13. 反馈提示
+
+feedback.css、toast.js：OpenAAUI.toast(message, ms)，默认 2500ms，单元素复用、重置计时器，role=status、aria-live=polite；底部 80px 加安全区，最大宽 480px、圆角 12px、深灰白字、减少动态效果时无过渡。禁止各站自制提示或 alert（适用公共提示范围）。
+
+## 14. 悬浮导航
+
+floating-navigation.css/js：自动创建返回顶部及返回上一页，44px 圆钮、22px 图标，距底默认 24px 加安全区，右侧跟随版心，--oa-floating-bottom 可避让。滚动超过 600px 显示返回顶部，根路径不显示自动创建的返回按钮；有历史 history.back()，否则 body[data-oa-back-fallback] 或 /。弹窗、指定业务遮罩及移动键盘出现时隐藏，打印隐藏，减少动态效果时即时滚动。Go、EN、DMV、Tools、Number、Domains 适用，Box 部分接入；DMV 保留 React GlobalNavigationButtons 适配。
+
+## 15. 顶部加载条
+
+progress.css/js：3px、品牌蓝，5 秒缓动至 70%，10 秒兜底复位，pageshow 复位；仅普通同源跨路径或查询导航，排除锚点、下载、外链、新窗口、修饰键及减少动态效果。落地不补满不淡出。Go、EN、DMV、Tools、Number 适用，DMV 使用 React NavProgress 同规格。阅读进度条 oa-readprogress 自 0.19.0 删除，不得混同加载条。
+
+## 16. 安装及 PWA
+
+scripts/install.js、install.css：data-install 入口捕获 beforeinstallprompt，原生安装或弹窗提示 Safari/浏览器菜单；已安装隐藏按钮，data-install-keep-visible 保留显示（Go 特殊需求），独立模式点击不重复安装。manifest.template.json：id/start_url/scope 为 /，standalone，白底、主题蓝、zh-CN、192/512 图标；各站适配名称等。pwa/sw.js 仅 network-only 基线，skipWaiting/clients.claim，不提供离线缓存，不覆盖已有离线 worker。
+
+## 17. 独立 404
+
+templates/404.html 为唯一共享模板：纯白、无页首页脚外框加载条悬浮按钮，CSS 内联，原版 Logo 56–72px，Playfair Display 700 字标及衬线回退，标语“生活在美国，发现更多精彩”，h1 404 桌面 64px、≤480px 56px，说明“这个页面找不到了，可能已被移动或删除。”，三胶囊按钮回首页、GO 首页、OpenAA 主站；同站当前窗口，跨站新窗口。主站保留带壳独立实现；Box 自有代码实现同款正文。外链 Google Fonts 和本地 logo/favicon 仍为资源依赖。
+
+## 18. 基础主题
+
+themes/theme.css、theme.js、config.json、go-home.css。classic 默认；minimal 纯白底、#f6f7f9 色带、#344054 品牌色；dark 深底 #0b1220、浅字、#39485e 边框，主要覆盖公共壳，正文对比未全适配，暂不作为生产主题。主题不得改变 URL、业务行为、固定布局、触控区、原版品牌图及业务语义。
+
+## 19. 节日主题及日历
+
+config.json 默认 classic、enabled true、America/New_York；christmas 2026-12-15 至 12-27、newyear 2026-12-31 至 2027-01-04、spring 2027-02-01 至 02-21，三个事件当前均 disabled。开始含当天、结束不含当天，按 priority 取最高有效事件。主题 JS 每分钟及 pageshow、visibilitychange 刷新，无效配置回退 classic；预览参数仅 data-oa-preview 生效。春节/圣诞/元旦固定顶部径向淡晕、左右固定挂饰（≤900px 隐藏右侧）、页首渐变金线、页脚金线；不平铺节日底色。日历问候独立于装饰开关，含固定节日及 2026–2028 日期与前夕提示，通过 OpenAAHomeGreeting 和 oa-greeting 事件供首页消费。Go 首页由 go-home.css 只负责绘制适配，保留布局。
+
+## 20. 预览与测试
+
+index.html、preview.js、tests/subnav.html。预览站可选三基础主题、四节日状态、日期模拟、手机/宽屏、原版对比、复制预览链接；通过 Go home-preview iframe 显示首页，样板页首页脚由模板和名单生成。预览依赖本地资源 fetch 及 Go 线上 iframe，不等于所有组件交互均已测试。preview-check.yml 使用 Node 22、Playwright 1.55.1、Chrome，320/390/1440 三宽度及 12 主题组合，检查属性、横向溢出、菜单 Escape、线上 Pages 和 Go 春节预览。当前基线 GitHub Actions 两次成功：https://github.com/alititi-jackie/openaa-ui/actions/runs/48402044269 与 https://github.com/alititi-jackie/openaa-ui/actions/runs/48402042397 。未独立重跑浏览器测试，未逐站验收。
+
+## 21. 发布与维护
+
+加载顺序 tokens/layout/header/footer，按需要加导航、控件、内容、反馈、主题等。各站固定提交同步原文件，框架适配仅处理参数、插槽、事件和生命周期，不重绘、不正则改公共资源、不用同名本地样式覆盖。生成页改生成模板。发布前检查手机桌面、主题及节日组合、日期边界、焦点、菜单、分享、安装、缓存、离线及业务回归，记录各站固定版本、构建、部署和线上结果。公共库新增资源须站长同意。保留各站独立 URL、SEO、业务及免责声明。
+
+## 22. 核查发现及未验证事项
+
+README 首段版本仍 0.17.0，VERSION 实为 0.20.0；历史条目顺序非严格版本顺序，旧规则由后续定版覆盖。AGENTS 页首固定 16px/34px 与 header.css 手机断点实际值不同；边框统一规范与 controls.css 次按钮等仍存在写死色值；404 模板 title 使用连字符而非文章统一标题格式。以上为文档与代码差异，暂不修改业务库，待站长确认是否处理。主题深色正文未全适配是已知限制。各站实际固定版本、生产效果、完整组件交互与无障碍未逐项验证，不宣称通过。无新增已批准业务开发任务。
+
+## 23. 源码索引
+
+VERSION、README.md、AGENTS.md、sites.json；tokens.css、layout.css、header.css、footer.css、navigation.css、subnav.css、controls.css、content.css、feedback.css、toast.js、floating-navigation.css/js、progress.css/js、install.css、scripts/actions.js、scripts/install.js、pwa/manifest.template.json、pwa/sw.js、themes/config.json、themes/theme.css、themes/theme.js、themes/go-home.css、templates/header.html、templates/footer.html、templates/404.html、assets/brand、icons、index.html、preview.js、tests/subnav.html、.github/workflows/preview-check.yml、CNAME。
+
+<div style="color:red">2026-12-12：站长批准五项建议，公共库升级 0.20.1；更新版本说明、页首断点文档、次按钮默认边框、404 标题，深夜黑保持预览。新版本 CI 及各站同步尚待验收。</div>

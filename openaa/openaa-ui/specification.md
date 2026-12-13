@@ -1,10 +1,10 @@
 # OpenAA UI · 公共组件库完整功能表
 
-档案版本：V1.0
+档案版本：V1.1
 核查日期：2026-12-12
-实际组件版本：0.20.0（VERSION）
+实际组件版本：0.20.1（VERSION）
 仓库：alititi-jackie/openaa-ui，main
-代码基线：7fba4484dbc71f25091b64096803eb71720e1990
+代码基线：62f20ba4fe8965b36d630c849f47e44c20d94cea
 预览站：https://ui.openaa.com/
 状态：现行源码及规范核查完成；各接入站实际版本、生产渲染和业务回归尚未逐站验收。
 
@@ -46,7 +46,7 @@ subnav.css：oa-subnav 不吸顶，宽度随正文减双侧 gutter，12px 圆角
 
 ## 10. 控件套
 
-controls.css：oa-btn 主按钮最小高 44px、圆角 12px、14px/800、品牌蓝白字；oa-btn-secondary 独立次按钮；oa-btn-sm 36px、oa-btn-block 全宽、oa-text-btn 文字按钮。oa-field 输入/下拉/多行最小高 48px、16px、圆角 12px，textarea 最小高 96px；聚焦品牌色边及光圈。oa-search 48px 胶囊搜索框，内部按钮最小高 38px。Go 首页搜索等业务控件例外。
+controls.css：oa-btn 主按钮最小高 44px、圆角 12px、14px/800、品牌蓝白字；oa-btn-secondary 独立次按钮，默认边框使用 --oa-border；oa-btn-sm 36px、oa-btn-block 全宽、oa-text-btn 文字按钮。oa-field 输入/下拉/多行最小高 48px、16px、圆角 12px，textarea 最小高 96px；聚焦品牌色边及光圈。oa-search 48px 胶囊搜索框，内部按钮最小高 38px。Go 首页搜索等业务控件例外。
 
 ## 11. 内容套与文章
 
@@ -86,7 +86,7 @@ config.json 默认 classic、enabled true、America/New_York；christmas 2026-12
 
 ## 20. 预览与测试
 
-index.html、preview.js、tests/subnav.html。预览站可选三基础主题、四节日状态、日期模拟、手机/宽屏、原版对比、复制预览链接；通过 Go home-preview iframe 显示首页，样板页首页脚由模板和名单生成。预览依赖本地资源 fetch 及 Go 线上 iframe，不等于所有组件交互均已测试。preview-check.yml 使用 Node 22、Playwright 1.55.1、Chrome，320/390/1440 三宽度及 12 主题组合，检查属性、横向溢出、菜单 Escape、线上 Pages 和 Go 春节预览。当前基线 GitHub Actions 两次成功：https://github.com/alititi-jackie/openaa-ui/actions/runs/48402044269 与 https://github.com/alititi-jackie/openaa-ui/actions/runs/48402042397 。未独立重跑浏览器测试，未逐站验收。
+index.html、preview.js、tests/subnav.html。预览站可选三基础主题、四节日状态、日期模拟、手机/宽屏、原版对比、复制预览链接；通过 Go home-preview iframe 显示首页，样板页首页脚由模板和名单生成。预览依赖本地资源 fetch 及 Go 线上 iframe，不等于所有组件交互均已测试。preview-check.yml 使用 Node 22、Playwright 1.55.1、Chrome，320/390/1440 三宽度及 12 主题组合，检查属性、横向溢出、菜单 Escape、线上 Pages 和 Go 春节预览。上一版 0.20.0 基线 GitHub Actions 两次成功：https://github.com/alititi-jackie/openaa-ui/actions/runs/48402044269 与 https://github.com/alititi-jackie/openaa-ui/actions/runs/48402042397 。未独立重跑浏览器测试，未逐站验收。
 
 ## 21. 发布与维护
 
@@ -94,7 +94,7 @@ index.html、preview.js、tests/subnav.html。预览站可选三基础主题、�
 
 ## 22. 核查发现及未验证事项
 
-README 首段版本仍 0.17.0，VERSION 实为 0.20.0；历史条目顺序非严格版本顺序，旧规则由后续定版覆盖。AGENTS 页首固定 16px/34px 与 header.css 手机断点实际值不同；边框统一规范与 controls.css 次按钮等仍存在写死色值；404 模板 title 使用连字符而非文章统一标题格式。以上为文档与代码差异，暂不修改业务库，待站长确认是否处理。主题深色正文未全适配是已知限制。各站实际固定版本、生产效果、完整组件交互与无障碍未逐项验证，不宣称通过。无新增已批准业务开发任务。
+0.20.1 已按站长批准更新 README 版本、订正页首手机断点规范、统一次按钮默认边框令牌、404 模板标题改为全角竖线分隔。交互及功能色保留；未全面审计所有边框。深夜黑继续暂不正式启用。0.20.0 基线 CI 成功，0.20.1 CI 与各站跟版、线上效果尚待验收。
 
 ## 23. 源码索引
 
