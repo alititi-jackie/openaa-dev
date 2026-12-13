@@ -205,15 +205,17 @@
     })();
   </script>
   
-<link rel="stylesheet" href="https://go.openaa.com/footer.css">
-<script src="https://go.openaa.com/assets/openaa-ui/actions.js" defer></script>
-<script src="https://go.openaa.com/assets/home-actions.js" defer></script>
-<link rel="stylesheet" href="https://go.openaa.com/assets/openaa-ui/floating-navigation.css"><script defer src="https://go.openaa.com/assets/openaa-ui/floating-navigation.js"></script><link rel="stylesheet" href="https://go.openaa.com/assets/openaa-ui/progress.css"><script defer src="https://go.openaa.com/assets/openaa-ui/progress.js"></script><script defer src="https://go.openaa.com/assets/openaa-ui/toast.js"></script></head>
+
+
+
+<style>
+.page{flex:1;padding-bottom:24px}.main{min-height:0}.topbar{position:fixed;top:12px;right:16px;display:flex;align-items:center;gap:8px;z-index:100}.top-action{width:36px;height:36px;border:0;background:#fff;border-radius:50%;display:grid;place-items:center;color:#3c4043;cursor:pointer}.top-action:hover{background:#f1f3f4}.top-action svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.nav-menu[hidden]{display:none!important}.nav-menu{position:absolute;right:0;top:44px;width:min(260px,calc(100vw - 32px));background:white;border:1px solid #dfe1e5;border-radius:12px;padding:8px;box-shadow:0 4px 18px #0002;display:grid;gap:2px;text-align:left}.nav-menu a{padding:10px 12px;border-radius:6px;font-size:14px}.nav-menu a:hover{background:#f1f3f4}.dev-footer{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding:18px 12px;color:#70757a;font-size:12px}.dev-footer a{color:#1a73e8}
+</style></head>
 <body>
   <header class="topbar" aria-label="页面操作">
     <div class="nav-wrap" id="sitesWrap">
       <button class="top-action" id="sitesButton" type="button" aria-label="OpenAA 家族站点" title="OpenAA 家族站点" aria-expanded="false" aria-controls="sitesMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></button>
-      <nav class="nav-menu sites-menu" id="sitesMenu" aria-label="OpenAA 家族站点" hidden><a href="https://openaa.com/" target="_blank" rel="noopener noreferrer">OpenAA</a><a href="https://go.openaa.com/" class="sites-self" aria-current="page">Go导航</a><a href="https://en.openaa.com/" target="_blank" rel="noopener noreferrer">EN英语</a><a href="https://dmv.openaa.com/" target="_blank" rel="noopener noreferrer">DMV题库</a><a href="https://tools.openaa.com/" target="_blank" rel="noopener noreferrer">Tools工具</a><a href="https://box.openaa.com/" target="_blank" rel="noopener noreferrer">Box百宝箱</a><a href="https://number.openaa.com/" target="_blank" rel="noopener noreferrer">Number手机靓号</a></nav>
+      <nav class="nav-menu sites-menu" id="sitesMenu" aria-label="OpenAA 家族站点" hidden><a href="https://openaa.com/" target="_blank" rel="noopener noreferrer">OpenAA</a><a href="https://go.openaa.com/" target="_blank" rel="noopener noreferrer">Go导航</a><a href="https://en.openaa.com/" target="_blank" rel="noopener noreferrer">EN英语</a><a href="https://dmv.openaa.com/" target="_blank" rel="noopener noreferrer">DMV题库</a><a href="https://tools.openaa.com/" target="_blank" rel="noopener noreferrer">Tools工具</a><a href="https://box.openaa.com/" target="_blank" rel="noopener noreferrer">Box百宝箱</a><a href="https://number.openaa.com/" target="_blank" rel="noopener noreferrer">Number手机靓号</a></nav>
     </div>
     <button class="top-action" id="shareButton" type="button" aria-label="分享" title="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7.4 6.6 4.4"/></svg></button>
   </header>
@@ -245,27 +247,7 @@
         <a class="shortcut" href="https://fengshizupu.com/" target="_blank" rel="noopener noreferrer"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v16M12 5C9 3 5.5 3 3 4.5v15C5.5 18 9 18 12 20M12 5c3-2 6.5-2 9-.5v15C18.5 18 15 18 12 20"></path></svg></span><span class="shortcut-label">冯氏族谱</span></a>
         <noscript><div class="noscript">此页面需要启用 JavaScript 才能切换搜索引擎。</div></noscript>
       </nav>
-      <div class="site-row"><a href="https://openaa.com" target="_blank" rel="noopener noreferrer">OpenAA.com</a></div>
-    </section>
-    <div class="divider" aria-hidden="true"></div>
-    <section class="featured" aria-labelledby="featured-title">
-      <h2 class="featured-title" id="featured-title">精选攻略</h2>
-      <div class="featured-grid">
-        <a class="featured-card" href="https://go.openaa.com/travel/new-york/bryant-park-winter-village/" target="_blank" rel="noopener noreferrer">纽约Bryant Park圣诞集市攻略：免费滑冰、摊位与避坑</a>
-        <a class="featured-card" href="https://go.openaa.com/travel/new-york/free-things-to-do/" target="_blank" rel="noopener noreferrer">纽约免费景点攻略：免费观光、步行路线与省钱建议</a>
-        <a class="featured-card" href="https://go.openaa.com/guides/asylum/asylum-nianfei-zhinan.html" target="_blank" rel="noopener noreferrer">2026美国庇护年费全指南：$105、谁要交、怎么交一次讲清</a>
-        <a class="featured-card" href="https://go.openaa.com/guides/asylum/asylum-shei-xuyao-jiao.html" target="_blank" rel="noopener noreferrer">庇护年费谁要交、谁不用交？I-589 pending满一年判定标准</a>
-        <a class="featured-card" href="https://go.openaa.com/guides/asylum/asylum-wangshang-chaxun-jiaofei.html" target="_blank" rel="noopener noreferrer">庇护年费网上查询+付款实操：A Number和收据号填写中文图解</a>
-        <a class="featured-card" href="https://go.openaa.com/guides/asylum/asylum-30tian-qixian.html" target="_blank" rel="noopener noreferrer">庇护年费30天期限：错过缴费会怎样？拒案/工卡/递解风险</a>
-        <a class="featured-card" href="https://go.openaa.com/places/states/new-york/" target="_blank" rel="noopener noreferrer">纽约州 New York｜中文名称、州缩写及主要城市</a>
-        <a class="featured-card" href="https://go.openaa.com/places/us/ny/new-york/" target="_blank" rel="noopener noreferrer">纽约 New York在哪里？中文英文名称及地图位置</a>
-      </div>
-    </section>
-    <section class="morelinks" aria-label="更多指南与栏目">
-      <div class="morelinks-group"><span class="morelinks-label">庇护指南</span><a href="https://go.openaa.com/guides/" target="_blank" rel="noopener noreferrer">指南首页</a><a href="https://go.openaa.com/guides/asylum/asylum-yijia-yifen.html" target="_blank" rel="noopener noreferrer">庇护年费一家只交一份：按申请计费规则详解</a><a href="https://go.openaa.com/guides/asylum/asylum-meiyou-jianmian.html" target="_blank" rel="noopener noreferrer">庇护年费没有减免：为什么不能申请waiver？交不起怎么办</a></div>
-      <div class="morelinks-group"><span class="morelinks-label">纽约旅游</span><a href="https://go.openaa.com/travel/" target="_blank" rel="noopener noreferrer">旅游首页</a><a href="https://go.openaa.com/travel/new-york/transportation/" target="_blank" rel="noopener noreferrer">纽约地铁和公交怎么坐？游客交通、支付与换乘指南</a><a href="https://go.openaa.com/travel/new-york/best-attractions/" target="_blank" rel="noopener noreferrer">纽约必去景点推荐：第一次去纽约应该怎么玩</a></div>
-      <div class="morelinks-group"><span class="morelinks-label">地名大全</span><a href="https://go.openaa.com/places/" target="_blank" rel="noopener noreferrer">地名首页</a><a href="https://go.openaa.com/places/states/california/" target="_blank" rel="noopener noreferrer">加利福尼亚州 California｜中文名称、州缩写及主要城市</a><a href="https://go.openaa.com/places/states/texas/" target="_blank" rel="noopener noreferrer">得克萨斯州 Texas｜中文名称、州缩写及主要城市</a></div>
-    </section>
+      </section>
   </main>
   <script>
     (()=>{
@@ -320,11 +302,9 @@
       scheduleShortcutLayout();
     })();
   </script>
-<footer class="uft">
-<nav class="uft-row" aria-label="页脚导航"><a href="https://go.openaa.com/about/">关于本站</a><a href="https://go.openaa.com/privacy/">隐私政策</a><a href="https://go.openaa.com/feedback/?site=go">联系与反馈</a><button type="button" class="uft-install" data-install hidden>添加到桌面</button></nav>
-<nav class="uft-row" aria-label="OpenAA 家族站点"><a href="https://openaa.com/" target="_blank" rel="noopener noreferrer">OpenAA</a><a href="https://go.openaa.com/" class="uft-self-link" aria-current="page">Go导航</a><a href="https://en.openaa.com/" target="_blank" rel="noopener noreferrer">EN英语</a><a href="https://dmv.openaa.com/" target="_blank" rel="noopener noreferrer">DMV题库</a><a href="https://tools.openaa.com/" target="_blank" rel="noopener noreferrer">Tools工具</a><a href="https://box.openaa.com/" target="_blank" rel="noopener noreferrer">Box百宝箱</a><a href="https://number.openaa.com/" target="_blank" rel="noopener noreferrer">Number手机靓号</a></nav>
-<p class="uft-copy">© 2026 OpenAA · Go导航 · 美国华人生活入口，网址导航与生活指南一站直达</p>
-</footer>
+<footer class="dev-footer"><a href="https://openaa.com/">OpenAA.com</a><span>© 2026 OpenAA</span></footer>
 
-</body>
+<script>
+(()=>{const b=document.getElementById('sitesButton'),m=document.getElementById('sitesMenu'),s=document.getElementById('shareButton');function toggle(open){m.hidden=!open;b.setAttribute('aria-expanded',String(open))}b.addEventListener('click',()=>toggle(m.hidden));document.addEventListener('click',e=>{if(!document.getElementById('sitesWrap').contains(e.target))toggle(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);b.focus()}});s.addEventListener('click',async()=>{try{if(navigator.share){await navigator.share({title:'OpenAA',url:location.href});return}await navigator.clipboard.writeText(location.href);s.title='链接已复制';s.setAttribute('aria-label','链接已复制')}catch(e){if(e.name!=='AbortError')window.prompt('复制链接',location.href)}})})();
+</script></body>
 </html>
