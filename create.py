@@ -29,7 +29,7 @@ def main():
         if not value.strip() or "\n" in value or "\r" in value or "{{" in value:
             p.error("metadata must be non-empty single-line text without template tokens")
     target = ROOT / domain
-    home = ROOT / "index.html"
+    home = ROOT / "center.html"
     original = home.read_text(encoding="utf-8")
     if target.exists() or target.is_symlink() or f'data-task-count="{domain}"' in original or f'href="{domain}/index.html"' in original:
         p.error("project already exists; refusing to overwrite")
@@ -61,7 +61,7 @@ def main():
                 f'<p>{domain} · {html.escape(args.description)}</p>'
                 f'<p><small>V1.0 · {day} · 待填写</small></p>'
                 f'<p><a href="{domain}/index.html">查看开发档案</a>　'
-                f'<a href="{domain}/index.html#tasks" data-task-count="{domain}" style="color:#a35b00">待开发任务：0项</a></p></article>')
+                f'<a href="{domain}/index.html#tasks" data-task-count="{domain}">待开发任务：<span class="task-number zero">0项</span></a></p></article>')
         home.write_text(original.replace(marker, card + marker, 1), encoding="utf-8")
         subprocess.run([sys.executable, str(ROOT / "sync.py")], check=True)
         subprocess.run([sys.executable, str(ROOT / "sync.py"), "--check"], check=True)

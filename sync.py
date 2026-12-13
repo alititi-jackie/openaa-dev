@@ -40,14 +40,16 @@ def main():
             failed = True
             print(f"ERROR {folder.name}: {error}")
     try:
-        home = ROOT / "index.html"
+        home = ROOT / "center.html"
         original = home.read_text(encoding="utf-8")
         def update_count(match):
             domain = match[2]
             if domain not in counts:
                 return match[0]
-            return match[1] + "待开发任务：" + str(counts[domain]) + "项" + match[3]
-        updated = re.sub(r'(<a\b[^>]*\bdata-task-count="([^"]+)"[^>]*>)[^<]*(</a>)', update_count, original)
+            count = counts[domain]
+            cls = "task-number zero" if count == 0 else "task-number"
+            return match[1] + f'待开发任务：<span class="{cls}">{count}项</span>' + match[3]
+        updated = re.sub(r'(<a\b[^>]*\bdata-task-count="([^"]+)"[^>]*>).*?(</a>)', update_count, original)
         if updated != original:
             if args.check:
                 raise ValueError("homepage task counts differ from source")
