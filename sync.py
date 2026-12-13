@@ -17,10 +17,10 @@ def main():
     failed = False
     counts = {}
     for folder in sorted([*ROOT.iterdir(), *(ROOT / "openaa").iterdir(), *(ROOT / "fengshizupu").iterdir()]):
-        if not folder.is_dir() or (folder.name not in ("template", "openaa-ui") and "." not in folder.name):
+        if not folder.is_dir() or (folder.name not in ("template", "openaa-ui", "fengshizupu") and "." not in folder.name):
             continue
         try:
-            data = {name: (folder / name).read_text(encoding="utf-8") for name in FILES}
+            data = {name: (folder / name).read_text(encoding="utf-8") for name in (("plan.md", "standard.md", *FILES) if folder.name == "fengshizupu" else FILES)}
             counts[folder.name] = len(re.findall(r"^状态：(?:待讨论|待开发|开发中|待验收)\s*$", data["tasks.md"], re.M))
             page = folder / "index.html"
             html = page.read_text(encoding="utf-8")
