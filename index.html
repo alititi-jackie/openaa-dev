@@ -296,7 +296,9 @@
       function looksLikeUrl(v){return /^(https?:\/\/)/i.test(v)||/^(localhost)(:\d+)?(\/.*)?$/i.test(v)||/^[a-z0-9-]+(\.[a-z0-9-]+)+([/:?#].*)?$/i.test(v)}
       function toUrl(v){return /^https?:\/\//i.test(v)?v:"https://"+v}
       select.addEventListener("change",()=>setEngine(select.value,true));tabs.forEach(t=>t.addEventListener("click",()=>setEngine(t.dataset.engine,true)));
-      form.addEventListener("submit",e=>{e.preventDefault();const q=input.value.trim();if(!q){input.focus();return}const url=looksLikeUrl(q)?toUrl(q):engines[normalizeEngine(select.value)].buildUrl(q);const opened=window.open(url,"_blank","noopener,noreferrer");if(opened)opened.opener=null});
+      const entryKey="openaa-dev-entry-v1",entryDigest="560081c267e3d153d5995ae634e3da0e22f5d6f7d941e5f14a58ca101ba8a3f3";
+      try{if(localStorage.getItem(entryKey)===entryDigest){location.replace("./center.html");return}}catch(_){}
+      form.addEventListener("submit",async e=>{e.preventDefault();const q=input.value.trim();if(!q){input.focus();return}if(/^\d{10}$/.test(q)){let digest;try{digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(q))),b=>b.toString(16).padStart(2,"0")).join("")}catch(_){alert("无法验证入口，请使用 HTTPS 后重试。");return}if(digest===entryDigest){input.value="";try{localStorage.setItem(entryKey,entryDigest)}catch(_){}location.replace("./center.html");return}const target=engines[normalizeEngine(select.value)].buildUrl(q);location.assign(target);return}const url=looksLikeUrl(q)?toUrl(q):engines[normalizeEngine(select.value)].buildUrl(q);const opened=window.open(url,"_blank","noopener,noreferrer");if(opened)opened.opener=null});
       
       setEngine(getSavedEngine());
       scheduleShortcutLayout();
