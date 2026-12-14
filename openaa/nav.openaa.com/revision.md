@@ -1,12 +1,12 @@
 OpenAA Nav · 美国华人综合导航平台
 
-完整功能表 V1.4 · 2026-12-14（纽约）
+完整功能表 V1.5 · 2026-12-14（纽约）
 
 网站：nav.openaa.com
 业务仓库：alititi-jackie/openaa-nav（main，公开）
 原构想：ID003（简洁实用版）
 
-**状态：正式公开运营，持续开发更新。** 业务基线 d1540b72d42c1e9785ad731ff3c416e7c3b80d88；369条有效资料，UI Kit V0.1.2，搜索 V2 两项 CI 通过，实际浏览器验收仍待完成。以下为当前完整要求，剩余开发依 tasks.md 五阶段执行。
+**状态：正式公开运营，持续开发更新。** 业务基线 6189f57dc408db16c10570a8e08c3fb962fd917d；369条有效资料，UI Kit V0.1.2，搜索 V2 两项 CI 通过，实际浏览器验收仍待完成。以下为当前完整要求，剩余开发依 tasks.md 五阶段执行。
 
 ## 01. 最高设计原则
 
@@ -121,7 +121,7 @@ updated_at 在实际内容修改时由工具更新；priority 由上下箭头产
 
 ## 09. 简单静态架构与 SEO
 
-首选 GitHub + GitHub Actions + GitHub Pages，原生 HTML/CSS/JS、分区 JSON、Node.js 构建脚本及现有公共组件。无需独立服务器。构建期生成真实 HTML、搜索索引、公共 JSON 和 sitemap；静态产物可迁移其他托管平台，站点根路径及域名可配置。
+首选 GitHub + GitHub Actions + GitHub Pages，原生 HTML/CSS/JS、分区 JSON、Node.js 构建脚本及现有公共组件。无需独立服务器。构建期生成真实 HTML、搜索索引、公共 JSON 和 sitemap；NAV-001 已实现独立 SEO 标题、描述、canonical、OG、结构化数据、自动 sitemap 及基础资料校验，修复提交 83d36371bd0e16ec2daa311b840eff65f126d3ce 两项 CI 通过，生成提交 6189f57dc408db16c10570a8e08c3fb962fd917d；动态查询通过浏览器脚本设置 noindex，搜索引擎识别、线上头部及其他验收仍待核查。静态产物可迁移其他托管平台，站点根路径及域名可配置。
 
 ```
 openaa-nav/
@@ -178,4 +178,4 @@ openaa-nav/
 
 **维护原则：**以后只保留一份当前完整方案，新增或修改直接融入对应章节，历史由 Git 保存。功能是否增加，以用户实际需要为准，不为理论评审而增加复杂度。
 
-<div style="color:red">2026-12-14：NAV-001 SEO 与资料基础校验代码已提交，修复路径后两项 CI 通过，静态页面已生成；线上验收保留。NAV-006 开始开发。</div>
+<div style="color:red">2026-12-14：NAV-006 第二阶段主要代码完成。新增离线资料编辑器、JSON/Excel 导入导出与备份、稳定 ID/日期校验、品牌关联及重复候选、链接检查报告；修复 Excel 空白字段往返。业务提交 0378cffa4443e73361e4bff51b7610ed91f77d2e、6ccfe0ddc99458421302c79ed97a7fb8ab496b99，生成提交 c7033656141d42672f0b807cf7d7879146c281a3。两项 CI 成功，线上及人工验收未完成，保留原任务。最新功能表 V1.6。</div>
