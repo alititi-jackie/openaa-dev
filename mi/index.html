@@ -212,45 +212,64 @@
         }
       }
     
-/* OpenAA UI visual snapshot; standalone, no external UI dependency. */
-:root{--oa-page:560px;--oa-content:var(--oa-page);--oa-gutter:16px;--oa-surround:#e2e8f0;--oa-surface:#fff;--oa-shadow:0 0 40px rgba(15,23,42,.12);--oa-brand:#2563eb;--oa-text:#111827;--oa-muted:#6b7280;--oa-border:#e5e7eb;--oa-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}
+</style>
+<style data-openaa-ui="0.20.1">
+:root{--oa-page:560px;--oa-content:var(--oa-page);--oa-gutter:16px;--oa-article:960px;--oa-surround:#fdfefe;--oa-surface:#fff;--oa-header-bg:#f2f7fe;--oa-footer-bg:#f2f7fe;--oa-brand:#1a73e8;--oa-text:#111827;--oa-muted:#6b7280;--oa-border:#d5dce6;--oa-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}
 @media(min-width:768px){:root{--oa-page:760px}}
 @media(min-width:1024px){:root{--oa-page:960px}}
 @media(min-width:1280px){:root{--oa-page:1040px}}
 
-html.oa-layout{background:var(--oa-surround);-webkit-text-size-adjust:100%}html.oa-layout body{box-sizing:border-box;width:100%;max-width:var(--oa-page);margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--oa-surface);box-shadow:var(--oa-shadow);font-family:var(--oa-font)}.oa-wrap{box-sizing:border-box;width:100%;max-width:var(--oa-content);margin-inline:auto;padding-inline:var(--oa-gutter)}
-.site-header{position:sticky;top:0;z-index:100;isolation:isolate;background:rgba(255,255,255,.94);border-bottom:1px solid var(--oa-border);backdrop-filter:blur(12px);font-family:var(--oa-font)}.site-header-inner{box-sizing:border-box;max-width:var(--oa-content);margin:auto;min-height:56px;padding:6px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}.site-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--oa-text);white-space:nowrap}.site-brand img{width:34px;height:34px;border-radius:50%;flex:none}.brand-word{display:flex;align-items:center;gap:7px}.brand-main{font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1}.brand-open{color:var(--oa-brand);font-style:normal}.brand-context{font-size:13px;color:var(--oa-muted);font-weight:400}.brand-dot{width:4px;height:4px;border-radius:50%;background:#9ca3af}.site-actions{display:flex;align-items:center;gap:6px;flex:none}.icon-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#3c4043;padding:0;cursor:pointer}.icon-button svg{width:21px;height:21px}.icon-button:hover{background:#f1f3f4;color:#3c4043}.icon-button:focus-visible{outline:2px solid #93c5fd}.sites-wrap{position:relative}.sites-menu{position:absolute;right:0;top:calc(100% + 6px);box-sizing:border-box;width:136px;padding:6px;background:#fff;border:1px solid #e4e4e7;border-radius:12px;box-shadow:0 4px 14px rgba(32,33,36,.12);z-index:120}.sites-menu[hidden]{display:none}.sites-menu a{display:flex;align-items:center;min-height:38px;padding:0 10px;border-radius:8px;color:#27272a;font-size:13px;text-decoration:none;white-space:nowrap}.sites-menu a:hover,.sites-menu a:focus-visible{background:#f4f4f5}.sites-menu a[aria-current]{font-weight:700}@media(max-width:760px){.site-header-inner{padding-inline:12px;gap:8px}.site-brand{gap:7px}.site-brand img{width:32px;height:32px}.brand-word{gap:6px}.brand-main{font-size:18px}.brand-context{font-size:12px}.site-actions{gap:2px}}@media(max-width:390px){.site-header-inner{padding-inline:10px;gap:6px}.site-brand{gap:6px}.brand-word{gap:5px}.brand-main{font-size:17px}.brand-context{font-size:11px}}
-.footer{box-sizing:border-box;margin-top:48px;border-top:1px solid var(--oa-border);background:#fff;padding:24px 16px 28px;text-align:center;font-family:var(--oa-font);line-height:1.75;color:var(--oa-muted)}.footer nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 20px;margin:0 0 12px;font-size:14px}.footer nav a,.footer nav button{color:#374151;text-decoration:none;font-weight:400}.footer nav button{font:inherit;background:none;border:0;padding:0;cursor:pointer}.footer nav a:hover,.footer nav button:hover{color:var(--oa-brand);text-decoration:underline}.footer nav a[aria-current]{font-weight:700;color:var(--oa-text)}.foot-copy{margin:0;font-size:12px;color:var(--oa-muted)}
-.brand-dot{display:inline-block;font-size:0;flex:none}.footer strong{font-weight:700;color:var(--oa-text)}.site-brand{min-width:0}.site-brand .brand-logo{object-fit:cover}.icon-button{flex:none;-webkit-tap-highlight-color:transparent}.sites-wrap{display:flex}.site-header{width:100%;-webkit-backdrop-filter:blur(12px)}
-.finder{top:56px}.top{right:max(14px,calc((100vw - var(--oa-page))/2 + 14px))}
+html.oa-layout{background:var(--oa-surround);-webkit-text-size-adjust:100%}html.oa-layout body{box-sizing:border-box;width:100%;max-width:var(--oa-page);margin:0 auto;min-height:100vh;min-height:100dvh;background:transparent;border-left:1px solid #1976d2;border-right:1px solid #1976d2;box-shadow:none;font-family:var(--oa-font)}.oa-wrap{box-sizing:border-box;width:100%;max-width:var(--oa-content);margin-inline:auto;padding-inline:var(--oa-gutter)}.oa-wrap-article{box-sizing:border-box;width:100%;max-width:calc(var(--oa-article) + 2*var(--oa-gutter));margin-inline:auto;padding-inline:var(--oa-gutter)}::selection{background:rgba(26,115,232,.18)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--oa-brand,#1a73e8);outline-offset:2px}
+
+.oa-header{position:sticky;top:0;z-index:100;isolation:isolate;background:var(--oa-header-bg,rgba(255,255,255,.94));border-bottom:1px solid var(--oa-border);backdrop-filter:blur(12px);font-family:var(--oa-font)}.oa-header-inner{box-sizing:border-box;max-width:var(--oa-content);margin:auto;min-height:56px;padding:6px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}.oa-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--oa-text);white-space:nowrap}.oa-brand img{width:34px;height:34px;border-radius:50%;flex:none}.oa-brand-word{display:flex;align-items:center;gap:7px}.oa-brand-word b{font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1}.oa-brand-word em{color:var(--oa-brand);font-style:normal}.oa-brand-word small{font-size:13px;color:var(--oa-muted);font-weight:400}.oa-dot{width:4px;height:4px;border-radius:50%;background:#9ca3af}.oa-actions{display:flex;align-items:center;gap:6px;flex:none}.oa-icon{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--oa-icon-color,#3c4043);padding:0;cursor:pointer}.oa-icon svg{width:21px;height:21px}.oa-icon:hover{background:var(--oa-hover,#f1f3f4);color:var(--oa-icon-color,#3c4043)}.oa-icon:focus-visible{outline:2px solid #93c5fd}.oa-sites{position:relative}.oa-menu{position:absolute;right:0;top:calc(100% + 6px);box-sizing:border-box;width:136px;padding:6px;background:var(--oa-surface,#fff);border:1px solid var(--oa-border);border-radius:12px;box-shadow:0 4px 14px rgba(32,33,36,.12);z-index:120}.oa-menu[hidden]{display:none}.oa-menu a{display:flex;align-items:center;min-height:38px;padding:0 10px;border-radius:8px;color:var(--oa-text,#27272a);font-size:13px;text-decoration:none;white-space:nowrap}.oa-menu a:hover,.oa-menu a:focus-visible{background:var(--oa-hover,#f4f4f5)}.oa-menu a[aria-current]{font-weight:700}@media(max-width:760px){.oa-header-inner{padding-inline:12px;gap:8px}.oa-brand{gap:7px}.oa-brand img{width:32px;height:32px}.oa-brand-word{gap:6px}.oa-brand-word b{font-size:18px}.oa-brand-word small{font-size:12px}.oa-actions{gap:2px}}@media(max-width:390px){.oa-header-inner{padding-inline:10px;gap:6px}.oa-brand{gap:6px}.oa-brand-word{gap:5px}.oa-brand-word b{font-size:17px}.oa-brand-word small{font-size:11px}}
+.oa-footer{box-sizing:border-box;margin-top:48px;border-top:1px solid var(--oa-border);background:var(--oa-footer-bg,#fff);padding:24px 16px 28px;text-align:center;font-family:var(--oa-font);line-height:1.75;color:var(--oa-muted)}.oa-footer-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 20px;margin:0 0 12px;font-size:14px}.oa-footer-row a,.oa-footer-row button{color:#374151;text-decoration:none;font-weight:400}.oa-footer-row button{font:inherit;background:none;border:0;padding:0;cursor:pointer}.oa-footer-row a:hover,.oa-footer-row button:hover{color:var(--oa-brand);text-decoration:underline}.oa-footer-row a[aria-current]{font-weight:700;color:var(--oa-text)}.oa-footer-copy{margin:0;font-size:12px;color:var(--oa-muted)}
+.oa-toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:200;max-width:min(92vw,480px);padding:8px 16px;border-radius:12px;background:#27272a;color:#fff;font-size:14px;line-height:1.5;text-align:center;box-shadow:0 8px 24px rgba(15,23,42,.28);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.oa-toast.oa-toast-show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.oa-toast{transition:none}}
+
+.oa-floating-navigation{position:fixed;right:max(16px,calc((100vw - var(--oa-floating-width,1040px))/2 + 16px),env(safe-area-inset-right));bottom:calc(var(--oa-floating-bottom,24px) + env(safe-area-inset-bottom));z-index:50;display:flex;flex-direction:column;gap:8px}
+@media(max-width:1279px){.oa-floating-navigation{--oa-floating-width:960px}}
+@media(max-width:1023px){.oa-floating-navigation{--oa-floating-width:760px}}
+@media(max-width:767px){.oa-floating-navigation{--oa-floating-width:560px}}
+.oa-floating-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--oa-border);border-radius:50%;background:#fff;color:#334155;box-shadow:0 2px 8px rgba(15,23,42,.10);cursor:pointer;transition:background-color .15s,color .15s}
+.oa-floating-button svg{width:22px;height:22px}
+.oa-floating-button[hidden],.oa-floating-navigation[hidden]{display:none!important}
+@media(hover:hover){.oa-floating-button:hover{background:#f8fafc;color:#1a73e8}}
+.oa-floating-button:active{background:#f1f5f9}
+.oa-floating-button:focus-visible{outline:2px solid #1a73e8;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.oa-floating-button{transition:none}}
+@media print{.oa-floating-navigation{display:none!important}}
+
+/* Shared directional glyphs; the same chevron rotated for back navigation. */
+.oa-floating-button[data-oa-scroll-top] svg,.oa-floating-button[data-oa-go-back] svg{display:none}
+.oa-floating-button[data-oa-scroll-top]::before,.oa-floating-button[data-oa-go-back]::before{content:"";display:block;width:22px;height:22px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 15 6-6 6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+.oa-floating-button[data-oa-go-back]::before{transform:rotate(-90deg)}
+
 </style>
   
-  <style>
-    #navProgress{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(37,99,235,0.15);opacity:0;z-index:9999;pointer-events:none}
-    #navProgressBar{height:100%;width:0;background:#2563eb}
-    @media (prefers-reduced-motion: reduce){#navProgress{display:none}}
-  </style>
-<style>html,body{background:#fff!important}body{--bg:#fff;--oa-surface:#fff;--oa-surround:#fff;--oa-shadow:none;box-shadow:none!important}.board,.card{background:#fff;box-shadow:none!important}.finder{background:#fff}.finder input:not(:focus){box-shadow:none}</style><style>html,body,.board,.card,.finder,footer,.links a,.favorite .links a{background:transparent!important}.links a:hover{background:transparent!important}</style></head>
-  <body>
-    <div id="navProgress" aria-hidden="true"><div id="navProgressBar"></div></div>
-    <header class="site-header">
-      <div class="site-header-inner">
-        <a class="site-brand" href="../center.html" aria-label="OpenAA 我的导航">
+  
+<style>html,body{background:#fff!important}body{--bg:#fff;--oa-surface:#fff;--oa-surround:#fff;--oa-shadow:none;box-shadow:none!important}.board,.card{background:#fff;box-shadow:none!important}.finder{background:#fff}.finder input:not(:focus){box-shadow:none}</style><style>html,body,.board,.card,.finder,footer,.links a,.favorite .links a{background:transparent!important}.links a:hover{background:transparent!important}</style><style>html.oa-layout{background:#fff}html.oa-layout body{border:0;background:transparent;--oa-header-bg:#fff;--oa-footer-bg:#fff}.oa-footer{background:transparent}</style></head>
+  <body data-oa-back-fallback="../center.html">
+    
+    <header class="oa-header">
+      <div class="oa-header-inner">
+        <a class="oa-brand" href="../center.html" aria-label="OpenAA 我的导航">
           <img class="brand-logo" src="https://img.openaa.com/logo.png" alt="OpenAA" width="30" height="30" />
-          <span class="brand-word"><span class="brand-main"><span class="brand-open">Open</span>AA</span>
-          <span class="brand-dot" aria-hidden="true">·</span>
-          <span class="brand-context">我的导航</span></span>
+          <span class="oa-brand-word"><b><em>Open</em>AA</b>
+          <span class="oa-dot" aria-hidden="true">·</span>
+          <small>我的导航</small></span>
         </a>
-        <div class="site-actions">
-          <div class="sites-wrap"><button class="icon-button" type="button" data-sites-btn aria-label="OpenAA 家族站点" title="OpenAA 家族站点" aria-expanded="false" aria-controls="sitesMenu">
+        <div class="oa-actions">
+          <div class="oa-sites"><button class="oa-icon" type="button" data-sites-btn aria-label="OpenAA 家族站点" title="OpenAA 家族站点" aria-expanded="false" aria-controls="sitesMenu">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
               <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
               <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
               <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
             </svg>
-          </button><nav class="sites-menu" id="sitesMenu" aria-label="OpenAA 家族站点" hidden><a href="https://openaa.com/" target="_blank" rel="noopener noreferrer">OpenAA</a><a href="https://go.openaa.com/" target="_blank" rel="noopener noreferrer">Go导航</a><a href="https://en.openaa.com/" target="_blank" rel="noopener noreferrer">EN英语</a><a href="https://dmv.openaa.com/" target="_blank" rel="noopener noreferrer">DMV题库</a><a href="https://tools.openaa.com/" target="_blank" rel="noopener noreferrer">Tools工具</a><a href="https://box.openaa.com/" target="_blank" rel="noopener noreferrer">Box百宝箱</a><a href="https://number.openaa.com/" target="_blank" rel="noopener noreferrer">Number手机靓号</a></nav></div>
-          <button class="icon-button" type="button" id="shareButton" aria-label="分享" title="分享">
+          </button><nav class="oa-menu" id="sitesMenu" aria-label="OpenAA 家族站点" hidden><a href="https://openaa.com/" target="_blank" rel="noopener noreferrer">OpenAA</a><a href="https://go.openaa.com/" target="_blank" rel="noopener noreferrer">Go导航</a><a href="https://en.openaa.com/" target="_blank" rel="noopener noreferrer">EN英语</a><a href="https://dmv.openaa.com/" target="_blank" rel="noopener noreferrer">DMV题库</a><a href="https://tools.openaa.com/" target="_blank" rel="noopener noreferrer">Tools工具</a><a href="https://box.openaa.com/" target="_blank" rel="noopener noreferrer">Box百宝箱</a><a href="https://number.openaa.com/" target="_blank" rel="noopener noreferrer">Number手机靓号</a></nav></div>
+          <button class="oa-icon" type="button" id="shareButton" aria-label="分享" title="分享">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="18" cy="5" r="3"></circle>
               <circle cx="6" cy="12" r="3"></circle>
@@ -440,7 +459,7 @@ html.oa-layout{background:var(--oa-surround);-webkit-text-size-adjust:100%}html.
           <a href="https://mail.proton.me/">Proton Mail</a>
           <a href="https://pan.baidu.com/">百度网盘</a>
           <a href="https://www.alipan.com/">阿里云盘</a>
-          <a href="https://www.mediafire.com/">MediaFire</a>>
+          <a href="https://www.mediafire.com/">MediaFire</a>
         </div>
       </section>
 
@@ -470,47 +489,55 @@ html.oa-layout{background:var(--oa-surround);-webkit-text-size-adjust:100%}html.
       </div>
       <div class="empty" id="empty">没有找到匹配的网址</div>
     </main>
-    <button class="top" id="top" aria-label="回到顶部">↑</button>
-    <footer class="footer"><nav><a href="https://go.openaa.com/" target="_blank" rel="noopener">OpenAA Go导航</a><a href="https://m.openaa.com/">OpenAA 个人地址本</a><strong>OpenAA 个人导航</strong></nav><p class="foot-copy">© 2026 m.openaa.com/mi · 个人导航</p></footer>
-    <script>
+    
+    <footer class="oa-footer"><nav class="oa-footer-row"><a href="https://go.openaa.com/" target="_blank" rel="noopener">OpenAA Go导航</a><a href="https://m.openaa.com/">OpenAA 个人地址本</a><strong>OpenAA 个人导航</strong></nav><p class="oa-footer-copy">© 2026 dev.openaa.com/mi · 个人导航</p></footer>
+    <script data-openaa-ui="0.20.1">
+/* Shared behavior; callers retain their own presentation.
+   Merge into window.OpenAAUI, never replace or freeze it: sibling
+   scripts (e.g. toast.js) register their own members on the same
+   object, in any load order. */
+window.OpenAAUI = Object.assign(window.OpenAAUI || {}, {
+  bindMenu(button, menu, beforeToggle = () => {}) {
+    const close = () => { menu.hidden = true; button.setAttribute('aria-expanded','false'); };
+    button.addEventListener('click', e => { e.stopPropagation(); const open = menu.hidden; beforeToggle(); menu.hidden = !open; button.setAttribute('aria-expanded', String(open)); });
+    menu.addEventListener('click', e => e.stopPropagation());
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    return close;
+  },
+  async copyText(value) {
+    if (navigator.clipboard && window.isSecureContext) { try { await navigator.clipboard.writeText(value); return true; } catch (_) {} }
+    const ta = document.createElement('textarea'); ta.value = value; ta.setAttribute('readonly',''); ta.style.position = 'fixed'; ta.style.top = '-9999px'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) {} ta.remove(); return ok;
+  },
+  async share(data, notify) {
+    if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    notify(await this.copyText(data.url));
+  }
+});
+
+(()=>{if(window.__oaToast)return;window.__oaToast=true;
+window.OpenAAUI=window.OpenAAUI||{};
+let el=null,timer=0;
+function ensure(){if(el)return el;el=document.createElement("div");el.className="oa-toast";el.setAttribute("role","status");el.setAttribute("aria-live","polite");document.body.append(el);return el}
+window.OpenAAUI.toast=function(message,ms){const t=ensure();t.textContent=String(message||"");requestAnimationFrame(()=>t.classList.add("oa-toast-show"));if(timer)clearTimeout(timer);timer=setTimeout(()=>{t.classList.remove("oa-toast-show")},ms||2500)};
+})();
+(()=>{if(window.__oaFloatingNavigation)return;window.__oaFloatingNavigation=true;
+function init(){let nav=document.querySelector('.oa-floating-navigation');if(!nav){nav=document.createElement('div');nav.className='oa-floating-navigation';document.body.append(nav)}
+let button=nav.querySelector('[data-oa-scroll-top]');if(!button){button=document.createElement('button');button.type='button';button.className='oa-floating-button';button.dataset.oaScrollTop='';button.setAttribute('aria-label','返回顶部');button.title='返回顶部';button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>';nav.prepend(button)}
+let back=nav.querySelector('[data-oa-go-back]');if(!back){back=document.createElement('a');back.className='oa-floating-button';back.dataset.oaGoBack='';back.setAttribute('aria-label','返回上一页');back.title='返回上一页';back.href=(document.body&&document.body.dataset.oaBackFallback)||'/';if(location.pathname==='/')back.hidden=true;back.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(history.length>1){e.preventDefault();history.back()}});nav.append(back)}
+let pending=false;function update(){pending=false;button.hidden=window.scrollY<=600;const editing=document.activeElement?.matches('input,textarea,[contenteditable=true]');const keyboard=editing&&window.visualViewport&&window.innerHeight-window.visualViewport.height>150;nav.hidden=!!keyboard||!!document.querySelector('dialog[open],[aria-modal="true"]:not([hidden]),.expense-sheet-backdrop.open,.fx-sheet-backdrop.open,.domain-search-panel.open')}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+button.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('pageshow',schedule);window.visualViewport?.addEventListener('resize',schedule);document.addEventListener('focusin',schedule);document.addEventListener('focusout',schedule);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open','aria-modal','class']});update()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();
+
+</script>
+<script>OpenAAUI.bindMenu(document.querySelector("[data-sites-btn]"),document.getElementById("sitesMenu"));</script>
+<script>
       const input = document.getElementById("filter"),
         cards = [...document.querySelectorAll(".card")],
         empty = document.getElementById("empty"),
         board = document.querySelector(".board");
-      document.getElementById("shareButton").addEventListener("click", async () => {
-        const shareData = {
-          title: "OpenAA · 我的导航",
-          text: "个人常用网址导航",
-          url: location.href,
-        };
-        if (navigator.share) {
-          try {
-            await navigator.share(shareData);
-            return;
-          } catch (error) {
-            if (error && error.name === "AbortError") return;
-          }
-        }
-        let copied = false;
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(location.href);
-            copied = true;
-          }
-        } catch (_) {}
-        if (!copied) {
-          const area = document.createElement("textarea");
-          area.value = location.href;
-          area.setAttribute("readonly", "");
-          area.style.position = "fixed";
-          area.style.top = "-9999px";
-          document.body.appendChild(area);
-          area.select();
-          try { copied = document.execCommand("copy"); } catch (_) {}
-          area.remove();
-        }
-        alert(copied ? "链接已复制" : "请手动复制地址栏链接");
-      });
+      document.getElementById("shareButton").addEventListener("click",()=>OpenAAUI.share({title:"OpenAA · 我的导航",url:location.href},ok=>OpenAAUI.toast(ok?"链接已复制":"请手动复制地址栏链接")));
       document.querySelectorAll("a").forEach((a) => {
         if (a.hostname !== location.hostname) {
           a.target = "_blank";
@@ -554,63 +581,8 @@ html.oa-layout{background:var(--oa-surround);-webkit-text-size-adjust:100%}html.
       });
       document.querySelector("#other h2").onclick = () =>
         document.getElementById("other").classList.toggle("open");
-      const topBtn = document.getElementById("top");
-      window.addEventListener(
-        "scroll",
-        () => (topBtn.style.display = scrollY > 500 ? "block" : "none"),
-        { passive: true },
-      );
-      topBtn.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
     </script>
-  <script>
-(function(){var b=document.querySelector('[data-sites-btn]'),m=document.getElementById('sitesMenu');if(!b||!m)return;function close(){m.hidden=true;b.setAttribute('aria-expanded','false')}b.addEventListener('click',function(e){e.stopPropagation();var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open))});document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});m.addEventListener('click',function(e){if(e.target.closest('a'))close()})})();
-</script>
-    <script>
-      /* Top navigation loading progress bar (same spec as openaa.com main site):
-         clicking a same-origin in-site link shows the bar, inner bar eases to 70%
-         over 5s; on a static multi-page site the old page unloads and the bar is
-         gone - the landing page never completes or fades it out. */
-      (function () {
-        var track = document.getElementById('navProgress');
-        var bar = document.getElementById('navProgressBar');
-        if (!track || !bar) return;
-        var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduce) return;
-        var failsafe = null;
-        function reset() {
-          if (failsafe) { clearTimeout(failsafe); failsafe = null; }
-          bar.style.transition = 'none';
-          bar.style.width = '0';
-          track.style.opacity = '0';
-        }
-        function start() {
-          reset();
-          void bar.offsetWidth;
-          track.style.opacity = '1';
-          bar.style.transition = 'width 5s cubic-bezier(0.1, 0.6, 0.2, 1)';
-          bar.style.width = '70%';
-          failsafe = setTimeout(reset, 10000);
-        }
-        document.addEventListener('click', function (e) {
-          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-          var t = e.target;
-          var a = t && t.closest ? t.closest('a') : null;
-          if (!a) return;
-          if (a.target && a.target !== '_self') return;
-          if (a.hasAttribute('download')) return;
-          var href = a.getAttribute('href');
-          if (!href || href.charAt(0) === '#') return;
-          var url;
-          try { url = new URL(a.href); } catch (err) { return; }
-          if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
-          if (url.origin !== location.origin) return;
-          if (url.pathname === location.pathname && url.search === location.search) return;
-          start();
-        }, true);
-        addEventListener('pageshow', function (e) {
-          if (e.persisted) reset();
-        });
-      })();
-    </script>
+  
+    
 </body>
 </html>
