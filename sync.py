@@ -17,7 +17,7 @@ def main():
     failed = False
     counts = {}
     for folder in sorted([*ROOT.iterdir(), *(ROOT / "openaa").iterdir(), *(ROOT / "fengshizupu").iterdir()]):
-        if not folder.is_dir() or (folder.name not in ("template", "openaa-ui", "fengshizupu") and "." not in folder.name):
+        if not folder.is_dir() or folder.name.startswith(".") or (folder.name not in ("template", "openaa-ui", "fengshizupu") and "." not in folder.name):
             continue
         try:
             names = ("plan.md", "standard.md", *FILES) if folder.name == "fengshizupu" else FILES
@@ -25,20 +25,23 @@ def main():
                 names = (*names, "architecture.md")
             data = {name: (folder / name).read_text(encoding="utf-8") for name in names}
             counts[folder.name] = len(re.findall(r"^状态：(?:待讨论|待开发|开发中|待验收)\s*$", data["tasks.md"], re.M))
-            page = folder / "index.html"
-            html = page.read_text(encoding="utf-8")
-            matches = list(PATTERN.finditer(html))
-            if len(matches) != 1:
-                raise ValueError("expected exactly one archive-data block")
-            match = matches[0]
-            if json.loads(match[2]) == data:
-                print(f"OK {folder.name}")
-                continue
-            if args.check:
-                raise ValueError("embedded documents differ from source")
             payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-            page.write_text(html[:match.start(2)] + payload + html[match.end(2):], encoding="utf-8")
-            print(f"Updated {folder.name}")
+            updated = False
+            for page in sorted(folder.glob("*.html")):
+                html = page.read_text(encoding="utf-8")
+                matches = list(PATTERN.finditer(html))
+                if not matches:
+                    continue
+                if len(matches) != 1:
+                    raise ValueError(f"{page.name}: expected exactly one archive-data block")
+                match = matches[0]
+                if json.loads(match[2]) == data:
+                    continue
+                if args.check:
+                    raise ValueError(f"{page.name}: embedded documents differ from source")
+                page.write_text(html[:match.start(2)] + payload + html[match.end(2):], encoding="utf-8")
+                updated = True
+            print(f"{'Updated' if updated else 'OK'} {folder.name}")
         except (OSError, ValueError) as error:
             failed = True
             print(f"ERROR {folder.name}: {error}")
