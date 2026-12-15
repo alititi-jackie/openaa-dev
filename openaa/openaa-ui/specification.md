@@ -1,20 +1,20 @@
 # OpenAA UI · 公共组件库完整功能表
 
-档案版本：V1.1
-核查日期：2026-12-12
-实际组件版本：0.20.1（VERSION）
+档案版本：V1.2
+核查日期：2026-12-15
+实际组件版本：0.23.1（VERSION）
 仓库：alititi-jackie/openaa-ui，main
-代码基线：62f20ba4fe8965b36d630c849f47e44c20d94cea
+代码基线：ec537329ffa7e6b7e（0.23.1）
 预览站：https://ui.openaa.com/
 状态：现行源码及规范核查完成；各接入站实际版本、生产渲染和业务回归尚未逐站验收。
 
 ## 01. 定位与范围
 
-静态 CSS、原生 JavaScript、SVG、品牌资源、HTML 模板及主题配置的共享设计系统；无业务数据库、用户权限或独立业务后台。各业务站本地固定提交同步，禁止运行时跨站加载公共 CSS。新增公共资源须站长批准；单站专用组件留本站。主站不使用本库，独立维护，只作为部分视觉基准及家族链接。Go 内页、EN、DMV、Tools、Number、Domains 六站采用公共框架；Box 部分接入 tokens、页首、返回顶部，保留全宽及自有页脚，不要求对齐公共页首。Go 根首页保留独立几何布局，复用品牌、名单、行为与主题。Domains 仍跟版，但不列入菜单或页脚七站名单。共享库发布不等于各站发布。
+静态 CSS、原生 JavaScript、SVG、品牌资源、HTML 模板及主题配置的共享设计系统；无业务数据库、用户权限或独立业务后台。各业务站本地固定提交同步，禁止运行时跨站加载公共 CSS。新增公共资源须站长批准；单站专用组件留本站。主站不使用本库，独立维护，只作为部分视觉基准及家族链接。Go 内页、EN、DMV、Tools、Number、Domains 六站采用公共框架；Box 部分接入 tokens、页首、返回顶部，保留全宽及自有页脚，不要求对齐公共页首。Go 根首页保留独立几何布局，复用品牌、名单、行为与主题。Domains 仍跟版，但不列入菜单或页脚八站名单。Nav 采用公共框架并已用生成器原型验证方案 B。共享库发布不等于各站发布。
 
 ## 02. 家族名单
 
-sites.json 唯一来源，依次为 OpenAA（openaa.com）、Go导航（go.openaa.com）、EN英语（en.openaa.com）、DMV题库（dmv.openaa.com）、Tools工具（tools.openaa.com）、Box百宝箱（box.openaa.com）、Number手机靓号（number.openaa.com）。当前站加粗，Domains 不出现。名单不等于发布目标清单。主站导航由自己的后台管理。
+sites.json 唯一来源，依次为 OpenAA（openaa.com）、Go搜索（go.openaa.com，2026-12-14 由 Go导航改名）、EN英语（en.openaa.com）、Nav导航（nav.openaa.com，2026-12-14 新增）、DMV题库（dmv.openaa.com）、Tools工具（tools.openaa.com）、Box百宝箱（box.openaa.com）、Number手机靓号（number.openaa.com），共 8 站。当前站 aria-current 加粗，Domains 不出现（成员资格管跟版、名单管露链接）。家族链接（菜单、页脚家族行、反馈、404 按钮）一律本窗口打开（2026-12-15 站长定，废除新窗口惯例）。名单不等于发布目标清单。主站导航由自己的后台管理。
 
 ## 03. 品牌资源
 
@@ -26,11 +26,11 @@ tokens.css：--oa-page 默认 560px，768px 起 760px，1024px 起 960px，1280p
 
 ## 05. 公共页首
 
-header.css、templates/header.html。oa-header 吸顶 top 0、z-index 100；oa-header-inner 最小高 56px，桌面左右 16px，Logo 34px，按钮 44px、SVG 21px。实际 CSS 在宽度 ≤760px 时内边距 12px、Logo 32px，≤390px 内边距 10px。品牌行含 OpenAA 字标、圆点、站名；右侧四方格和分享。菜单右对齐，宽 136px、圆角 12px，项最小高 38px，当前站 aria-current 加粗。禁止额外带边距容器导致偏移。模板为骨架，站点负责链接、名称、图标及名单注入。
+header.css、templates/header.html。oa-header 吸顶 top 0、z-index 100；oa-header-inner 最小高 56px，桌面左右 16px，Logo 34px，按钮 44px、SVG 21px。实际 CSS 在宽度 ≤760px 时内边距 12px、Logo 32px，≤390px 内边距 10px。品牌行含 OpenAA 字标、圆点、站名；右侧四方格和分享。菜单右对齐，宽 136px、圆角 12px，项最小高 38px，当前站 aria-current 加粗。禁止额外带边距容器导致偏移。页首由 shell.mjs renderHeader 构建时生成（品牌小字、四方格菜单、分享钮、icons 原件），站点只传 siteId/siteName/label/home/logo 参数，不得再自拼页首 HTML 或手写内联图标。
 
 ## 06. 公共页脚
 
-footer.css、templates/footer.html：三行（站点导航、家族链接、版权），顶部间距 48px，内边距 24px 16px 28px，链接 14px、版权 12px，自动换行；当前站加粗，版权年份由适配代码更新。DMV 专属介绍及州列表保留在公共页脚之前。Box 自有页脚例外。
+footer.css、templates/footer.html、shell.mjs renderFooter：三行完整规定并由生成器输出。第一行定死四项、无插槽（2026-12-15 站长定）：关于本站 /about/、隐私政策 /privacy/、联系与反馈 https://go.openaa.com/feedback/?site=<siteId>（指定指向 go 站）、添加到桌面按钮（data-install）；EN 页脚「我的收藏」接入时删除。第二行家族行按 sites.json 生成，当前站 aria-current。第三行「© 年 OpenAA · 站名 · 标语」，年份构建时 UTC。顶部间距 48px，内边距 24px 16px 28px，链接 14px、版权 12px。DMV 专属介绍及州列表保留在公共页脚之前。Box 自有页脚例外，但名单数据与反馈 site 参数须跟版修正。
 
 ## 07. 菜单、复制与分享行为
 
@@ -46,19 +46,19 @@ subnav.css：oa-subnav 不吸顶，宽度随正文减双侧 gutter，12px 圆角
 
 ## 10. 控件套
 
-controls.css：oa-btn 主按钮最小高 44px、圆角 12px、14px/800、品牌蓝白字；oa-btn-secondary 独立次按钮，默认边框使用 --oa-border；oa-btn-sm 36px、oa-btn-block 全宽、oa-text-btn 文字按钮。oa-field 输入/下拉/多行最小高 48px、16px、圆角 12px，textarea 最小高 96px；聚焦品牌色边及光圈。oa-search 48px 胶囊搜索框，内部按钮最小高 38px。Go 首页搜索等业务控件例外。
+controls.css：oa-btn 主按钮最小高 44px、圆角 12px、14px/800、品牌蓝白字；oa-btn-secondary 独立次按钮，默认边框使用 --oa-border；oa-btn-sm 36px、oa-btn-block 全宽、oa-text-btn 文字按钮。oa-field 输入/下拉/多行最小高 48px、16px、圆角 12px，textarea 最小高 96px；聚焦品牌色边及光圈。oa-search 48px 胶囊搜索框，内部按钮最小高 38px，含清除钮 oa-search-clear；标记由 shell.mjs renderSearch 生成，行为（过滤/跳转）归各站。Go 首页搜索等业务控件例外。
 
 ## 11. 内容套与文章
 
-content.css：oa-card 白底、16px 圆角及内边距、轻阴影；标题 16px、描述 13px。oa-content 16px/1.9，段距 14px，h1 28px、h2 21px 加 4px 蓝左线、h3 17px、列表项距 7px。正文链接品牌色，悬停下划线，0.20.0 排除 oa-btn 与 oa-btn-secondary，防蓝底蓝字。oa-article-meta 分类及双日期；oa-lead 无底色导语（一篇一个）；oa-toc 目录；oa-faq details 手风琴；oa-note 功能提示框；oa-sources 来源；oa-related 相关阅读。oa-empty 一般空状态，最大宽 420px，不再用于 404。
+content.css：oa-card 白底、16px 圆角及内边距、轻阴影；标题 16px、描述 13px。oa-content 16px/1.9，段距 14px，h1 28px、h2 21px 加 4px 蓝左线、h3 17px、列表项距 7px。正文链接品牌色，悬停下划线，0.20.0 排除 oa-btn 与 oa-btn-secondary，防蓝底蓝字。oa-article-meta 分类及双日期；oa-lead 无底色导语（一篇一个）；oa-toc 目录；oa-faq details 手风琴；oa-note 功能提示框；oa-sources 来源；oa-related 相关阅读。oa-empty 一般空状态，最大宽 420px，不再用于 404。0.23.0 正文元素补全：表格、figure 图注、.oa-video 16:9 嵌入、引用块、代码块。空状态/卡片/按钮为唯一标准，新页面必须用，旧页面随轮次回收。
 
 ## 12. 文章及 SEO 规范
 
-README 0.17.0 定版：slug/title/description/category/publishedAt/updatedAt 必备；JSON-LD Article 含 headline、description、inLanguage、datePublished、dateModified、articleSection、author、publisher、mainEntityOfPage，作者 Organization；双日期同步。页面标题“页面标题｜OpenAA 站名”，meta theme-color 与 manifest theme_color #1a73e8。此为接入规范，库不提供业务文章数据或自动 SEO 生成器。上一篇/下一篇、tags、分页、封面及 figure/blockquote/table 未定为统一硬项。
+README 0.17.0 定版：slug/title/description/category/publishedAt/updatedAt 必备；JSON-LD Article 含 headline、description、inLanguage、datePublished、dateModified、articleSection、author、publisher、mainEntityOfPage，作者 Organization；双日期同步。页面标题“页面标题｜OpenAA 站名”，meta theme-color 与 manifest theme_color #1a73e8。0.23.0 起库提供 SEO head 生成器 shell.mjs renderSeoHead（标题格式、description、canonical、OG、Twitter card、文章时间/分类、JSON-LD 透传），各站不得再手写 head 元信息。上一篇/下一篇、tags、分页维持暂不进标准。
 
 ## 13. 反馈提示
 
-feedback.css、toast.js：OpenAAUI.toast(message, ms)，默认 2500ms，单元素复用、重置计时器，role=status、aria-live=polite；底部 80px 加安全区，最大宽 480px、圆角 12px、深灰白字、减少动态效果时无过渡。禁止各站自制提示或 alert（适用公共提示范围）。
+feedback.css、toast.js：OpenAAUI.toast(message, ms)，默认 2500ms，单元素复用、重置计时器，role=status、aria-live=polite；底部 80px 加安全区，最大宽 480px、圆角 12px、深灰白字、减少动态效果时无过渡。禁止各站自制提示或 alert（适用公共提示范围）。通用弹窗 dialog.css/js（0.22.0，源自 Tools：焦点陷阱、Esc、遮罩关闭、焦点恢复，OpenAAUI.openDialog/closeDialog）；图片灯箱 lightbox.css/js（img[data-lightbox] 点击全屏）；skip-link（renderSkipLink + layout.css .oa-skip）为全站标配；关于/隐私骨架 templates/about.html、templates/privacy.html。
 
 ## 14. 悬浮导航
 
@@ -74,7 +74,7 @@ scripts/install.js、install.css：data-install 入口捕获 beforeinstallprompt
 
 ## 17. 独立 404
 
-templates/404.html 为唯一共享模板：纯白、无页首页脚外框加载条悬浮按钮，CSS 内联，原版 Logo 56–72px，Playfair Display 700 字标及衬线回退，标语“生活在美国，发现更多精彩”，h1 404 桌面 64px、≤480px 56px，说明“这个页面找不到了，可能已被移动或删除。”，三胶囊按钮回首页、GO 首页、OpenAA 主站；同站当前窗口，跨站新窗口。主站保留带壳独立实现；Box 自有代码实现同款正文。外链 Google Fonts 和本地 logo/favicon 仍为资源依赖。
+templates/404.html 为唯一共享模板：纯白、无页首页脚外框加载条悬浮按钮，CSS 内联，原版 Logo 56–72px，Playfair Display 700 字标及衬线回退，标语“生活在美国，发现更多精彩”，h1 404 桌面 64px、≤480px 56px，说明“这个页面找不到了，可能已被移动或删除。”，三胶囊按钮回首页、GO 首页、OpenAA 主站；三按钮一律本窗口打开（0.21.0 起）。404 由 shell.mjs render404 按站名生成，各站不得再存手抄副本。主站保留带壳独立实现；Box 自有代码实现同款正文。外链 Google Fonts 和本地 logo/favicon 仍为资源依赖。
 
 ## 18. 基础主题
 
@@ -90,12 +90,12 @@ index.html、preview.js、tests/subnav.html。预览站可选三基础主题、�
 
 ## 21. 发布与维护
 
-加载顺序 tokens/layout/header/footer，按需要加导航、控件、内容、反馈、主题等。各站固定提交同步原文件，框架适配仅处理参数、插槽、事件和生命周期，不重绘、不正则改公共资源、不用同名本地样式覆盖。生成页改生成模板。发布前检查手机桌面、主题及节日组合、日期边界、焦点、菜单、分享、安装、缓存、离线及业务回归，记录各站固定版本、构建、部署和线上结果。公共库新增资源须站长同意。保留各站独立 URL、SEO、业务及免责声明。
+shell.mjs（0.21.0 方案 B 构建模板）为生成入口：renderHead/renderScripts 输出标准清单 OA_CSS/OA_JS（内容哈希版本号），renderHeader/renderFooter/renderSitenav/renderCrumbs/renderSearch/render404/renderSeoHead/renderSkipLink 生成静态 HTML，浏览器端零渲染；各站同步时须含 shell.mjs、templates/、icons/、sites.json。加载顺序以 OA_CSS 为准。各站固定提交同步原文件，框架适配仅处理参数、插槽、事件和生命周期，不重绘、不正则改公共资源、不用同名本地样式覆盖。生成页改生成模板。发布前检查手机桌面、主题及节日组合、日期边界、焦点、菜单、分享、安装、缓存、离线及业务回归，记录各站固定版本、构建、部署和线上结果。公共库新增资源须站长同意。保留各站独立 URL、SEO、业务及免责声明。
 
 ## 22. 核查发现及未验证事项
 
-0.20.1 已按站长批准更新 README 版本、订正页首手机断点规范、统一次按钮默认边框令牌、404 模板标题改为全角竖线分隔。交互及功能色保留；未全面审计所有边框。深夜黑继续暂不正式启用。0.20.0 基线 CI 成功，0.20.1 CI 与各站跟版、线上效果尚待验收。
+0.21.0–0.23.1 为模板补全批（2026-12-15）：生成器、页脚定死、本窗口、弹窗/灯箱/skip-link/关于隐私骨架、SEO 生成、正文元素。专业口径：未经生产验证的组件不预先入库（骨架屏/表单状态/图标库/通用错误页已撤下，等真实站点验好再收编）；ui 自 0.23.1 冻结，先 Go 试点接入验证生成器，再逐站推广（EN/Tools/Number/DMV/Nav/Box，主站后台单独改本窗口，域名馆归 GPT）。旧站能用就用、影响美观可暂不用；新站一律优先用已验证模板。深夜黑继续暂不正式启用。各站接入与线上验收进行中。
 
 ## 23. 源码索引
 
-VERSION、README.md、AGENTS.md、sites.json；tokens.css、layout.css、header.css、footer.css、navigation.css、subnav.css、controls.css、content.css、feedback.css、toast.js、floating-navigation.css/js、progress.css/js、install.css、scripts/actions.js、scripts/install.js、pwa/manifest.template.json、pwa/sw.js、themes/config.json、themes/theme.css、themes/theme.js、themes/go-home.css、templates/header.html、templates/footer.html、templates/404.html、assets/brand、icons、index.html、preview.js、tests/subnav.html、.github/workflows/preview-check.yml、CNAME。
+VERSION、README.md、AGENTS.md、sites.json；tokens.css、layout.css、header.css、footer.css、navigation.css、subnav.css、controls.css、content.css、feedback.css、toast.js、floating-navigation.css/js、progress.css/js、install.css、scripts/actions.js、scripts/install.js、pwa/manifest.template.json、pwa/sw.js、themes/config.json、themes/theme.css、themes/theme.js、themes/go-home.css、shell.mjs、dialog.css、dialog.js、lightbox.css、lightbox.js、templates/header.html、templates/footer.html、templates/404.html、templates/about.html、templates/privacy.html、assets/brand、icons、index.html、preview.js、tests/subnav.html、.github/workflows/preview-check.yml、CNAME。
