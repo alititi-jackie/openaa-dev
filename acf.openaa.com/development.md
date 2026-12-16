@@ -12,3 +12,5 @@
 - 第06阶段：全系统验收及交付 — development-06.md / development-06.html
 
 完整规格：specification.md；视觉参考：ui-preview.html；任务状态：tasks.md；变更：revision.md。
+
+原功能基线、权限矩阵及功能验收：developer-checklist.md / developer-checklist.html。

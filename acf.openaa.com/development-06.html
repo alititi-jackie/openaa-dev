@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全系统验收及交付</title><style>body{font:16px/1.7 system-ui,sans-serif;max-width:900px;margin:auto;padding:20px;color:#222}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}a{color:#2563eb}button{padding:8px 12px}nav{display:flex;gap:12px;flex-wrap:wrap}</style><nav><a href="development.html">开发目录</a><a href="index.html">项目档案</a><a href="ui-preview.html">视觉参考</a></nav><h1>全系统验收及交付</h1><nav><a href="development-06.md" download>下载 Markdown</a><button onclick="navigator.clipboard.writeText(document.getElementById('content').textContent)">复制本阶段</button></nav><pre id="content"># 第06阶段：全系统验收及交付
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第06阶段开发任务</title><style>body{font:16px/1.7 system-ui;max-width:900px;margin:auto;padding:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}</style><a href="development.html">开发目录</a> · <a href="development-06.md" download>下载本阶段</a><h1>第06阶段开发任务</h1><button onclick="navigator.clipboard.writeText(document.getElementById('content').textContent)">复制内容</button><pre id="content"># 第06阶段：全系统验收及交付
 
 本档案是独立开发交付依据，无需读取历史聊天。先核实最新代码及部署，已完成项直接验收。原有日报表实际成熟样式优先，明确确认变更除外；示意图不要求逐像素复刻。不得新增未确定功能。发现规格冲突或未定义且影响业务、安全、数据的决策，记录并向站长确认，不自行扩展。每阶段提交代码、测试证据、未完成项及档案更新后再进入下一阶段。
 
@@ -14,8 +14,22 @@
 
 视觉验收：独立展示页 ui-preview.html 为功能布局及状态参考，按 UI 编号逐项核对明确确认的变更、公共组件一致性、状态、折叠、弹窗及窄屏三语；原有功能以现有日报表样式为准，不要求逐像素复刻示意图。已确认样式不得擅自改动；新增示意为按已确定功能绘制的参考，若与规格或原已确认样式冲突，以规格及原确认样式为准，提交站长确认后同步修订。记录每项通过/失败/不适用及证据；实际业务、安全、Excel打印仍需独立测试。
 
+开发交付入口：development.html / development.md；按六阶段独立文件执行，每阶段含相关规格原文及执行验收要求。完整规格为权威来源，变更同步阶段文件。无需依赖聊天记录。
+
+
+
+## 12 开发执行细则及待核实边界
+
+- 录入按钮沿用原「确定」：必填完整才保存私人云端草稿；每完成一项记录一项，班后统一提交报表。计划共用机制；同人同类型同周期合并，不同类型独立。提交前领导不可见；正式提交不可撤回或直接改。
+- 源码基线 6839168-dev/acf-site@61e0c8a8382cc3f3bbe7687a76cc2327459b9070：supabase/REPORTS.md 与 20261212130854_report_workflow.sql 明确按工厂自然日计算，默认含当天3天，NULL不限；例如工厂12/15允许12/13–15，12/12逾期，不采用固定72小时。最终实施前复核最新迁移。计划按周期结束。原有补交授权窗口是否仍存在未核实：当前已读文档明确申请及催办，不足以证明独立授权窗口仍有效；第一阶段查完整迁移和界面，若不存在或与现行审批冲突，向站长确认，不擅自新增或删除。
+- 额外授权员工只显示获授权的管理入口，保留员工身份及基本入口；团队查看不自动授予导出、审批、发布等权限。领导作为接收人时管理查看、编辑不等于本人阅读确认，必须主动确认当前版本。
+- 完全删除个人数据不得破坏他人有效报表、审批结果或公共发布内容；审批人/发布人历史引用采用安全保留的必要审计标识，不因账号删除级联删除他人数据。具体关联模型在第一阶段设计并验证。
+- 后台按实际权限显示员工管理、系统名称单位、班次、工序线号、快捷词、时区期限、报表显示、打印、语言、历史回收、备份恢复、日志、关于软件；沿用原有布局，默认折叠，独立保存。默认值未确定的沿用已核实旧配置，不自行发明。
+- 接收人是否包含管理员、接收人名单修改及补交授权窗口等未明确边界，若影响实现须先核实旧行为或请站长确认；不阻塞无关模块。
+- 权限矩阵、基线及测试见 developer-checklist.md；完整规格是唯一权威来源，阶段文件由同一规格生成，不手工维护重复规则。
+
 
 ## 交付
 
-记录代码提交、迁移、测试证据、部署状态、未完成事项；不得以计划代替验收。
+按 developer-checklist.md 对应编号测试并记录证据；更新任务及档案。
 </pre></html>
