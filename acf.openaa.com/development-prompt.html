@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>开发执行指令</title><style>body{font:16px/1.7 system-ui,sans-serif;max-width:800px;margin:auto;padding:20px;color:#222}a{color:#2563eb}textarea{box-sizing:border-box;width:100%;min-height:460px;font:inherit;padding:14px;border:1px solid #ccc;border-radius:8px;resize:vertical}button{background:#2563eb;color:white;border:0;border-radius:8px;padding:12px 20px;font:inherit;cursor:pointer}nav{display:flex;gap:16px;flex-wrap:wrap}</style></head><body><nav><a href="index.html">项目档案</a><a href="development.html">开发交付入口</a></nav><h1>开发执行指令</h1><p>复制以下完整指令，交给开发人员或 GPT Work。执行前以最新档案为准。</p><button id="copy">复制开发指令</button> <a href="development-prompt.md" download>下载 Markdown</a><p id="status" role="status"></p><textarea id="content" readonly>请根据以下完整开发档案，完成 OpenAA 工作管理系统的开发：
+
+https://dev.openaa.com/acf.openaa.com/development.html
+
+先阅读开发总体要求，再按六个阶段依次读取对应的详细开发档案。
+
+开发前必须检查最新业务代码、数据库、PR、部署及开发任务状态。已经完成的功能直接核实验收，不重复开发。
+
+严格遵守完整功能规格、原有日报表系统优先、公共代码复用及视觉验收要求。
+
+不增加未确定的功能，不为了复刻展示图而增加重复代码或修改原有成熟样式。
+
+各阶段完成后进行实际测试，修复发现的问题，并同步更新开发档案及任务状态。能够连续处理的任务直接继续，不需要每完成一个小步骤就询问站长。
+
+最终完成正式部署及全系统验收，并提供详细验收报告。</textarea><script>document.getElementById('copy').onclick=async()=>{const el=document.getElementById('content');try{await navigator.clipboard.writeText(el.value);document.getElementById('status').textContent='已复制';}catch(e){el.focus();el.select();document.getElementById('status').textContent='已选中，请手动复制。';}};</script></body></html>
