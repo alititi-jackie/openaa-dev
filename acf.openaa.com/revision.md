@@ -387,3 +387,13 @@ ACF · 工作管理｜完整功能表
 - 暂缓项：仅授权看团队报表的员工不再显示空「管理功能」折叠栏（tests/team-disclosure.test.mjs 四组合）；前端小隐患：安装指引无 header fallback、找回页改本地 SDK（tests/install-recovery.test.mjs）。
 - CI #280/#285 两次失败均为测试未按产品方式带 x-report-generation 头（产品 work/app.js 全局 fetch 自动带头；业务/完整恢复与所有写路径一样 check_generation），修复提交 b3ddba1；#286 失败为 Supabase safeupdate 拦截恢复函数无 WHERE 的整批 DELETE/UPDATE，修复提交 a51a47a（26 处加 where true，未绕过保护）。最终 CI [#287](https://github.com/6839168-dev/acf-site/actions/runs/50115457702) 全绿。
 - 遗留：已注销员工 preview 仍显示可恢复（点恢复才拒绝）；full 并发令牌含审计段、preview 后审计追加需重新检查；回收站超期条目恢复后会被 cron 清理，UI/文档警告待定；找回页本地 SDK 真机加载待验收；既有迁移重置函数 6 处裸 DELETE 经 RPC 同样会被 safeupdate 拒，待后续新迁移/设计 SQL 重定义修复。
+
+## 2026-12-17 大阶段二：预检阻断 + 阶段02/03/05验收 + 第四阶段安排通知
+
+- 提交 dbdef8d→21f231f→0b79cf7→74a2194→a112c13；CI [#292](https://github.com/6839168-dev/acf-site/actions) 全绿。候选分支 work-management-permissions，未合并 main、未部署、正式库未动。
+- A 已注销员工预检阻断：preview 新增 retired_current_employees 与 missing 同为阻断，full/business 恢复按钮禁用+三语原因，恢复函数服务端拒绝保留补齐。口径：full 按备份时未注销现已注销计数；business 按记录归属人现已注销计数（后果：含已注销员工历史的业务备份不可恢复，待站长确认口径）。
+- B 阶段02/03/05候选验收完成，逐项结论见施工报告。缺陷已修3项：姓名唯一未强制（唯一索引+友好报错+备份重名校验+full两阶段换名；正式迁移前须查存量重名）、身份类授权可授予普通员工（服务端拒绝五项）、一级导航压缩（横滑不压缩）。
+- B 大改动待拍板：全体报表7天分页+加载天数设置未实现（现全量拉取）；计划Excel三列导出未实现；计划侧回收站管理缺失；系统配置可配项部分未实现（时区写死America/New_York）。
+- C 第四阶段工作安排/通知公告完成：共用发布模块（kind区分）、私人草稿不同名单不合并、名单冻结默认仅启用员工、领导同级共同管理、内容变更新版本全员重读/仅名单变更状态保留/无变化no-op、阅读确认绑定版本不可撤销、清除仅隐藏本人、撤销历史保留、审计、RLS仅RPC、generation校验、safeupdate WHERE齐全；前端导航接入、pendingNotice复用不覆盖催办、三语、纯文本导出含阅读名单。
+- D 旧重置函数6处裸DELETE：已登记，绑迁移打包阶段修，本阶段未动。
+- 遗留：安排通知打印未做（随09统一打印模块）、新表未纳入business/full备份清单（publication_*六表+审计，备份扩列时处理）、真机/浏览器实测未做、真实Excel打印未测。
