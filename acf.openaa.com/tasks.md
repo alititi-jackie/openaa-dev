@@ -76,3 +76,11 @@
 - 已开发并通过隔离 SQL、真实 Auth/Edge 接口测试：唯一管理员身份保护、原密码及确认输入校验、员工/领导越权拒绝、登录名称冲突拒绝、失败保留旧凭据、成功后旧会话及刷新令牌和找回令牌失效、管理员 UUID/档案/权限不变、其他员工及领导会话不受影响。私有登录名登记表提供数据库唯一性保护，不改变 Supabase 系统表所有权；并发变更锁已通过 SQL 测试。
 - 第217轮已验证非空工作报表版本、工作草稿、计划版本、计划草稿、计划审批记录、保存凭据更换前后逐条一致；第220轮通过前端结构、六项必填、管理员专属入口及三语文案覆盖测试。网络中断提示结果不明确，不盲目重试。
 - 尚待：真实手机浏览器三语交互及布局验收、并发真实请求及异常恢复专项、全部业务数据类型最终验收、正式迁移前账号重复预检、统一部署。不得使用正式管理员邮箱测试。阶段二仍未正式验收；第三阶段未完事项继续执行。
+
+## 2026-12-17 大阶段：业务数据恢复 + 完整系统恢复 + 暂缓项（候选分支 work-management-permissions，未合并 main、未部署、正式库未动）
+
+- 业务数据恢复 `restore_business_backup`：仅唯一管理员、整批覆盖 13 类、缺失员工拒绝、归一化校验和并发令牌、恢复前快照入 business_restore_history、单事务整批回滚、写后自检、审计、generation 轮换；三语界面。提交 f9edc51–e22db66。
+- 完整系统恢复 `restore_full_backup`：业务+配置+非管理员员工档案+个人设置+额外授权整批覆盖；管理员档案/授权/Auth 凭证不变、login_account 不回滚、审计只追加不回滚、备份后新建员工保留、已注销员工拒绝整批回滚；快照入 full_restore_history；三语界面。提交 7fe9717–0061be7（与下两项同批）。
+- 暂缓项：仅授权看团队报表的员工不再显示空「管理功能」折叠栏（tests/team-disclosure.test.mjs 四组合）；前端小隐患：安装指引无 header fallback、找回页改本地 SDK（tests/install-recovery.test.mjs）。
+- CI #280/#285 两次失败均为测试未按产品方式带 x-report-generation 头（产品 work/app.js 全局 fetch 自动带头；业务/完整恢复与所有写路径一样 check_generation），修复提交 b3ddba1；#286 失败为 Supabase safeupdate 拦截恢复函数无 WHERE 的整批 DELETE/UPDATE，修复提交 a51a47a（26 处加 where true，未绕过保护）。最终 CI [#287](https://github.com/6839168-dev/acf-site/actions/runs/50115457702) 全绿。
+- 遗留：已注销员工 preview 仍显示可恢复（点恢复才拒绝）；full 并发令牌含审计段、preview 后审计追加需重新检查；回收站超期条目恢复后会被 cron 清理，UI/文档警告待定；找回页本地 SDK 真机加载待验收；既有迁移重置函数 6 处裸 DELETE 经 RPC 同样会被 safeupdate 拒，待后续新迁移/设计 SQL 重定义修复。
