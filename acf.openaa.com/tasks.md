@@ -105,3 +105,13 @@
 - 备份扩列：业务/完整备份新增 publication_* 分节与 plan_recycle_bin 分节，旧备份无新分节按空处理仍可预览/恢复；配置备份新增 14 字段共 22 键，旧 8 键备份可恢复、新字段回默认值、预检标 legacy 警告。安装顺序：arrangements-notices 与 report-pagination-config 在备份三文件之前；备份三文件非幂等只装一次。
 - 验证：JS 静态 13 项全过；pgserver 隔离 89/89、fresh 53/53；旧备份/旧配置兼容路径有回归覆盖；CI 真实 Auth 集成 #300 实证。
 - 遗留：既有迁移重置函数 6 处裸 DELETE 待迁移打包阶段修；员工完全删除未处理 publication 草稿作者外键（有草稿员工完全删除会被挡）；旧备份恢复会把 publication/计划回收站清为空（整批覆盖语义，上线说明提示）；真机/真实 Excel 打印未测。
+
+## 2026-12-17 大阶段四：迁移打包 + 全新安装演练（待正式切换）
+
+- 站长定版：新系统完整替换旧系统，旧账号与测试数据全部删除不保留、不回填、不映射，样本 test01–test06 一并删。切换窗口待站长定。
+- 迁移打包 5 文件（提交 ac6007e→21c8f12→0519f33→0bfc4df，CI #304 全绿）：20261217010000 批次0清数据、020000 权限切换、030000 工作/计划（含重置函数裸 DELETE 修复）、040000 账号/发布、050000 配置/备份；18 个 design 功能文件原文逐字入迁移，CI 改跑迁移本身。0bfc4df 修静态断言改防漂移口径（迁移逐字含安排通知 design SQL）。
+- 清数据排批次 0 先行：避 sole-owner 预检、姓名重名索引、删管理员守卫三处拦截。
+- 隔离演练两阶段全过：旧回归+逐批迁移+design 测试；脏数据种子→迁移→空库断言 15 项。首个管理员初始化顺序实证：建号→insert profile 非管理员→临时 disable guard_sole_admin_profile→update is_admin→enable→insert system_owner。管理员邮箱 6839168@gmail.com（站长定，密码切换时定）。
+- 上线清单：~/workspace/your_files/ACF-正式切换清单-2026-12-17.md。
+- 遗留：正式库 storage.objects 引用未核实（切换预检项）；迁移显式 begin/commit 与 CLI 事务叠加有警告无影响；真实 Auth/pg_cron 靠 CI。
+- 状态：未合并 main、未部署、正式库未动，可一键切换待站长定窗口。
