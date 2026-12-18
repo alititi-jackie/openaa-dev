@@ -1,4 +1,4 @@
-请根据以下完整开发档案，完成 OpenAA 工作管理系统的开发：
+OpenAA 工作管理系统已于 2026-12-17 上线 v1.0.0。后续开发/维护请根据以下完整开发档案，先读规格「现行口径」与 tasks.md 剩余项，不要重复开发已上线功能：
 
 https://dev.openaa.com/acf.openaa.com/development.html
 
