@@ -7,7 +7,7 @@
 - [x] 三语小字 9pt，标题 16pt，正文 11pt；Letter 竖向、自动换行及长文分页、无可见表格线；不带已读／未读信息。
 - [x] 原工作安排及通知下载、微信分享接口共用一份 Excel 模板；不改数据库。
 - [x] [PR #58](https://github.com/6839168-dev/acf-site/pull/58) 合并 main `e1f3025`，[CI #582](https://github.com/6839168-dev/acf-site/actions/runs/51186515539) 全部通过，Vercel production READY。
-- [ ] 核实合并后的 [CI #583](https://github.com/6839168-dev/acf-site/actions/runs/51187339815) 完整结果。
+- [x] 合并后的 [CI #583](https://github.com/6839168-dev/acf-site/actions/runs/51187339815) 完整通过。
 - [ ] Muse 真机复验手机长日期、发布人/时间完整显示、WPS打开与 Letter 打印，短文整洁、长文续页以及微信原生分享。
 - [ ] 复验通过后再由站长决定 QA 数据清理；本次没有清理任何正式数据。
 
