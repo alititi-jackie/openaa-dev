@@ -1,5 +1,13 @@
 # OpenAA 工作管理系统 · 分阶段开发任务
 
+## 2026-12-22 发布最终确认（主分支 `87d0a6c`）
+
+- [x] PR #57 统一工作安排／通知文书功能，生产迁移和数据数量前后核验完成。
+- [x] iOS/微信原生分享点击事件修复：Excel 生成改为模块静态加载、用户按分享按钮时同步调用系统文件分享，避免异步模块加载让分享手势失效；下载、分享仍是同一份 XLSX 文件。
+- [x] [CI #575](https://github.com/6839168-dev/acf-site/actions/runs/51146231643)、[CI #576](https://github.com/6839168-dev/acf-site/actions/runs/51147219982)、[CI #577](https://github.com/6839168-dev/acf-site/actions/runs/51147610431) 全绿；Vercel production READY、main `87d0a6c`。
+- [ ] Muse 定向手测：微信传输附件、WPS/Excel 竖排打印、长文换页、旧安排多项保存后的新编辑器展示、领导和员工已阅读行为；通过后站长才确认清理 QA 数据。
+
+
 ## 2026-12-22 已完成：统一工作安排、通知及正式 Excel 文件
 
 - [x] [PR #57](https://github.com/6839168-dev/acf-site/pull/57) 合并 main `ac7c248`；[CI #575](https://github.com/6839168-dev/acf-site/actions/runs/51146231643) 全绿；Vercel 正式部署 READY。
@@ -8,7 +16,7 @@
 - [x] 旧多项安排、旧无标题版本、旧 PWA 保存请求及备份恢复兼容；新草稿不自动合并；阅读提醒／统计与后台审计保留。
 - [x] 已应用安全增量迁移；原管理员、测试人员和业务数据未清理。
 - [ ] Muse 定向人工检查：旧安排→新界面、单正文草稿、重复保存；微信发送 Excel；iPhone / Android / WPS 实际打开及打印，长正文跨页；系统内已阅读／管理端阅读统计。
-- [ ] 主分支 [CI #576](https://github.com/6839168-dev/acf-site/actions/runs/51147219982) 最终结果单独核验；未完成前不标记为通过。
+- [x] 主分支 [CI #576](https://github.com/6839168-dev/acf-site/actions/runs/51147219982) 已通过。
 - [ ] 站长确认复检通过后再处理 QA 数据，不得再次整站清库。
 
 

@@ -1,8 +1,16 @@
 ACF · 工作管理｜完整功能表
 
+## 2026-12-22 PR #57 最终发布核验（全部自动通过）
+
+- 完整功能改造合并 main `ac7c248`，随后针对 iPhone/微信原生分享点击授权做同步加载修正，**最新正式代码 `87d0a6c`**；Vercel production [deployment](https://vercel.com/helloku/acf-site/6JP94YmCwziujGKV79XuXzMr1ao2) READY。
+- [CI #575](https://github.com/6839168-dev/acf-site/actions/runs/51146231643)（PR）、[CI #576](https://github.com/6839168-dev/acf-site/actions/runs/51147219982)（合并后）、[CI #577](https://github.com/6839168-dev/acf-site/actions/runs/51147610431)（最终分享修正）三轮全绿；最后一次通过34步，包括25项 Node、真实 Auth、隔离数据库、正式文件 Excel、独立新建基线、备份校验。
+- 数据库增量迁移已正式应用并复核。前后认证账号5、档案5、已发布3、版本3、接收关系11、阅读3、隐藏0，全部不变；QA 账号与旧安排内容未删除。
+- 本轮开发关闭；剩余仅 Muse **真实微信分享、WPS/Excel 打开与 Letter 打印、旧版多项安排编辑**的人工复验。
+
+
 ## 2026-12-22 工作安排／通知公告统一及正式 Excel 文书（PR #57，已上线）
 
-- ACF [PR #57](https://github.com/6839168-dev/acf-site/pull/57) 已合并到 main `ac7c248`；[CI #575](https://github.com/6839168-dev/acf-site/actions/runs/51146231643) 全部通过（25项 Node、SQL、真实 Auth、候选初始化基线复现）。Vercel production READY；main CI #576 待最终核实。
+- ACF [PR #57](https://github.com/6839168-dev/acf-site/pull/57) 已合并到 main `ac7c248`；[CI #575](https://github.com/6839168-dev/acf-site/actions/runs/51146231643) 全部通过（25项 Node、SQL、真实 Auth、候选初始化基线复现）。Vercel production READY；main [CI #576](https://github.com/6839168-dev/acf-site/actions/runs/51147219982) 已通过。
 - 统一编辑器：工作安排为「工作安排标题→开始/结束日期（默认明天）→**一个工作内容正文框**→接收人」，通知公告为「通知标题→通知正文→接收人」。工作安排不再“新增一项／删除此项”；两者共用通用输入、草稿、接收人、权限及阅读组件。工作安排标题新建时必填；旧数据无标题时显示默认“工作安排”，原多个项目按顺序以空段分隔呈现、编辑时合入一个正文；旧版本原记录不重写。
 - 统一导出：工作安排和通知公告的「下载／分享」共同生成同一份单工作表 `.xlsx`，Letter 竖版、无可见格线及边框，左上角中英西文件类型，居中大标题，左侧中英西工作日期（安排专有）和接收对象，正文按原段落完整显示，右侧三语发布人、真实发布时间；超长文字拆行并自动分页。微信系统文件分享受设备支持限制，不支持时自动下载供人工转发。**Excel 不显示已读、未读、阅读人或历史版本；ACF 内保留所有已阅读确认与管理统计。**
 - 数据库前向兼容迁移 `supabase/migrations/20261222210000_unified_publication_documents.sql` 正式已应用：允许工作安排标题、单正文，新工作安排不同保存请求不再按相同日期／接收人自动合并，原请求ID重试仍幂等；旧缓存 PWA 及历史多项无标题安排继续被允许；完整／业务 JSON 备份校验兼容新旧格式。无清库及账号删除。
