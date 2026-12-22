@@ -1,5 +1,15 @@
 ACF · 工作管理｜完整功能表
 
+## 2026-12-22 统一正式公文排版及手机日期溢出修复（PR #58）
+
+- 正式站两张截图发现：工作安排卡片标题和完整日期挤在一行，手机右侧溢出；原工作安排／通知 `.xlsx` 三语标签偏大、落款可能裁切、标题正文主次不够清晰。
+- [PR #58](https://github.com/6839168-dev/acf-site/pull/58) **一次合并** main `e1f3025`，[CI #582](https://github.com/6839168-dev/acf-site/actions/runs/51186515539) 全部通过，Vercel production READY；合并后的 [CI #583](https://github.com/6839168-dev/acf-site/actions/runs/51187339815) 待最终核实。
+- 工作安排、通知卡片共用 `publicationRecordCard()`：长标题可换行；工作安排将工作日期移到标题下单独一行；CSS 精确限于 `.publicationCard`，不影响日报、团队报表。
+- 工作安排和通知继续共用 `publicationXlsx()`：Letter 竖版、隐藏表格线，左上三语文件类型及工作日期（仅工作安排）、接收对象**9pt 灰色小字，位于标题上方**；标题 16pt 居中加粗，**紧接 11pt 正文**；落款的发布人／发布时间三语标签、真实数值拆成独立小行靠右；保留原始正文段落，长内容跨页不截断；缩减冗余留白。下载和分享生成同一份 XLSX。
+- 代码涉及 `work/publications.js`、`work/styles.css`、`work/export.js`，专项测试 `tests/publication-document.test.mjs`、`tests/plan-export.test.mjs`。无 Supabase 迁移，未修改角色、权限、记录、阅读状态、管理员或 QA 账号。
+- **仍待 Muse 真机验收**：iPhone 工作安排长日期不溢出；微信 XLSX 附件分享、WPS/Excel 打开、打印预览及长正文跨页；通知与工作安排视觉一致。自动 CI 通过不能替代设备实测。
+
+
 ## 2026-12-22 PR #57 最终发布核验（全部自动通过）
 
 - 完整功能改造合并 main `ac7c248`，随后针对 iPhone/微信原生分享点击授权做同步加载修正，**最新正式代码 `87d0a6c`**；Vercel production [deployment](https://vercel.com/helloku/acf-site/6JP94YmCwziujGKV79XuXzMr1ao2) READY。
