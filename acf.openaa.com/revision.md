@@ -1,5 +1,12 @@
 ACF · 工作管理｜完整功能表
 
+## 2026-12-22 Muse 人工验收问题合并修复（最新记录）
+
+- ACF [PR #56](https://github.com/6839168-dev/acf-site/pull/56) 已合并 main `a401dfb`；[CI #568](https://github.com/6839168-dev/acf-site/actions/runs/51115644359) 全部通过（24 项 Node、浏览器、SQL、真实 Auth、独立基线恢复），Vercel production READY。main CI #569 另行复核。
+- 一次整合7组用户反馈：①班次日/夜兼容中英西旧存值，工作卡片、复制及 Excel 按当前语言显示（保留未知自定义班次和历史原值）；②没有员工身份管理权限的角色不再看到空白员工管理卡片；③管理员统一回收站提前至管理下拉，并明确提示包含回收站；④安排通知前端移除重复的历史按钮，后台版本与审计不删；⑤团队报表和团队计划员工筛选对停用/已删账号加状态标签，不更改历史姓名；⑥员工资料查看采用共用 XLSX 生成器多工作表，**永久删除前的 JSON 安全备份及完整系统 JSON 恢复不变**；⑦新增员工初始密码复用显示/隐藏眼睛按钮，登录/重置/找回密码原有组件统一。
+- 主要变更：work/app.js、ui.js、shifts.js、employee-labels.js、export.js、publications.js、messages.js；新增 tests/muse-qa.test.mjs，并同步更新旧静态测试。无数据库迁移、无清库、无账号/认证/权限数据写入。
+- **仍待 Muse 人工定向复验**：中文报表旧西语班次、qa04 仅团队查看下的管理入口、管理员五类回收站的真实打开与恢复、密码眼睛在手机浏览器、停用/已删除员工筛选、WPS/Excel 打开多表 XLSX 与安全 JSON 下载并存。保留 QA 账号及资料至站长确认清理。
+
 ## 2026-12-22 全站重构收尾完成（代码、数据库、自动验收与测试数据清理）
 
 - 系统设置与管理操作：[PR #47](https://github.com/6839168-dev/acf-site/pull/47) 已合并 main `1619647`，[CI #540](https://github.com/6839168-dev/acf-site/actions/runs/50928585207) 和 [CI #541](https://github.com/6839168-dev/acf-site/actions/runs/50931148359) 全绿，Vercel production READY；个人设置、系统配置、目录维护及清理共用保存互斥和账号复核，密码/管理员邮箱/重置重新认证保护。PR #40–46 已合并；前端重构本轮完成，待全站人工验收。
