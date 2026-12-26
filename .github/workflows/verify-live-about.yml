@@ -80,7 +80,15 @@ jobs:
                               raise ValueError('HTTP ' + str(resp.status))
                           page = Page()
                           page.feed(resp.read().decode('utf-8'))
-                      if '让美国华人的生活更简单' not in ''.join(page.text):
+                      visible = ''.join(page.text)
+                      internal_copy = ('原有纽约地址导航', '保留原始来源并逐步整理、去重和核查', '资料主要整合自 OpenAA 主站')
+                      if any(phrase in visible for phrase in internal_copy):
+                          raise ValueError('internal migration wording is present')
+                      if domain == 'nav.openaa.com' and '本站汇集美国各类官方网站' not in visible:
+                          raise ValueError('updated Nav source description is missing')
+                      if domain == 'go.openaa.com' and '资料来源与维护' not in visible:
+                          raise ValueError('updated Go source description is missing')
+                      if '让美国华人的生活更简单' not in visible:
                           raise ValueError('shared brand text missing or old deploy')
                       if page.links != expected:
                           raise ValueError('missing family links: ' + ', '.join(sorted(expected - page.links)))
