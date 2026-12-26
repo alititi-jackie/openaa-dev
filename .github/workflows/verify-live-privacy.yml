@@ -1,0 +1,75 @@
+name: Verify live OpenAA privacy policies
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/verify-live-privacy.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Verify published privacy policy content by site
+        run: |
+          python3 - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          from html.parser import HTMLParser
+          from urllib.request import Request, urlopen
+          import time
+
+          ids = ['main','go','en','nav','dmv','tools','box','number']
+          analytics = {'main','go','dmv','tools'}
+
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.skip = 0
+                  self.text = []
+                  self.links = []
+              def handle_starttag(self, tag, attrs):
+                  if tag in ('script','style'):
+                      self.skip += 1
+                  if tag == 'a' and not self.skip:
+                      self.links.append(dict(attrs).get('href',''))
+              def handle_endtag(self, tag):
+                  if tag in ('script','style'):
+                      self.skip = max(0, self.skip-1)
+              def handle_data(self, data):
+                  if not self.skip:
+                      self.text.append(data)
+
+          def verify(site):
+              domain = 'openaa.com' if site == 'main' else site + '.openaa.com'
+              url = 'https://' + domain + ('/privacy' if site == 'main' else '/privacy/')
+              for attempt in range(8):
+                  try:
+                      with urlopen(Request(url, headers={'User-Agent':'OpenAA website verification','Cache-Control':'no-cache'}), timeout=25) as resp:
+                          assert resp.status == 200, resp.status
+                          page = Page()
+                          page.feed(resp.read().decode('utf-8'))
+                      visible = ''.join(page.text)
+                      for phrase in ('2026-12-26','隐私政策','信息保护与个人选择'):
+                          assert phrase in visible, 'missing ' + phrase
+                      assert ('网站访问统计' in visible) == (site in analytics), 'statistics scope mismatch'
+                      assert any('feedback/?site='+site in link for link in page.links), 'missing feedback'
+                      if site != 'main':
+                          assert any(link.rstrip('/') == 'https://openaa.com/privacy' for link in page.links), 'main policy link missing'
+                      if site == 'box':
+                          assert 'Tool inputs and file processing' in visible, 'English policy missing'
+                      if site == 'nav':
+                          assert '不提供地区选择与定位功能' in visible, 'current location scope missing'
+                      return domain + ': PASS'
+                  except Exception as e:
+                      last = str(e)
+                      if attempt < 7:
+                          time.sleep(45)
+              return domain + ': FAIL (' + last + ')'
+
+          with ThreadPoolExecutor(max_workers=8) as executor:
+              results = list(executor.map(verify, ids))
+          print('\n'.join(results))
+          if any(': FAIL' in line for line in results):
+              raise SystemExit(1)
+          PY
