@@ -1,0 +1,101 @@
+name: Verify live OpenAA about pages
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/verify-live-about.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Verify published text and eight site links
+        run: |
+          python3 - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          from html.parser import HTMLParser
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlparse
+          import time
+
+          domains = ['openaa.com', 'go.openaa.com', 'en.openaa.com', 'nav.openaa.com', 'dmv.openaa.com', 'tools.openaa.com', 'box.openaa.com', 'number.openaa.com']
+          expected = set(domains)
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.skip = 0
+                  self.heading = False
+                  self.htext = ''
+                  self.find_list = False
+                  self.in_list = 0
+                  self.links = set()
+                  self.external_tabs = []
+                  self.text = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag in ('script', 'style'):
+                      self.skip += 1
+                  if self.skip:
+                      return
+                  if tag == 'h2':
+                      self.heading = True
+                      self.htext = ''
+                  if tag == 'ul' and (self.find_list or self.in_list):
+                      self.in_list += 1
+                  if tag == 'a' and self.in_list:
+                      p = urlparse(attrs.get('href', ''))
+                      if p.hostname in expected:
+                          self.links.add(p.hostname)
+                          if attrs.get('target') == '_blank':
+                              self.external_tabs.append(p.hostname)
+              def handle_endtag(self, tag):
+                  if tag in ('script', 'style'):
+                      self.skip = max(0, self.skip - 1)
+                      return
+                  if self.skip:
+                      return
+                  if tag == 'h2':
+                      self.heading = False
+                      if 'OpenAA 系列网站' in self.htext:
+                          self.find_list = True
+                  if tag == 'ul' and self.in_list:
+                      self.in_list -= 1
+                      if not self.in_list:
+                          self.find_list = False
+              def handle_data(self, data):
+                  if self.skip:
+                      return
+                  self.text.append(data)
+                  if self.heading:
+                      self.htext += data
+
+          def verify(domain):
+              url = 'https://' + domain + ('/about' if domain == 'openaa.com' else '/about/')
+              for attempt in range(3):
+                  try:
+                      with urlopen(Request(url, headers={'User-Agent':'OpenAA website verification', 'Cache-Control':'no-cache'}), timeout=30) as resp:
+                          if resp.status != 200:
+                              raise ValueError('HTTP ' + str(resp.status))
+                          page = Page()
+                          page.feed(resp.read().decode('utf-8'))
+                      if '让美国华人的生活更简单' not in ''.join(page.text):
+                          raise ValueError('shared brand text missing or old deploy')
+                      if page.links != expected:
+                          raise ValueError('missing family links: ' + ', '.join(sorted(expected - page.links)))
+                      if page.external_tabs:
+                          raise ValueError('family links open in new window: ' + ', '.join(page.external_tabs))
+                      return domain + ': PASS (shared text, all eight links)'
+                  except Exception as e:
+                      last = str(e)
+                      if attempt < 2:
+                          time.sleep(45)
+              return domain + ': FAIL (' + last + ')'
+
+          with ThreadPoolExecutor(max_workers=8) as executor:
+              results = list(executor.map(verify, domains))
+          print('\n'.join(results))
+          if any(': FAIL' in line for line in results):
+              raise SystemExit(1)
+          PY
