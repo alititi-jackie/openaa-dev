@@ -113,3 +113,5 @@ VERSION、README.md、AGENTS.md、sites.json；tokens.css、layout.css、header.
 privacy.json 按站点选择适用条款，统一更新时间、数据管理、第三方服务、信息保护、反馈及政策更新说明。UI 0.26.0 提供 getPrivacyContent(siteId,locale,options) 与 renderPrivacyContent，返回正文而不改变既有布局。Box 中英文同步；主站仅消费固定版本的数据。四站（主站、Go、DMV、Tools）实际存在访问统计，另四站不新增统计；主站统计客户端仅传来源 origin（不含路径和查询参数），原有服务器安全日志与账号数据不改变。Nav 保留搜索网址及定位权限的实际说明。发布与手机电脑验收分别记录，不以构建通过代替正式验收。
 
 <div style="color:red">2026-12-26：主站反馈例外。站长确认原主站 /feedback 不走 Go 反馈。公共组件 0.26.1 和主站隐私页分别修正，七个子站保持现有入口，未改反馈表单、记录和后台处理。相关 PR：openaa-ui #9、openaa-app #137。正式验收见隐私政策检查。</div>
+
+<div style="color:red">2026-12-26：站长再次明确主站独立开发，七个子站统一开发为最高优先级固定规范。此为规范澄清，不改变业务功能、公共组件版本、部署或待办数量。</div>
