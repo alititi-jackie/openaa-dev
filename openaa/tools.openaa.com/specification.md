@@ -1,10 +1,12 @@
-# OpenAA Tools 工具库 · 完整功能表 V1.0
+# OpenAA Tools 工具库 · 完整功能表 V1.1
 
 核查日期：2026-12-12
 仓库：alititi-jackie/openaa-tools（main）
 代码基线：c89b67050c9a06f326309998a5ee243772a53b7a
 正式域名：https://tools.openaa.com/
 性质：源码核查版；注册表已核对，未独立运行构建、逐项计算或逐篇攻略审校。
+
+本次补充：2026-12-26（仅关于本站及共享品牌功能，其他功能保留上次核查基线）。
 
 ## 01. 定位及架构
 美国华人免费中文在线工具库，Astro 7.3.5 静态HTML、TypeScript6、浏览器按需JS，无登录、业务数据库或跨设备自动同步。外部查询、统计及链接需要联网。独立于Box和主站登录工具；不混用存储或凭据。
@@ -26,7 +28,7 @@ DMV证件（4）：6-points-calculator、document-checker、real-id-checker、re
 除美国生活中的五个/usa/工具及DMV四件套外，注册路径为/tools/<id>/。以上为注册清单，不代表每项交互均已人工验收。
 
 ## 05. 公共外壳及交互
-BaseLayout统一Header/Footer、metadata、主题、公共CSS、安装、进度、actions、浮动导航、toast；ToolLayout统一面包屑、收藏、正文、相关攻略、相关工具、生态推荐、返回及分享；GuideLayout生成攻略。同步脚本固定UI 558f19c295c1589279cfdc0ce53622e2339d5d50，本地同步品牌及七站名单。site.ts仍自行绑定菜单及分享，需核查与公共actions重复绑定。独立生活账本不使用BaseLayout，保留专用移动布局、Header、独立进度/分享及SEO；不可直接覆盖其特殊交互。
+BaseLayout统一Header/Footer、metadata、主题、公共CSS、安装、进度、actions、浮动导航、toast；ToolLayout统一面包屑、收藏、正文、相关攻略、相关工具、生态推荐、返回及分享；GuideLayout生成攻略。同步脚本固定UI cf8b88f5d239e1bea18afd741db2f33c71b789d1（0.25.0），本地同步品牌及八站名单。site.ts仍自行绑定菜单及分享，需核查与公共actions重复绑定。独立生活账本不使用BaseLayout，保留专用移动布局、Header、独立进度/分享及SEO；不可直接覆盖其特殊交互。
 
 ## 06. 通用计算器
 features/calculator.js按工具ID动态加载lib/calculators/functions/<id>.js的calculate；按钮防重复、Enter计算、异常提示，standard/advanced共用输入、结果及格式。复杂工具独立模块；注册表指定modules/styles。输入、公式、边界、舍入、错误结果与复制需逐工具测试，不以静态构建代替计算正确性。
@@ -66,6 +68,12 @@ seo-guides.json DMV攻略；tool-guides目录现有52份JSON文件（按树目�
 
 ## 18. 分享、隐私及SEO
 通用分享canonical，首页保留category/q，Web Share取消不复制，失败clipboard再prompt；生活账本独立分享本页标题及URL。通用复制结果、打印、反馈；密码复制回退未检查execCommand结果。BaseLayout统一title/description/canonical/OG/Twitter/JSON-LD、主站统计tracker；账本独立metadata且未见加载该统计脚本。首页OCR描述与注册表不符，英文/西文攻略OG locale固定zh_CN需核查。隐私说明应覆盖真实外部请求和本地历史。
+
+### 关于本站与 OpenAA 品牌（2026-12-26）
+
+/about/ 说明美国华人生活工具主站定位、Box 通用工具辅助分工、免登录和本地记录；明确 Tools 本地账本与主站云端账本独立、不自动同步，部分联网查询工具依赖第三方。Astro 构建时复用公共静态片段，保留隐私及反馈。
+
+本批代码：7eaca649cd0b3a72842fb0018f092957b6ea02d4（[PR #49](https://github.com/alititi-jackie/openaa-tools/pull/49)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验统一记录在 OpenAA UI 的 UI-ABOUT-20261226；不等同于所有业务功能全面验收。
 
 ## 19. PWA与缓存
 BaseLayout实际注册根/sw.js（README称未注册已过时）；根worker预缓存首页及图标，哈希资源cache-first，isImageRequest将整个/usa/归入cache-first且早于导航判断，可能缓存旧HTML。postbuild为expense-record、usd-rmb、nyc-attractions、life-ledger四个作用域生成worker，版本commit或时间戳，预缓存全部_astro JS/CSS及页面资源；账本独立注册./sw.js并含guide。各scope清理自己的旧缓存，当前生成worker用全局caches.match，可能跨缓存取旧资源。须验证根与scope交接、升级、离线、容量及安装；不擅自取消离线功能。

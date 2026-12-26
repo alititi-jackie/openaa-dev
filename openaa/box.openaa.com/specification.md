@@ -1,10 +1,12 @@
-# OpenAA Box 百宝箱 · 完整功能表 V1.0
+# OpenAA Box 百宝箱 · 完整功能表 V1.1
 
 核查日期：2026-12-12
 仓库：alititi-jackie/openaa-box（main）
 代码基线：c66de8dbba795da18a9585613935292fb5450854
 正式域名：https://box.openaa.com/
 性质：源码核查版；未逐工具执行或独立构建。
+
+本次补充：2026-12-26（仅关于本站及共享品牌功能，其他功能保留上次核查基线）。
 
 ## 01. 定位与授权
 全球多语言免费在线工具箱，侧重文件、媒体、文本、数据及计算；与美国华人生活工具库 Tools 分开维护，互相推荐。基于 OmniTools MIT 项目，上游基线3bbca2fdc076d972ff21144e58dd6ef0480655f0；保留 LICENSE、public/LICENSE.txt及原版权。项目版本0.6.0。
@@ -51,7 +53,7 @@ Hero搜索、分类目录、用户类型筛选；14分类顺序为image-generic�
 ToolLayout统一标题、描述、分类相关工具；ToolContent、ToolInputAndResult、输入/输出组件、选项、示例、反馈及下载。四个指定工具有Tools推荐链接，关于页也互链。保留独立媒体及编辑器交互；不强行统一所有工具内部布局。
 
 ## 13. 公共组件及响应式
-prebuild固定UI提交7fba4484dbc71f25091b64096803eb71720e1990（0.20.0），同步站点名单、tokens、layout、header、footer、controls、content、navigation、feedback、toast、actions、install、浮动导航及图标。当前实际已采用--oa-page宽度、双边线、flex短页页脚贴底、oa-wrap，不能沿用旧档案“全宽独立外壳”描述。MUI适配保留；480px以下按钮36px，350px以下32×36，与公共44px不同，需评估窄屏例外。Navbar顺序语言/主题/四方格/分享，Box当前项加粗。分享优先公共UI，回退原生/剪贴板/prompt；页脚关于、隐私、反馈、安装、七站及版权。404不渲染外壳。
+prebuild固定UI提交cf8b88f5d239e1bea18afd741db2f33c71b789d1（0.25.0），同步站点名单、tokens、layout、header、footer、controls、content、navigation、feedback、toast、actions、install、浮动导航及图标。当前实际已采用--oa-page宽度、双边线、flex短页页脚贴底、oa-wrap，不能沿用旧档案“全宽独立外壳”描述。MUI适配保留；480px以下按钮36px，350px以下32×36，与公共44px不同，需评估窄屏例外。Navbar顺序语言/主题/四方格/分享，Box当前项加粗。分享优先公共UI，回退原生/剪贴板/prompt；页脚关于、隐私、反馈、安装、八站及版权。404不渲染外壳。
 
 ## 14. 语言与主题
 11语言en/zh/es/fr/de/pt/ja/hi/nl/ru/uk，13命名空间，本地JSON、英文回退、lang缓存及html lang更新。页脚和信息页仅中英，示例亦有英文。主题light/dark/system循环，theme本地存储，监听系统主题；Box自有暗色变量，不直接等同公共主题。localStorage读取未捕获异常，受限环境需验证。
@@ -61,6 +63,12 @@ index.html root初始opacity0，MutationObserver检测内容后等待、4秒兜�
 
 ## 16. SEO
 build-pages.mjs遍历真实注册导入及meta，展开generic-calc，生成各工具/分类/关于/隐私静态入口、404、sitemap、release.json及.nojekyll。英语metadata必须存在，中文回退英语；静态正文包含中英文描述及相关链接，React客户端PageSeo更新。seo.mjs统一canonical尾斜杠、OG/Twitter、WebSite/CollectionPage/WebApplication/WebPage、BreadcrumbList；首页品牌词Box百宝箱/工具箱/实用工具库。静态默认英语与中文正文并存，语言切换不产生独立语言URL。verify-seo构建校验；不保证搜索排名。
+
+### 关于本站与 OpenAA 品牌（2026-12-26）
+
+/about/ 保留中英文、自有 React/MUI 布局、OmniTools MIT 许可与浏览器/外部处理披露，使用固定版本共享品牌和八站双语数据。build-pages.mjs 同步提供静态可抓取中文与英文关于正文，反馈 site=box；与 Tools 主、副分工明确。
+
+本批代码：f7d32219ba825a2f15a3204ac2f9b13cdb226200（[PR #10](https://github.com/alititi-jackie/openaa-box/pull/10)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验统一记录在 OpenAA UI 的 UI-ABOUT-20261226；不等同于所有业务功能全面验收。
 
 ## 17. 隐私与第三方
 关于及隐私页2026-12-09说明浏览器处理、第三方资源、SimplePDF、用户提供URL、偏好存储、GitHub Pages及反馈。应按实际工具网络行为细化，尤其嵌入PDF、OCR/背景移除模型、FFmpeg、图标及编辑器资源；不记录敏感输入，不在反馈提交密码或文件。第三方处理范围尚未网络实测。

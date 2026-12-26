@@ -1,4 +1,4 @@
-# EN 英语 · 完整功能表 V1.0
+# EN 英语 · 完整功能表 V1.1
 
 核查日期：2026-12-12
 仓库：alititi-jackie/openaa-en（main）
@@ -6,14 +6,16 @@
 正式域名：https://en.openaa.com/
 性质：源码核查版；未独立运行构建、真实设备测试或逐条审校学习资料。
 
+本次补充：2026-12-26（仅关于本站及共享品牌功能，其他功能保留上次核查基线）。
+
 ## 01. 定位与架构
 面向美国华人的免费生活英语查询与学习网站。Astro 静态生成、GitHub Pages 发布 dist，无登录、业务数据库或后台。package.json 声明 Astro ^7.3.8、sitemap ^3.7.4、TypeScript ^5.6.0、Playwright 1.51.1；CI Node22。实际安装版本以构建为准。
 
 ## 02. 公共框架
-BaseLayout.astro 统一 SeoHead、Header、Footer、main、宽版 wrap 与文章 wrap-article。公共 tokens/layout/header/footer/navigation/controls/content/feedback、主题、安装、悬浮导航、进度条、toast；main.css 保留 EN 学习专用样式。固定公共版本 dd3c46cc01e5926abb6b4d2e6a862461d0045594，prebuild 下载至本地；同步品牌资源、七站名单、主题配置。不得改主站或 Go 冻结首页。
+BaseLayout.astro 统一 SeoHead、Header、Footer、main、宽版 wrap 与文章 wrap-article。公共 tokens/layout/header/footer/navigation/controls/content/feedback、主题、安装、悬浮导航、进度条、toast；main.css 保留 EN 学习专用样式。固定公共版本 cf8b88f5d239e1bea18afd741db2f33c71b789d1（0.25.0），prebuild 下载至本地；同步品牌资源、八站名单、主题配置。不得改主站或 Go 冻结首页。
 
 ## 03. 页首与导航
-左双A图标、OpenAA英语频道、返回本站首页；右四方格、分享，七站名单由 src/config/openaa-sites.json 提供，当前 EN 标记 aria-current，其余新窗口。频道导航：首页、英语词典、情景英语、常用句子、发音练习、学习指南、搜索。窄屏当前频道滚入可视区域。Header SVG 及 ui.js 菜单、分享仍独立实现，待跟版统一。
+左双A图标、OpenAA英语频道、返回本站首页；右四方格、分享，八站名单由 src/config/openaa-sites.json 提供，当前 EN 标记 aria-current，其余系列站默认当前窗口。频道导航：首页、英语词典、情景英语、常用句子、发音练习、学习指南、搜索。窄屏当前频道滚入可视区域。Header SVG 及 ui.js 菜单、分享仍独立实现，待跟版统一。
 
 ## 04. 首页
 美国生活英语大全，中文或英文搜索联想；六个热门搜索（请假、工资条、打卡、房租、退货、预约医生）；词典、情景、句子、发音四入口；十二分类、最多十个精选情景、最近学习、OpenAA相关服务（工作、租房、DMV、工具）。WebSite/SearchAction 结构化数据。最近学习无数据隐藏。
@@ -50,6 +52,12 @@ openaa-en:recent，访问词汇/句子/情景详情记录 kind/id/title/ts，按
 
 ## 15. 分享、复制及反馈
 ui.js 全局事件委托处理 data-share/data-copy/data-fav/data-speak 等；navigator.share 取消不复制，失败回退 clipboard 或 execCommand；回退未检查复制结果仍提示成功，待修复。toast 走 OpenAAUI.toast。/about/、/contact/、/help/、/privacy/、/404.astro 存在；联系及帮助具体内容未逐页核查。EcoBlock 按分类连接相关 OpenAA 服务。
+
+### 关于本站与 OpenAA 品牌（2026-12-26）
+
+/about/ 丰富生活及工作英语、词汇、常用句子、情景与发音学习、免登录和本地学习记录说明，调用公共静态关于片段及八站介绍，保留联系、隐私等入口。
+
+本批代码：92a276d04e91f53384b65f112de52fa58e0c963b（[PR #10](https://github.com/alititi-jackie/openaa-en/pull/10)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验统一记录在 OpenAA UI 的 UI-ABOUT-20261226；不等同于所有业务功能全面验收。
 
 ## 16. PWA
 /favicon/site.webmanifest，BaseLayout 引用安装组件，ui.js 注册 /sw.js。当前缓存名 openaa-en-v1，索引与页面 network-first，静态资源 stale-while-revalidate；仅成功响应入缓存，激活删除其他缓存名。并非完整离线包；缓存未命中离线时页面/索引可能无响应。与公共 network-only 规范存在差异，须评估保留学习离线能力或统一策略，不擅自删除用户功能。

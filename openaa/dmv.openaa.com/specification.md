@@ -1,10 +1,12 @@
-# OpenAA DMV · 完整功能表 V1.0
+# OpenAA DMV · 完整功能表 V1.1
 
 核查日期：2026-12-12
 仓库：alititi-jackie/openaa-dmv（main）
 代码基线：732cb15268079f63a677dcf21e543372dd6cfcb0
 正式域名：https://dmv.openaa.com/
 性质：源码核查版；未独立执行构建、浏览器测试或逐题官方来源复核。
+
+本次补充：2026-12-26（仅关于本站及共享品牌功能，其他功能保留上次核查基线）。
 
 ## 01. 定位及独立架构
 美国驾照知识学习站，按州提供题库、练习、模拟、标志、错题、办事指南。Next.js 16 App Router、React19、TypeScript、Tailwind4；静态题库 TS/JSON，浏览器 localStorage，无登录、云同步、Supabase 或管理后台。独立于主站登录版，不混用题库、凭据、部署或存储。
@@ -13,7 +15,7 @@
 首页标题、安装入口、StateSearch 选州（live 州使用实际题库计数，其他使用配置计数）、生态互链、首次考驾照说明、纽约免登录及主站登录入口、热门题库、FAQ及结构化数据。未上线州不能伪装成完整题库。纽约入口单独处理。
 
 ## 03. 公共外壳
-app/layout.tsx 统一 Header、Footer、StorageNotice、NavProgress、GlobalNavigationButtons、ServiceWorkerRegister。公共 CSS tokens/layout/header/footer/content/install/floating-navigation/theme；主题配置提前加载，安装及浮动导航后加载。同步脚本固定 UI 7fba4484dbc71f25091b64096803eb71720e1990（0.20.0）；同步品牌、七站名单、grid/share SVG 转 JSON。React 菜单自行管理打开、外部点击、Escape、当前站标记；分享头部使用 oa-icon 与公共SVG，非头部保留学习按钮样式。不得改主站或 Go 首页。
+app/layout.tsx 统一 Header、Footer、StorageNotice、NavProgress、GlobalNavigationButtons、ServiceWorkerRegister。公共 CSS tokens/layout/header/footer/content/install/floating-navigation/theme；主题配置提前加载，安装及浮动导航后加载。同步脚本固定 UI cf8b88f5d239e1bea18afd741db2f33c71b789d1（0.25.0）；同步品牌、八站名单、grid/share SVG 转 JSON。React 菜单自行管理打开、外部点击、Escape、当前站标记；分享头部使用 oa-icon 与公共SVG，非头部保留学习按钮样式。不得改主站或 Go 首页。
 
 ## 04. 路由
 七州 /california、/new-jersey、/pennsylvania、/massachusetts、/washington、/texas、/florida；各有 questions/practice/mock-test/signs/wrong-questions/guide。纽约 /ny 及相同六子页为显式独立路由；/new-york 指向主站 /dmv，/dmv 为本站历史入口。另有 /guide、/about、/privacy、/dmv-hours、/driving-test、/practice-test、/traffic-signs、/road-test、/chinese-license、/real-id、各州预定义 SEO slug、404、robots、sitemap。保留既有URL及纽约双入口。
@@ -57,6 +59,12 @@ browser-storage.ts 封装 localStorage、失败内存Map、失败通知；readId
 
 ## 17. 指南及生态
 StateGuideLayout、StateHero、StatePracticeLinks、RuleSection、各州 Rules/SEO 内容；综合指南及主题文章、官方机构链接、主站及生态服务互链。指南、费用、证件、语言、考试政策需要定期官方复核；本站不是政府网站。源码存在的页面不等于已逐篇核查内容。
+
+### 关于本站与 OpenAA 品牌（2026-12-26）
+
+/about 统一说明独立八州免费学习、模拟及交通标志、浏览器记录和纽约主站登录版的区别，明确本站非政府部门、正式政策以官方为准；保留 FAQ、结构化数据与纠错链接。Next.js 读取共享中文品牌及八站数据，新增 PR 关于页构建、链接和 sitemap 验证。
+
+本批代码：0e7e5d0ac42d221cb45b9719065f3949f1714fc2（[PR #342](https://github.com/alititi-jackie/openaa-dmv/pull/342)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验统一记录在 OpenAA UI 的 UI-ABOUT-20261226；不等同于所有业务功能全面验收。
 
 ## 18. PWA与缓存
 manifest、安装引导、SW注册；openaa-dmv-v1 预缓存首页、manifest、图标；Next哈希资源及图片cache-first，页面network-first、离线回缓存或首页，其余同源GET stale-while-revalidate；跨域不接管，清理仅旧openaa-dmv缓存。已缓存页面可部分离线，非全站预下载。固定版本和同路径图片可能长期陈旧；其他同源GET离线未命中可能返回undefined。与公共network-only策略不同，保留离线价值须先评估。
