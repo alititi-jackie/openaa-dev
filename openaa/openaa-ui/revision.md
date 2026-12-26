@@ -1,12 +1,12 @@
 # OpenAA UI · 公共组件库完整功能表
 
-档案版本：V1.3
+档案版本：V1.4
 核查日期：2026-12-15
-实际组件版本：0.25.0（VERSION）
+实际组件版本：0.26.0（VERSION）
 仓库：alititi-jackie/openaa-ui，main
 其他功能核查基线：ec537329ffa7e6b7e（0.23.1）；本批关于功能提交：cf8b88f5d239e1bea18afd741db2f33c71b789d1（0.25.0）
 预览站：https://ui.openaa.com/
-状态：关于模块 0.25.0 发布、八站部署及 HTTP 验收完成，待人工视觉复验；其他公共组件的历史功能与生产回归仍依各自核查记录。
+状态：关于模块 0.25.0 八站部署及 HTTP 验收完成；隐私模块 0.26.0 公共库和八站适配均已合并，正式发布及八站 HTTP 验证通过，实际手机与电脑视觉复验待完成（https://github.com/alititi-jackie/openaa-dev/actions/runs/51995485409）。其他公共组件历史功能依原核查记录。
 
 本次补充：2026-12-26（仅关于本站及共享品牌功能，其他功能保留上次核查基线）。
 
@@ -108,4 +108,8 @@ shell.mjs（0.21.0 方案 B 构建模板）为生成入口：renderHead/renderSc
 
 VERSION、README.md、AGENTS.md、sites.json；tokens.css、layout.css、header.css、footer.css、navigation.css、subnav.css、controls.css、content.css、feedback.css、toast.js、floating-navigation.css/js、progress.css/js、install.css、scripts/actions.js、scripts/install.js、pwa/manifest.template.json、pwa/sw.js、themes/config.json、themes/theme.css、themes/theme.js、themes/go-home.css、shell.mjs、dialog.css、dialog.js、lightbox.css、lightbox.js、templates/header.html、templates/footer.html、templates/404.html、templates/about.html、templates/privacy.html、assets/brand、icons、index.html、preview.js、tests/subnav.html、.github/workflows/preview-check.yml、CNAME。
 
-<div style="color:red">2026-12-26：UI-PRIVACY-20261226。公共隐私政策结构化数据、构建组件及测试已合并（7b651b0ce743e799275fdd41c7b69e1ed9e2cfbc，0.26.0）；八站适配、合并与正式部署均完成，保留现有布局和链接；主站减少来源网址传输，未改变账号和历史数据。八站正式 HTTP 验收全部通过：https://github.com/alititi-jackie/openaa-dev/actions/runs/51995485409；手机与电脑人工视觉复验仍待完成。</div>
+## 24. 隐私政策统一（2026-12-26）
+
+privacy.json 按站点选择适用条款，统一更新时间、数据管理、第三方服务、信息保护、反馈及政策更新说明。UI 0.26.0 提供 getPrivacyContent(siteId,locale,options) 与 renderPrivacyContent，返回正文而不改变既有布局。Box 中英文同步；主站仅消费固定版本的数据。四站（主站、Go、DMV、Tools）实际存在访问统计，另四站不新增统计；主站统计客户端仅传来源 origin（不含路径和查询参数），原有服务器安全日志与账号数据不改变。Nav 保留搜索网址及定位权限的实际说明。发布与手机电脑验收分别记录，不以构建通过代替正式验收。
+
+<div style="color:red">2026-12-26：主站反馈例外。站长确认原主站 /feedback 不走 Go 反馈。公共组件 0.26.1 和主站隐私页分别修正，七个子站保持现有入口，未改反馈表单、记录和后台处理。相关 PR：openaa-ui #9、openaa-app #137。正式验收见隐私政策检查。</div>

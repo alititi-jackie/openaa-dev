@@ -1,8 +1,8 @@
 # OpenAA UI · 公共组件库完整功能表
 
-档案版本：V1.4
+档案版本：V1.5
 核查日期：2026-12-15
-实际组件版本：0.26.0（VERSION）
+实际组件版本：0.26.1（VERSION）
 仓库：alititi-jackie/openaa-ui，main
 其他功能核查基线：ec537329ffa7e6b7e（0.23.1）；本批关于功能提交：cf8b88f5d239e1bea18afd741db2f33c71b789d1（0.25.0）
 预览站：https://ui.openaa.com/
@@ -38,7 +38,7 @@ header.css、templates/header.html。oa-header 吸顶 top 0、z-index 100；oa-h
 
 ## 06. 公共页脚
 
-footer.css、templates/footer.html、shell.mjs renderFooter：三行完整规定并由生成器输出。第一行定死四项、无插槽（2026-12-15 站长定）：关于本站 /about/、隐私政策 /privacy/、联系与反馈 https://go.openaa.com/feedback/?site=<siteId>（指定指向 go 站）、添加到桌面按钮（data-install）；EN 页脚「我的收藏」接入时删除。第二行家族行按 sites.json 生成，当前站 aria-current。第三行「© 年 OpenAA · 站名 · 标语」，年份构建时 UTC。顶部间距 48px，内边距 24px 16px 28px，链接 14px、版权 12px。DMV 专属介绍及州列表保留在公共页脚之前。Box 自有页脚例外，但名单数据与反馈 site 参数须跟版修正。
+footer.css、templates/footer.html、shell.mjs renderFooter：三行完整规定并由生成器输出。第一行定死四项、无插槽（2026-12-15 站长定）：关于本站 /about/、隐私政策 /privacy/、子站联系与反馈 https://go.openaa.com/feedback/?site=<siteId>（主站例外，继续使用 https://openaa.com/feedback）、添加到桌面按钮（data-install）；EN 页脚「我的收藏」接入时删除。第二行家族行按 sites.json 生成，当前站 aria-current。第三行「© 年 OpenAA · 站名 · 标语」，年份构建时 UTC。顶部间距 48px，内边距 24px 16px 28px，链接 14px、版权 12px。DMV 专属介绍及州列表保留在公共页脚之前。Box 自有页脚例外，但名单数据与反馈 site 参数须跟版修正。
 
 ## 07. 菜单、复制与分享行为
 
@@ -111,3 +111,7 @@ VERSION、README.md、AGENTS.md、sites.json；tokens.css、layout.css、header.
 ## 24. 隐私政策统一（2026-12-26）
 
 privacy.json 按站点选择适用条款，统一更新时间、数据管理、第三方服务、信息保护、反馈及政策更新说明。UI 0.26.0 提供 getPrivacyContent(siteId,locale,options) 与 renderPrivacyContent，返回正文而不改变既有布局。Box 中英文同步；主站仅消费固定版本的数据。四站（主站、Go、DMV、Tools）实际存在访问统计，另四站不新增统计；主站统计客户端仅传来源 origin（不含路径和查询参数），原有服务器安全日志与账号数据不改变。Nav 保留搜索网址及定位权限的实际说明。发布与手机电脑验收分别记录，不以构建通过代替正式验收。
+
+## 25. 主站反馈入口例外（2026-12-26）
+
+站长确认：OpenAA 主站所有反馈及隐私请求使用原主站 /feedback 页面，保持原反馈表单与处理流程；不得跳转至 Go 反馈页或使用 site=main。Go、EN、Nav、DMV、Tools、Box、Number 等子站继续使用 Go 的 /feedback/?site=<id>。公共 UI 0.26.1 的 getFeedbackUrl、隐私渲染和页脚生成器均遵守这项规则；其他子站输出不变，无须为这次例外单独升级发布。主站保留独立架构。
