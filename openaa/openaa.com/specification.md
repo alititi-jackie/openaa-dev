@@ -1,10 +1,12 @@
-# OpenAA 主站 · 完整功能表 V1.1
+# OpenAA 主站 · 完整功能表 V1.2
 
 核查日期：2026-12-14（V1.0 为 2026-12-12）
 业务仓库：alititi-jackie/openaa-app
 代码基线：aaf8be934c799960e8501a9898da20ec7198b849（main）
 正式域名：https://openaa.com/
 性质：源码、路由树、模块说明及 CI 核查版；不是生产验收证明。未逐行审计所有模块，未连接生产数据库或核验 Vercel 当前部署。
+
+本次补充：2026-12-26（仅关于本站及共享品牌功能，其他功能保留上次核查基线）。
 
 ## 01. 定位与架构
 面向美国华人，重点纽约及周边，移动优先生活信息平台。Next.js App Router 16.4.6、React 19.2.6、TypeScript、Tailwind 4、Lucide、Swiper、qrcode（DMV 分享卡）、@mui/x-internal-exceljs-fork（账本 Excel 导入导出）、Supabase Auth/Postgres/RLS/Storage、Vercel；Node 22/npm ci。主站独立组件，不依赖 openaa-ui；其它站可按批准方案复用主站组件。app/(site) 前台、app/admin 后台、app/api HTTP、features 业务查询/动作/映射、components UI、lib 基础设施。四类帖子共享逻辑。
@@ -77,6 +79,12 @@ features/posts、components/posts、components/forms：列表卡片、频道筛�
 
 ## 24. SEO、PWA 与法律
 主域 openaa.com，canonical/sitemap/JSON-LD（落点：全站 layout、新闻详情、DMV 结构化数据）；/app 为 App 下载页（noindex）；后台及私有页 noindex；robots/sitemap/manifest/sw。about/privacy/terms/community-guidelines/legal consent。安装、更新、离线提示组件存在；public/sw.js 安装 skipWaiting、激活删除该 origin 缓存并 claim、fetch 无缓存实现，不承诺离线。原生商店、支付、订单、会员不属当前实现。
+
+### 关于本站与 OpenAA 品牌（2026-12-26）
+
+保留独立 Next.js 组件；scripts/sync-family-sites.mjs 同步固定版本 sites.json 与 about.json 至 data/，/about 读取共同标语及品牌正文、提供八站完整简介和主站核心服务、账户与云端账本说明。保留原联系方式、反馈、SEO 与页面 URL，不引入公共 UI。
+
+本批代码：ee3bae409d3f242458a856a979669aa2bf0b71d0（[PR #135](https://github.com/alititi-jackie/openaa-app/pull/135)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验统一记录在 OpenAA UI 的 UI-ABOUT-20261226；不等同于所有业务功能全面验收。
 
 ## 25. 数据库及安全
 supabase/migrations 共 47 个迁移文件，最新为 20261207065000_navigation_arrows；RLS、Storage、服务端受控 service role，app_private 内部函数不公开。生产不可 reset 或重放 baseline/种子。全新建库 001 存在前向外键依赖，隔离测试重排不等于修复。先核对实际迁移、备份、隔离演练、兼容部署、再验收；代码回滚不回滚数据库。环境变量仅记名称与用途，不记录凭据。
