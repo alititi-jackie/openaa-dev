@@ -50,7 +50,8 @@ OpenAA UI 公共组件库 · 待开发任务
 状态：待验收
 确定日期：2026-12-26
 已完成：公共件 0.26.0 [PR #8](https://github.com/alititi-jackie/openaa-ui/pull/8) 通过测试并合并；八站适配 PR：[app #136](https://github.com/alititi-jackie/openaa-app/pull/136)、[go #29](https://github.com/alititi-jackie/openaa-go/pull/29)、[en #11](https://github.com/alititi-jackie/openaa-en/pull/11)、[nav #41](https://github.com/alititi-jackie/openaa-nav/pull/41)、[dmv #343](https://github.com/alititi-jackie/openaa-dmv/pull/343)、[tools #50](https://github.com/alititi-jackie/openaa-tools/pull/50)、[box #11](https://github.com/alititi-jackie/openaa-box/pull/11)、[number #13](https://github.com/alititi-jackie/openaa-number/pull/13)。Nav 定位及搜索隐私说明经回归补齐。
-验收：逐站检查 PR 与正式发布结果，运行正式隐私页 HTTP 检查（日期、范围、反馈、适用统计、Box 英文），手机和电脑视觉复验及 Box 语言切换。确认主站统计来源不含路径、查询参数；实际生产数据保留周期尚未独立核查。不新增统计，不迁移或删除生产数据。验收完成再核销。
+验收进度：八站 PR 自动检查、合并、正式发布及[正式隐私政策 HTTP 检查](https://github.com/alititi-jackie/openaa-dev/actions/runs/51995485409)全部通过；主站统计来源仅传 origin 的单元回归通过。合并提交：number bdb79c23508f；nav 2490954da41f；box 94cc81d95d22；en 9c91bd9ed50a；dmv c762be3f8aa2；app 1d799be0c262；tools db249cc2c870；go f739d30d1baa。
+剩余：正式手机与电脑视觉复验及 Box 语言切换；实际生产数据保留周期尚未独立核查。未增加统计，未迁移或删除生产数据。验收完成再核销。
 
 ## 如何创建新的项目档案
 

@@ -108,4 +108,4 @@ shell.mjs（0.21.0 方案 B 构建模板）为生成入口：renderHead/renderSc
 
 VERSION、README.md、AGENTS.md、sites.json；tokens.css、layout.css、header.css、footer.css、navigation.css、subnav.css、controls.css、content.css、feedback.css、toast.js、floating-navigation.css/js、progress.css/js、install.css、scripts/actions.js、scripts/install.js、pwa/manifest.template.json、pwa/sw.js、themes/config.json、themes/theme.css、themes/theme.js、themes/go-home.css、shell.mjs、dialog.css、dialog.js、lightbox.css、lightbox.js、templates/header.html、templates/footer.html、templates/404.html、templates/about.html、templates/privacy.html、assets/brand、icons、index.html、preview.js、tests/subnav.html、.github/workflows/preview-check.yml、CNAME。
 
-<div style="color:red">2026-12-26：UI-PRIVACY-20261226。公共隐私政策结构化数据、构建组件及测试已合并（7b651b0ce743e799275fdd41c7b69e1ed9e2cfbc，0.26.0）；八站提交适配，保留现有布局和链接；主站减少来源网址传输，未改变账号和历史数据。正式验收及各 PR 见待验收任务。</div>
+<div style="color:red">2026-12-26：UI-PRIVACY-20261226。公共隐私政策结构化数据、构建组件及测试已合并（7b651b0ce743e799275fdd41c7b69e1ed9e2cfbc，0.26.0）；八站适配、合并与正式部署均完成，保留现有布局和链接；主站减少来源网址传输，未改变账号和历史数据。八站正式 HTTP 验收全部通过：https://github.com/alititi-jackie/openaa-dev/actions/runs/51995485409；手机与电脑人工视觉复验仍待完成。</div>
