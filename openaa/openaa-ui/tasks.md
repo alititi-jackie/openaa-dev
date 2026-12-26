@@ -46,6 +46,12 @@ OpenAA UI 公共组件库 · 待开发任务
 已完成：0.25.0 公共组件及八站代码合并部署；[正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 全部通过，确认品牌正文与八站链接及当前窗口规则。
 剩余：正式网页实际手机及电脑视觉复验，检查标题、列表、链接、长文换行、横向溢出、反馈入口及 Box 语言切换。云浏览器直接访问返回 403，尚未完成此项；不重复开发已通过内容。仅有发现问题才修改代码。
 
+## UI-PRIVACY-20261226 隐私政策统一与生产验收
+状态：待验收
+确定日期：2026-12-26
+已完成：公共件 0.26.0 [PR #8](https://github.com/alititi-jackie/openaa-ui/pull/8) 通过测试并合并；八站适配 PR：[app #136](https://github.com/alititi-jackie/openaa-app/pull/136)、[go #29](https://github.com/alititi-jackie/openaa-go/pull/29)、[en #11](https://github.com/alititi-jackie/openaa-en/pull/11)、[nav #41](https://github.com/alititi-jackie/openaa-nav/pull/41)、[dmv #343](https://github.com/alititi-jackie/openaa-dmv/pull/343)、[tools #50](https://github.com/alititi-jackie/openaa-tools/pull/50)、[box #11](https://github.com/alititi-jackie/openaa-box/pull/11)、[number #13](https://github.com/alititi-jackie/openaa-number/pull/13)。Nav 定位及搜索隐私说明经回归补齐。
+验收：逐站检查 PR 与正式发布结果，运行正式隐私页 HTTP 检查（日期、范围、反馈、适用统计、Box 英文），手机和电脑视觉复验及 Box 语言切换。确认主站统计来源不含路径、查询参数；实际生产数据保留周期尚未独立核查。不新增统计，不迁移或删除生产数据。验收完成再核销。
+
 ## 如何创建新的项目档案
 
 推荐在档案仓库根目录运行 python3 create.py 正式域名 --name "网站名称" --repo "owner/repository" --description "网站简介"；如分支不是 main，追加 --branch 分支名称。脚本创建独立目录、初始化三份文档、加入首页并同步。然后按实际情况填写文档，运行 python3 sync.py 与 python3 sync.py --check，检查网页及离线下载，再提交。
