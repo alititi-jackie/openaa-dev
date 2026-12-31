@@ -1,5 +1,46 @@
 ACF · 工作管理｜完整功能表
 
+## 2026-12-31 阶段集中归档：三语、公共组件、日期及发布接收、管理与上线前健康优化（PR #59–91）
+
+业务 main `78cf108bdaa5293fcffce5e9c81fb71551b97a6b`（PR #91）；[主分支完整回归 #717](https://github.com/6839168-dev/acf-site/actions/runs/52892759491) 成功；[Vercel production](https://vercel.com/helloku/acf-site/6swsg3rAm7pjJdM3JooVCfKa45bA) READY，提交一致。 本阶段以纽约当地日期归档。技术发布已完成，业务正式启用尚待站长确认。PR #59 至 #91 共32个已合并 PR，#73 未合并而 #72 为已合并等价迁移对齐。最新 Vercel READY 与 main 一致；本次不运行任何重置、删除或恢复。
+
+| PR | 合并提交 | 功能记录 |
+|---|---|---|
+| [#59](https://github.com/6839168-dev/acf-site/pull/59) | `95b5358` | 首次长按与导出文案本地化 |
+| [#60](https://github.com/6839168-dev/acf-site/pull/60) | `2ae9e7d` | 切换语言未保存判断和定位 |
+| [#61](https://github.com/6839168-dev/acf-site/pull/61) | `4031aa2` | 基础资料原文及默认种子（后续#62/#77补独立译名） |
+| [#62](https://github.com/6839168-dev/acf-site/pull/62) | `bce92d9` | 工序独立三语对照（#77扩至生产线/快捷词） |
+| [#63](https://github.com/6839168-dev/acf-site/pull/63) | `2894d45` | 修复长按首次失败与手势回退 |
+| [#64](https://github.com/6839168-dev/acf-site/pull/64) | `6fe7c04` | 统一工作报表复制字段顺序 |
+| [#65](https://github.com/6839168-dev/acf-site/pull/65) | `cb9a1a7` | 计划修改/退回重申单正文 |
+| [#66](https://github.com/6839168-dev/acf-site/pull/66) | `805958f` | 计划申请统一进修改补交，查看只读 |
+| [#67](https://github.com/6839168-dev/acf-site/pull/67) | `bed9aaa` | 个人报表四键导航 |
+| [#68](https://github.com/6839168-dev/acf-site/pull/68) | `8a5e804` | 统一离开保护、语言位置和重复代码清理 |
+| [#69](https://github.com/6839168-dev/acf-site/pull/69) | `1b74d5b` | 基础资料公共模块 |
+| [#70](https://github.com/6839168-dev/acf-site/pull/70) | `4a7acd9` | 无引用工序永久删除清翻译 |
+| [#71](https://github.com/6839168-dev/acf-site/pull/71) | `1f8ee54` | 移除旧测试备份兼容 |
+| [#72](https://github.com/6839168-dev/acf-site/pull/72) | `36df554` | 工序删除迁移编号对齐 |
+| [#74](https://github.com/6839168-dev/acf-site/pull/74) | `fb6d615` | 严格检查当前完整备份字段 |
+| [#75](https://github.com/6839168-dev/acf-site/pull/75) | `882f202` | 审批提醒红色与直达、员工编辑总开关 |
+| [#76](https://github.com/6839168-dev/acf-site/pull/76) | `c60f042` | 管理员员工自定义顺序 |
+| [#77](https://github.com/6839168-dev/acf-site/pull/77) | `a5d8bf4` | 三类基础资料中英西统一编辑与保存 |
+| [#78](https://github.com/6839168-dev/acf-site/pull/78) | `f71cf82` | 安全重置业务数据，保留用户配置审计 |
+| [#79](https://github.com/6839168-dev/acf-site/pull/79) | `3c9bda7` | 重置业务数据迁移版本对齐 |
+| [#80](https://github.com/6839168-dev/acf-site/pull/80) | `e1a4e3c` | 日报及计划打印版式、空白行、分页和单行缩字 |
+| [#81](https://github.com/6839168-dev/acf-site/pull/81) | `200421f` | 统一卡片间距、写安排通知折叠、已发布筛选及批量导出 |
+| [#82](https://github.com/6839168-dev/acf-site/pull/82) | `46b6b48` | 统一查询及编辑开关、Excel操作 |
+| [#83](https://github.com/6839168-dev/acf-site/pull/83) | `8fc51b4` | 修复按年查询及年份选择（起点以#84为准） |
+| [#84](https://github.com/6839168-dev/acf-site/pull/84) | `2c8255b` | 业务最早日期2026-01-01，数据库约束及格式统一 |
+| [#85](https://github.com/6839168-dev/acf-site/pull/85) | `076301f` | 原生日期选择及小屏布局修复（布局以#86为准） |
+| [#86](https://github.com/6839168-dev/acf-site/pull/86) | `2e24b89` | 固定数字日期、左右起止日期、接收只读历史及全量导出、一级吸顶 |
+| [#87](https://github.com/6839168-dev/acf-site/pull/87) | `05303a6` | 发布管理/收到的分开、未读红色、压缩折叠卡片 |
+| [#88](https://github.com/6839168-dev/acf-site/pull/88) | `357b8cf` | 基础资料管理置于系统设置之前 |
+| [#89](https://github.com/6839168-dev/acf-site/pull/89) | `46ae03e` | 统一员工/基础资料/系统设置修改总开关 |
+| [#90](https://github.com/6839168-dev/acf-site/pull/90) | `4b9f125` | 发布保存竞态、原始页偏移去重、日期有效性、清理无用逻辑 |
+| [#91](https://github.com/6839168-dev/acf-site/pull/91) | `78cf108` | 姓名22px/700，设置40px，长姓名换行 |
+
+数据库相关提交：员工排序 20261230020049、三语目录 20261230021853、业务重置 20261230040325、发布分页 20261230140000、业务日期约束 20261230163342/20261230163605、接收记录历史 20261230213000。仓库存在；实际托管迁移状态须按 tasks.md 逐项核对，不凭文件名推断已安装。#79 的 PR 记录表明重置迁移已安装且未执行实际重置。历史记录保留，当前功能以 specification.md 顶部为准。
+
 ## 2026-12-22 统一正式公文排版及手机日期溢出修复（PR #58）
 
 - 正式站两张截图发现：工作安排卡片标题和完整日期挤在一行，手机右侧溢出；原工作安排／通知 `.xlsx` 三语标签偏大、落款可能裁切、标题正文主次不够清晰。
