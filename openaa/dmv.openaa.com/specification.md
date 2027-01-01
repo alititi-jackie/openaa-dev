@@ -72,6 +72,14 @@ manifest、安装引导、SW注册；openaa-dmv-v1 预缓存首页、manifest、
 ## 19. SEO与统计
 SITE_URL 固定生产域名，环境模板不改变主域。metadata、canonical、OG、Twitter、JSON-LD、robots、sitemap；sitemap列州、纽约及SEO文章，排除external州但显式加入/ny，所有lastModified当前构建时间，需避免虚假更新信号。CONTENT_YEAR=2026，年度更新应与实际内容审查一致。加载主站 analytics/tracker.js，统计由主站维护，本站无统计后台。隐私说明需与真实采集一致。
 
+### MockDMVTest 英文引流站（2027-01-01，已上线）
+
+站长确认 [MockDMVTest.com](https://mockdmvtest.com/) 定位为 OpenAA DMV 的独立全英文 SEO 推广与流量入口，优先获取美国英文搜索用户；MockDMVTest 负责获客，OpenAA DMV（dmv.openaa.com）负责实际题库、练习、模拟考试、交通标志和错题复习，OpenAA 主站仍独立。外站使用独立仓库 [alititi-jackie/mockdmvtest-site](https://github.com/alititi-jackie/mockdmvtest-site)，GitHub Pages 静态部署，不另建完整题库、考试系统、登录或数据库，不作强制跳转。保留有独立实用价值的英文指南与示例题，避免重复内容、关键词堆砌和纯跳转页。
+
+2027-01-01 已验收外站全英文首页、八州独立落地页、五个备考指南及 14 个 sitemap URL；已实际打开八州模拟考试入口，均指向本站对应 `/<州>/mock-test/`，纽约使用 `/ny/mock-test/`，不可改为跳转主站的 `/new-york`。外站 [PR #1](https://github.com/alititi-jackie/mockdmvtest-site/pull/1) 已合并（`3d680c59fee94b4b01030587cc1828484b83e101`），[Pages 部署](https://github.com/alititi-jackie/mockdmvtest-site/actions/runs/53183795496) 通过。Google Search Console 已重新提交站点地图，确认发现 14 个 URL；首页重新抓取申请提交成功，不等于全部收录或保证排名。主要目标词：mock dmv test、dmv mock test、free dmv practice test、dmv permit practice test、dmv written test、dmv test questions and answers、driver's license test、dmv road signs practice test、州名+相应考试关键词。以后优先观察英文搜索曝光、点击、排名及已有统计能力下的导流效果，建议 30/90 天复核。
+
+本站现有题目可选择 English，但模拟考试操作界面仍主要为中文；外站引流后直接进入完整英文模式尚未实现，待讨论任务 DMV-010 另行记录。此次仅更新开发档案，不修改 OpenAA DMV 功能或历史功能表版本。
+
 ## 20. 构建与部署
 package-lock存在，CI Node24、npm ci、npm test、GITHUB_PAGES=true npm run build（out静态导出、尾斜杠、图片unoptimized）、本地静态服务8091执行 test-shell.mjs 和 run-browser-tests.sh，再上传Pages artifact并部署。main push及手动触发，未见PR触发或lint步骤。README部分仍描述Node22、Vercel及旧流水线，不能据此部署。基线及最近三次Actions成功：https://github.com/alititi-jackie/openaa-dmv/actions/runs/48456746151 。未独立复跑。
 
