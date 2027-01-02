@@ -48,7 +48,7 @@ Go导航 · 待处理任务
 
 ## GO-004 地名验证与可复现构建
 
-状态：开发中
+状态：待验收
 
 提出日期：2026-12-12
 
@@ -62,7 +62,9 @@ Go导航 · 待处理任务
 
 进度：2027-01-02 站长确认实施。已核对 main f3ae066b4f0e 和成功的构建部署；开始地名源数据、最终索引校验及依赖锁定。保持冻结区、现有 URL 与内容不变。
 
-本轮复核：最新 tools/build.mjs 仍仅显式执行 travel/tools/validate.mjs，places/tools/validate.mjs 已存在；static.yml 无锁安装。合并 GO-005，在不动冻结区及内容路径情况下完善地名校验与可复现构建。
+本次实施：2027-01-02 [PR #32](https://github.com/alititi-jackie/openaa-go/pull/32)，提交 8cea274a3806。源数据校验、最终网页/canonical/两份搜索索引/Sitemap 校验纳入构建，异常数据与产物拒绝测试、地名搜索回归及正式部署校验加入 CI；锁定 Node 22.23.5/npm 10.9.9 和 package-lock.json，使用 npm ci。无业务数据、URL、首页冻结区、公共 UI 改动。
+
+已测试：本地双次构建、109 个地名页面/96 条地名索引/108 条可索引网页及负例通过；[PR CI 53303990259](https://github.com/alititi-jackie/openaa-go/actions/runs/53303990259) 固定版本安装、构建、负例、Chrome 手机/桌面视口回归及真实 Tools/Nav 导航通过；ZIP 用隔离测试索引验证（现有精选记录均未填写 ZIP），不写入正式数据。未完成：整站旧基线路由对照、合并及正式部署复验；不计为已归档。
 
 ## 本轮已归档事项（不计入待办）
 
