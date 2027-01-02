@@ -29,7 +29,7 @@ sites.json 唯一来源，依次为 OpenAA（openaa.com）、Go搜索（go.opena
 
 about.json 统一简体中文及英文品牌标题、标语、介绍和系列网站小标题；sites.json 在原八站名单增加 labelEn、description、descriptionEn，仍是唯一名单源。shell.mjs 提供 getAboutContent(locale) 和 renderAboutOpenAA(locale)，在构建时生成语义化正文、八站简介及链接，无运行时远程请求。静态站按现有框架使用，主站与 React 适配仅同步共享数据。公共组件预览、测试及 Pages 部署通过；八站均已合并，正式 HTML 验收通过；实际视觉人工复验统一跟踪 UI-ABOUT-20261226。本次只核查关于页及相关依赖，不代表其他公共组件全部重新验收。
 
-本批代码：cf8b88f5d239e1bea18afd741db2f33c71b789d1。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。 [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验统一记录在 OpenAA UI 的 UI-ABOUT-20261226；不等同于所有业务功能全面验收。
+本批代码：cf8b88f5d239e1bea18afd741db2f33c71b789d1。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。 [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验原记录为 UI-ABOUT-20261226（2027-01-01 转常规维护，未冒称已实测）；不等同于所有业务功能全面验收。
 
 ## 03. 品牌资源
 
@@ -126,3 +126,6 @@ privacy.json 按站点选择适用条款，统一更新时间、数据管理、�
 ## 25. 主站反馈入口例外（2026-12-26）
 
 站长确认：OpenAA 主站所有反馈及隐私请求使用原主站 /feedback 页面，保持原反馈表单与处理流程；不得跳转至 Go 反馈页或使用 site=main。Go、EN、Nav、DMV、Tools、Box、Number 等子站继续使用 Go 的 /feedback/?site=<id>。公共 UI 0.26.1 的 getFeedbackUrl、隐私渲染和页脚生成器均遵守这项规则；其他子站输出不变，无须为这次例外单独升级发布。主站保留独立架构。
+
+
+2027-01-01 状态复核：关于/隐私两项已完成公共源、站点适配部署和 HTTP 检查；按站长授权移除重复人工视觉专项任务，后续在相关页面更新时复验。未完成的真机视觉、生产保留周期核查不冒称已通过；不改功能版本及业务边界。

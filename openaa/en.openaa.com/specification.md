@@ -57,7 +57,7 @@ ui.js 全局事件委托处理 data-share/data-copy/data-fav/data-speak 等；na
 
 /about/ 丰富生活及工作英语、词汇、常用句子、情景与发音学习、免登录和本地学习记录说明，调用公共静态关于片段及八站介绍，保留联系、隐私等入口。
 
-本批代码：92a276d04e91f53384b65f112de52fa58e0c963b（[PR #10](https://github.com/alititi-jackie/openaa-en/pull/10)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验统一记录在 OpenAA UI 的 UI-ABOUT-20261226；不等同于所有业务功能全面验收。
+本批代码：92a276d04e91f53384b65f112de52fa58e0c963b（[PR #10](https://github.com/alititi-jackie/openaa-en/pull/10)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验原记录为 UI-ABOUT-20261226（2027-01-01 转常规维护，未冒称已实测）；不等同于所有业务功能全面验收。
 
 ## 16. PWA
 /favicon/site.webmanifest，BaseLayout 引用安装组件，ui.js 注册 /sw.js。当前缓存名 openaa-en-v1，索引与页面 network-first，静态资源 stale-while-revalidate；仅成功响应入缓存，激活删除其他缓存名。并非完整离线包；缓存未命中离线时页面/索引可能无响应。与公共 network-only 规范存在差异，须评估保留学习离线能力或统一策略，不擅自删除用户功能。

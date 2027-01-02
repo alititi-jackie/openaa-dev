@@ -1,4 +1,4 @@
-OpenAA UI 公共组件库 · 待开发任务
+OpenAA UI 公共组件库 · 待处理任务
 
 项目：alititi-jackie/openaa-ui（main）
 正式域名：openaa-ui
@@ -19,7 +19,7 @@ OpenAA UI 公共组件库 · 待开发任务
 5. 验收：代码已提交但尚未实际验收时，状态改为待验收，注明提交、迁移、部署及已测/未测项目。只有对应功能、权限、数据一致性及必要线上操作均有可核实证据时，才能认定该任务验收通过；没有权限或环境不能验证的项目如实保留，不以构建成功代替验收。
 6. 归档：每一批实际功能修改提交后，先读取当时最新 specification.md 的完整原文；原样保存到 revision.md（保留其他未完成任务，不改旧业务规则），在末尾添加一个红色记录块，写明日期、任务编号、实际新增/修改/删除、相关提交和验收状态。格式为 <div style="color:red">日期：任务编号及实际变更</div>。可以在一个红色块内分行记录同批任务。旧版本通过 Git 历史查询，不额外建历史目录。纯状态或验收更新而没有新功能改动时，不人为递增功能表版本、不覆盖上一批原功能表；只更新必要的验收记录与任务状态。
 7. 整理最新功能表：在 specification.md 的相应章节中整合实际修改，保留全部未涉及的有效功能、权限、业务规则、技术及验收要求，更新版本和日期（例如 V1.1 到 V1.2）。这是独立完整功能表，不是变更清单。已提交未验收的功能须标注实际状态并关联任务；尚未实施的方案不写成现有功能。已删除功能不再作为当前要求。
-8. 清理任务：只有验收通过且两份功能表已归档的任务才从 tasks.md 移除；部分完成的保留原编号与剩余要求，明确进度，不丢失其他任务。没有任务时保留本执行规则并写“暂无待开发任务”。不得重用已归档编号。
+8. 清理任务：验收通过且已归档的任务可移除；站长授权取消、延期至有真实需求时再立项或合并的事项也可移出有效待办，但必须记录理由、原编号及未验收边界，不得标成已实现。部分完成保留原编号与剩余要求；不得重用已归档编号。暂无任务时保留本执行规则。
 9. 同步：在开发档案仓库 alititi-jackie/openaa-dev 的 main 分支更新 openaa/对应项目/ 下三份内容文件。更新 openaa/index.html 对应卡片版本、日期、章节数量（如有变化）；运行 python3 sync.py，再运行 python3 sync.py --check。检查项目网页三个选项、章节目录、全文复制、Markdown、ZIP内三份文档及离线打开，核对首页与项目任务数量。档案改动尽量一次完整提交，提交前核对最新分支，避免覆盖并行工作。检查实际档案网站部署；无法执行的检查明确说明。
 10. 交付：向站长简明报告完成的任务编号、实际改动、代码提交及数据库迁移、部署和验收结果、未完成或需决定的事项、档案提交及最新版本、剩余任务数量。不能只回复“完成了”，也不能只在聊天中说明而不更新档案。若缺少写入权限，提供可核查的修改内容并明确档案未提交。
 
@@ -40,19 +40,18 @@ OpenAA UI 公共组件库 · 待开发任务
 
 编号稳定且不得重用；任务状态必须单独成行。验收并归档后移除对应任务，保留本规则。
 
-## UI-ABOUT-20261226 关于本站八站人工视觉复验
-状态：待验收
-确定日期：2026-12-26
-已完成：0.25.0 公共组件及八站代码合并部署；[正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 全部通过，确认品牌正文与八站链接及当前窗口规则。
-剩余：正式网页实际手机及电脑视觉复验，检查标题、列表、链接、长文换行、横向溢出、反馈入口及 Box 语言切换。云浏览器直接访问返回 403，尚未完成此项；不重复开发已通过内容。仅有发现问题才修改代码。
+## 2027-01-01 待办专项复核（纽约）
 
-## UI-PRIVACY-20261226 隐私政策统一与生产验收
-状态：待验收
-确定日期：2026-12-26
-已完成：公共件 0.26.0 [PR #8](https://github.com/alititi-jackie/openaa-ui/pull/8) 通过测试并合并；八站适配 PR：[app #136](https://github.com/alititi-jackie/openaa-app/pull/136)、[go #29](https://github.com/alititi-jackie/openaa-go/pull/29)、[en #11](https://github.com/alititi-jackie/openaa-en/pull/11)、[nav #41](https://github.com/alititi-jackie/openaa-nav/pull/41)、[dmv #343](https://github.com/alititi-jackie/openaa-dmv/pull/343)、[tools #50](https://github.com/alititi-jackie/openaa-tools/pull/50)、[box #11](https://github.com/alititi-jackie/openaa-box/pull/11)、[number #13](https://github.com/alititi-jackie/openaa-number/pull/13)。Nav 定位及搜索隐私说明经回归补齐。
-验收进度：八站 PR 自动检查、合并、正式发布及[正式隐私政策 HTTP 检查](https://github.com/alititi-jackie/openaa-dev/actions/runs/51995485409)全部通过；主站统计来源仅传 origin 的单元回归通过。合并提交：number bdb79c23508f；nav 2490954da41f；box 94cc81d95d22；en 9c91bd9ed50a；dmv c762be3f8aa2；app 1d799be0c262；tools db249cc2c870；go f739d30d1baa。
-补充（2026-12-26）：主站反馈入口必须为 https://openaa.com/feedback，子站仍使用 Go 反馈。修正 PR：[公共 UI #9](https://github.com/alititi-jackie/openaa-ui/pull/9)、[主站 #137](https://github.com/alititi-jackie/openaa-app/pull/137)。线上验证另行核查主站直接链接与七站原入口。
-剩余：正式手机与电脑视觉复验及 Box 语言切换；实际生产数据保留周期尚未独立核查。未增加统计，未迁移或删除生产数据。验收完成再核销。
+站长授权清理全系无必要事项。源码基线：[f21d6807e90d](https://github.com/alititi-jackie/openaa-ui/tree/f21d6807e90d273b4d676572ebb7210506f4bfae)；[最新对应构建/部署检查 53227095535](https://github.com/alititi-jackie/openaa-ui/actions/runs/53227095535)：通过。由 2 项整理为 0 项。仅修改开发档案，未执行业务代码、数据库及生产功能变更；已完成、取消/延期、合并和常规维护明确区分。未做全量真实设备、数据库及业务验收，不因 CI 通过宣称所有功能已实测。待讨论事项仍须先确定方案才实施。
+
+暂无待处理任务。
+
+## 本轮已归档事项（不计入待办）
+
+- **UI-ABOUT-20261226 关于本站八站人工视觉复验**：PR #7 与八站适配部署、正式 HTTP 51991041475 已通过；本次取消剩余重复全站视觉专案，后续真实设备视觉纳入各站发生相关修改时的常规验收，不冒称已实测。
+- **UI-PRIVACY-20261226 隐私政策统一与生产验收**：PR #8/#9/#12 与八站适配正式部署，HTTP 51995485409 及新增四站统计真实入库已通过；原手机/电脑视觉与数据保留期未独立全审，转实际修改或合规需求触发的常规检查；未改变现行隐私及反馈规则，不删除生产数据。
+
+历史完整任务内容可在 [清理前版本](https://github.com/alititi-jackie/openaa-dev/blob/ba82d3f923b7dd2028169119d69731c41fb5534b/openaa/openaa-ui/tasks.md) 查阅；编号不重用。
 
 ## 如何创建新的项目档案
 

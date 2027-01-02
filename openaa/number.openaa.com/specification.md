@@ -45,7 +45,7 @@ src/data/guides.json注册62篇；src/content/guides/*.html原始正文，guide-
 
 /about/ 完善美国手机靓号、区号与号型、选号咨询及购买转网步骤，明确报价库存须确认、无在线支付及自动转网；保持电话微信和网站反馈区分，Astro 构建时复用公共品牌片段、完整八站简介。
 
-本批代码：cdc0bfc452e9629c94fd27b534c3fd1d18613e3d（[PR #12](https://github.com/alititi-jackie/openaa-number/pull/12)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验统一记录在 OpenAA UI 的 UI-ABOUT-20261226；不等同于所有业务功能全面验收。
+本批代码：cdc0bfc452e9629c94fd27b534c3fd1d18613e3d（[PR #12](https://github.com/alititi-jackie/openaa-number/pull/12)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验原记录为 UI-ABOUT-20261226（2027-01-01 转常规维护，未冒称已实测）；不等同于所有业务功能全面验收。
 
 ## 12. 公共组件
 固定openaa-ui提交cf8b88f5d239e1bea18afd741db2f33c71b789d1（0.25.0），构建同步tokens、layout、header/footer、导航、控件、文章、反馈、主题、toast、安装、浮动导航、进度、品牌资产及八站名单。Header.astro左品牌右四方格/分享，Number当前项；二级导航全部号码、三连号、四连号、精品号、联系、购买须知、选号指南。首页ResizeObserver测量吸顶高度，搜索时搜索及结果区紧接导航；IntersectionObserver更新分类高亮。BaseLayout同时加载旧ui.js和公共actions.js，需核查重复事件；保留号码业务交互独立。

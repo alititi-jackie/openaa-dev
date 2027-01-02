@@ -73,7 +73,7 @@ seo-guides.json DMV攻略；tool-guides目录现有52份JSON文件（按树目�
 
 /about/ 说明美国华人生活工具主站定位、Box 通用工具辅助分工、免登录和本地记录；明确 Tools 本地账本与主站云端账本独立、不自动同步，部分联网查询工具依赖第三方。Astro 构建时复用公共静态片段，保留隐私及反馈。
 
-本批代码：7eaca649cd0b3a72842fb0018f092957b6ea02d4（[PR #49](https://github.com/alititi-jackie/openaa-tools/pull/49)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验统一记录在 OpenAA UI 的 UI-ABOUT-20261226；不等同于所有业务功能全面验收。
+本批代码：7eaca649cd0b3a72842fb0018f092957b6ea02d4（[PR #49](https://github.com/alititi-jackie/openaa-tools/pull/49)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验原记录为 UI-ABOUT-20261226（2027-01-01 转常规维护，未冒称已实测）；不等同于所有业务功能全面验收。
 
 ## 19. PWA与缓存
 BaseLayout实际注册根/sw.js（README称未注册已过时）；根worker预缓存首页及图标，哈希资源cache-first，isImageRequest将整个/usa/归入cache-first且早于导航判断，可能缓存旧HTML。postbuild为expense-record、usd-rmb、nyc-attractions、life-ledger四个作用域生成worker，版本commit或时间戳，预缓存全部_astro JS/CSS及页面资源；账本独立注册./sw.js并含guide。各scope清理自己的旧缓存，当前生成worker用全局caches.match，可能跨缓存取旧资源。须验证根与scope交接、升级、离线、容量及安装；不擅自取消离线功能。

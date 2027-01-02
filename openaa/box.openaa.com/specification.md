@@ -68,7 +68,7 @@ build-pages.mjs遍历真实注册导入及meta，展开generic-calc，生成各�
 
 /about/ 保留中英文、自有 React/MUI 布局、OmniTools MIT 许可与浏览器/外部处理披露，使用固定版本共享品牌和八站双语数据。build-pages.mjs 同步提供静态可抓取中文与英文关于正文，反馈 site=box；与 Tools 主、副分工明确。
 
-本批代码：f7d32219ba825a2f15a3204ac2f9b13cdb226200（[PR #10](https://github.com/alititi-jackie/openaa-box/pull/10)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验统一记录在 OpenAA UI 的 UI-ABOUT-20261226；不等同于所有业务功能全面验收。
+本批代码：f7d32219ba825a2f15a3204ac2f9b13cdb226200（[PR #10](https://github.com/alititi-jackie/openaa-box/pull/10)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验原记录为 UI-ABOUT-20261226（2027-01-01 转常规维护，未冒称已实测）；不等同于所有业务功能全面验收。
 
 ## 17. 隐私与第三方
 关于及隐私页2026-12-09说明浏览器处理、第三方资源、SimplePDF、用户提供URL、偏好存储、GitHub Pages及反馈。应按实际工具网络行为细化，尤其嵌入PDF、OCR/背景移除模型、FFmpeg、图标及编辑器资源；不记录敏感输入，不在反馈提交密码或文件。第三方处理范围尚未网络实测。

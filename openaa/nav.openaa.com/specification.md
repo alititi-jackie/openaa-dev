@@ -67,7 +67,7 @@ Nav 独立负责 OpenAA 系综合导航资料的收录、搜索、分类与维�
 
 /about/ 由 src/pages.mjs 生成，解释集中导航、分类及组合搜索、纽约先行、免登录及资料纠错，区分 Go 搜索与 Nav 导航。PWA/静态生成流程保持原样，构建、再生、Pages 通过；生成提交 987751cb56387a65f32fdbd2a606eb09e87559ad。
 
-本批代码：22c4741c94a88a49283ead3e00dd9d61704ad9ad（[PR #39](https://github.com/alititi-jackie/openaa-nav/pull/39)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验统一记录在 OpenAA UI 的 UI-ABOUT-20261226；不等同于所有业务功能全面验收。
+本批代码：22c4741c94a88a49283ead3e00dd9d61704ad9ad（[PR #39](https://github.com/alititi-jackie/openaa-nav/pull/39)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验原记录为 UI-ABOUT-20261226（2027-01-01 转常规维护，未冒称已实测）；不等同于所有业务功能全面验收。
 
 ## 05. 分类与地区
 

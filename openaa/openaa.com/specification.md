@@ -96,7 +96,7 @@ features/analytics/shared.ts 的 ANALYTICS_SITES、tracker 域名、数据库 CH
 
 保留独立 Next.js 组件；scripts/sync-family-sites.mjs 同步固定版本 sites.json 与 about.json 至 data/，/about 读取共同标语及品牌正文、提供八站完整简介和主站核心服务、账户与云端账本说明。保留原联系方式、反馈、SEO 与页面 URL，不引入公共 UI。
 
-本批代码：ee3bae409d3f242458a856a979669aa2bf0b71d0（[PR #135](https://github.com/alititi-jackie/openaa-app/pull/135)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验统一记录在 OpenAA UI 的 UI-ABOUT-20261226；不等同于所有业务功能全面验收。
+本批代码：ee3bae409d3f242458a856a979669aa2bf0b71d0（[PR #135](https://github.com/alititi-jackie/openaa-app/pull/135)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验原记录为 UI-ABOUT-20261226（2027-01-01 转常规维护，未冒称已实测）；不等同于所有业务功能全面验收。
 
 ## 25. 数据库及安全
 历史基线为 47 个迁移文件；本专项新增 202701010001_dashboard_user_activity.sql、202701010002_extend_family_analytics.sql，生产已应用；不以历史文件数量代表当前实际数量。RLS、Storage、服务端受控 service role，app_private 内部函数不公开。生产不可 reset 或重放 baseline/种子。全新建库 001 存在前向外键依赖，隔离测试重排不等于修复。先核对实际迁移、备份、隔离演练、兼容部署、再验收；代码回滚不回滚数据库。环境变量仅记名称与用途，不记录凭据。
@@ -105,7 +105,7 @@ features/analytics/shared.ts 的 ANALYTICS_SITES、tracker 域名、数据库 CH
 CI Node22：npm ci、test:permissions、personal-ledger、ledger-workbook、test:content-views、npm audit --omit=dev、lint、typecheck、unit test、audit:admin、build。当前基线 CI 成功：https://github.com/alititi-jackie/openaa-app/actions/runs/48125044124 。CI 用占位 Supabase 配置，不连接生产；本专项已将 analytics-db.mjs 接入 CI（PR #141），覆盖实际迁移、隔离数据库 RLS、聚合、幂等、时区及用户统计权限；PR #144 的 CI 与 Vercel 正式部署通过。实际后台登录 UI 人工验收待完成；其他历史 Auth、Storage、业务回归非本次全面验收范围。
 
 ## 27. 核查问题与任务索引
-核查问题与优化建议统一维护在待开发任务（tasks.md），功能表不再自维护清单。2026-12-14 已立项 OPENAA-001 至 009 并逐项复核，新增 OPENAA-010 至 024（待讨论，含 Vercel 用量四项优先）；技术结构与优化依据见技术架构页（architecture.md）。生产环境验收（Vercel 部署、真实 Auth、Storage、RLS、跨设备同步）仍需授权环境专项进行。
+核查问题与优化建议统一维护在待开发任务（tasks.md），功能表不再自维护清单。2026-12-14 原始审查任务已于 2027-01-01 逐项复核清理，最新有效任务及已归档理由以 tasks.md 为准；技术结构与优化依据见技术架构页（architecture.md）。生产环境验收（Vercel 部署、真实 Auth、Storage、RLS、跨设备同步）仍需授权环境专项进行。
 
 ## 28. 维护与证据索引
 README.md、package.json、.github/workflows/ci.yml、app/(site)/page.tsx、components/layout/Header.tsx、BottomNav.tsx、app/(site)/profile/page.tsx、features/posts/README.md、channelConfig.ts、features/navigation/reorder.ts、20261207065000_navigation_arrows.sql、features/admin/adminModules.ts、lib/permissions/admin.ts、features/admins/adminRoleConfig.ts、app/admin/recycle-bin/page.tsx、app/api/dmv/state/route.ts、features/ledger/model.ts/store.ts、features/analytics/README.md、lib/config/featureFlags.ts、public/sw.js、supabase/README.md。完整路由树已读取，未逐行读取全部组件；细节未核实处保留待专项核查标记。变更后同步最新功能表、原表红字、任务状态。
