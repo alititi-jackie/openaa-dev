@@ -55,21 +55,13 @@ DMV题库 · 待处理任务
 
 
 
-## DMV-011 依赖安全更新评估
+## 当前待处理任务
 
-状态：开发中
-
-提出日期：2027-01-02
-
-优先级：高
-
-发现：本次 npm audit --omit=dev 实际报告 4 个依赖告警：Next.js critical、sharp/source-map-js high、semver moderate。本站静态导出，没有 Next.js 生产服务端，但仍需评估构建及浏览器影响。审计报告显示可修复；不得未经回归直接强制升级。
-
-建议：独立 PR 核查适用性、兼容性及最小安全版本，保留锁文件可复现安装；再执行全量构建、Node/浏览器测试、依赖复审及 Pages 发布。先获站长确认。
-
-进度：2027-01-02 站长确认继续，开始核查兼容的安全修复版本、锁文件、完整回归及部署；原有题库、中英文路由和本机数据不改。
+暂无待处理任务（0项）。
 
 ## 本轮已归档事项（不计入待办）
+
+- **DMV-011 依赖安全更新**：2027-01-02：DMV-011 依赖安全更新完成。Next.js 与 eslint-config-next 16.3.5 → 16.4.5（锁定）；parse5 7.3.0 → 8.1.1；sharp 0.35.4 → 0.35.6、source-map-js 1.2.1 → 1.3.0、semver 7.8.5 → 7.8.6，兼容更新其余告警涉及的传递依赖。npm audit --omit=dev 从4项（1严重、2高、1中）降至0项；完整 npm audit 从16项（2严重、6高、8中）降至0项，以本次审计为准，不宣称永无风险。只修改 package.json 与 package-lock.json，无强制升级、无题库/业务代码/UI/路由/本机记录或数据库变更。PR #346 首次 CI 因 Node 24 内部 undici 网络断言失败，重跑原提交通过；本地194页生成后公共脚本拉取503，重试通过。合并 4d00f31a56f22d375ff8f18c4f2015a139ca444e；PR CI 53320638190 与 main 正式部署 53321138592 均通过。Node 29项、Chromium 21组（含57路线双尺寸、八州英文学习）、194页构建、线上八州英文入口通过；CI lint 0错误16既有警告（本地生成公共脚本另有2警告）。实体设备未人工复测。 [PR #346](https://github.com/alititi-jackie/openaa-dmv/pull/346) · [CI](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53320638190) · [正式发布](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53321138592)。功能表 V1.4。
 
 - **DMV-010 英文引流与英文界面衔接**：2027-01-02 已实施并归档。独立 /en/ 选州及八州五类英文学习路由，英文导航、题库、练习、模拟、错题和答题流程复用现有程序；进入默认英文而不覆盖原中文路由语言偏好，保留州差异、纽约独立判分、原URL及本机记录。DMV [PR #345](https://github.com/alititi-jackie/openaa-dmv/pull/345) 合并 8bbbac72c522c052e86b11188b4140b851c36979；[PR CI](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53317396888) 和 [正式发布/八州入口线上校验](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53318024768) 全部通过。首轮测试发现确认按钮漏译，修正后29项 Node、21组 Chromium 回归（含八州英文作答、交卷、得分与错题复习；57原有路线 390/1280px，无错误）、194静态页构建通过。外站 [PR #2](https://github.com/alititi-jackie/mockdmvtest-site/pull/2) 合并 161fc78dafdf7bfb306a6589d044ee460f8c493a，25个不同跳转目标已与生成页面核对，[正式发布及八州跳转地址校验](https://github.com/alititi-jackie/mockdmvtest-site/actions/runs/53318511611) 通过。未改真实题库或数据，未人工真机复验，关于/隐私仍标注原中文页。30/90天流量趋势转长期观察，不承诺排名。功能表 V1.3。
 

@@ -1,8 +1,8 @@
-# OpenAA DMV · 完整功能表 V1.3
+# OpenAA DMV · 完整功能表 V1.4
 
 核查日期：2027-01-02（纽约）
 仓库：alititi-jackie/openaa-dmv（main）
-代码基线：732cb15268079f63a677dcf21e543372dd6cfcb0
+代码基线：4d00f31a56f22d375ff8f18c4f2015a139ca444e
 正式域名：https://dmv.openaa.com/
 性质：原完整功能表加本次可靠性专项，专项独立构建、自动化回归与正式部署通过，未逐题人工官方来源复核或真机人工验收。
 
@@ -81,7 +81,13 @@ SITE_URL 固定生产域名，环境模板不改变主域。metadata、canonical
 2027-01-02 已完成 DMV-010：[OpenAA DMV 英文选州](https://dmv.openaa.com/en/)，各州模拟、题库、练习、标志及错题均有英文操作入口；/en/ 及可公开学习页独立 canonical 并纳入 sitemap，英文错题页 noindex。原中文 URL 与主站不变。MockDMVTest [PR #2](https://github.com/alititi-jackie/mockdmvtest-site/pull/2) 已将全站 25 个不同 OpenAA DMV 跳转目的地指向英文选州与八州考试/题库/标志，仍保留原有指南、SEO 内容和 14 个 sitemap URL。[外站正式部署及八州引流链接校验](https://github.com/alititi-jackie/mockdmvtest-site/actions/runs/53318511611) 通过。实际流量、搜索排名及30/90天趋势按已有统计常规观察，不承诺排名。
 
 ## 20. 构建与部署
-package-lock存在，CI Node24、npm ci、npm test、GITHUB_PAGES=true npm run build（out静态导出、尾斜杠、图片unoptimized）、本地静态服务8091执行 test-shell.mjs 和 run-browser-tests.sh，再上传Pages artifact并部署。main push、PR 及手动触发；统一 npm ci、lint、Node 回归、静态构建、shell 和 Chromium 门禁，PR 不上传/部署，只有 main 验证成功后发布 Pages；分支保护设置未修改或独立确认。README 同步 Node24、题库数量、部署流程。PR #344 [合并前回归](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53316489469) 与 [正式部署](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53316971540) 通过，29 项 Node 回归及本地 153 页构建通过；lint 零错误、16项已有警告。npm audit --omit=dev 报告4个依赖告警（Next.js critical、sharp/source-map-js high、semver moderate），另立 DMV-011 评估更新；静态导出并非运行 Next.js 服务端，不据此宣称无风险。英文阶段 [PR #345](https://github.com/alititi-jackie/openaa-dmv/pull/345) [CI 53317396888](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53317396888) 通过：29 Node 项、21 浏览器回归组（含八州英文作答/交卷/评分/复习和原57路线手机/桌面，无页面错误）、194静态页构建；[正式部署53318024768](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53318024768) 通过并逐一 HTTP 核对八州新版英文入口。首轮英文 PR 因确认按钮残留中文未通过；修正后完整通过。
+package-lock存在，CI Node24、npm ci、npm test、GITHUB_PAGES=true npm run build（out静态导出、尾斜杠、图片unoptimized）、本地静态服务8091执行 test-shell.mjs 和 run-browser-tests.sh，再上传Pages artifact并部署。main push、PR 及手动触发；统一 npm ci、lint、Node 回归、静态构建、shell 和 Chromium 门禁，PR 不上传/部署，只有 main 验证成功后发布 Pages；分支保护设置未修改或独立确认。README 同步 Node24、题库数量、部署流程。PR #344 [合并前回归](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53316489469) 与 [正式部署](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53316971540) 通过，29 项 Node 回归及本地 153 页构建通过；lint 零错误、16项已有警告。npm audit --omit=dev 报告4个依赖告警（Next.js critical、sharp/source-map-js high、semver moderate），当时另立 DMV-011 评估更新（现已完成，见下）；静态导出并非运行 Next.js 服务端，不据此宣称无风险。英文阶段 [PR #345](https://github.com/alititi-jackie/openaa-dmv/pull/345) [CI 53317396888](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53317396888) 通过：29 Node 项、21 浏览器回归组（含八州英文作答/交卷/评分/复习和原57路线手机/桌面，无页面错误）、194静态页构建；[正式部署53318024768](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53318024768) 通过并逐一 HTTP 核对八州新版英文入口。首轮英文 PR 因确认按钮残留中文未通过；修正后完整通过。
+
+### DMV-011 依赖安全专项（2027-01-02 已发布）
+
+2027-01-02：DMV-011 依赖安全更新完成。Next.js 与 eslint-config-next 16.3.5 → 16.4.5（锁定）；parse5 7.3.0 → 8.1.1；sharp 0.35.4 → 0.35.6、source-map-js 1.2.1 → 1.3.0、semver 7.8.5 → 7.8.6，兼容更新其余告警涉及的传递依赖。npm audit --omit=dev 从4项（1严重、2高、1中）降至0项；完整 npm audit 从16项（2严重、6高、8中）降至0项，以本次审计为准，不宣称永无风险。只修改 package.json 与 package-lock.json，无强制升级、无题库/业务代码/UI/路由/本机记录或数据库变更。PR #346 首次 CI 因 Node 24 内部 undici 网络断言失败，重跑原提交通过；本地194页生成后公共脚本拉取503，重试通过。合并 4d00f31a56f22d375ff8f18c4f2015a139ca444e；PR CI 53320638190 与 main 正式部署 53321138592 均通过。Node 29项、Chromium 21组（含57路线双尺寸、八州英文学习）、194页构建、线上八州英文入口通过；CI lint 0错误16既有警告（本地生成公共脚本另有2警告）。实体设备未人工复测。
+
+[PR #346](https://github.com/alititi-jackie/openaa-dmv/pull/346) · [合并前回归](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53320638190) · [正式部署及线上入口校验](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53321138592)。
 
 ## 21. 验收与维护
 保留题库稳定ID、州差异、纽约双入口、PA专属184题、语言限制、成绩与本地记录。回归覆盖数量、ID、英文选项、组卷、判分、存储、JSON-LD等；浏览器与真实设备、官方规则、图片来源、缓存升级另验。开发建议列tasks.md，未获确认不施工；本日修改已批准的练习、错题可靠性、测试门禁及英文学习模式，新增英文路径但保留原中文路径，未改变题库、规则、本地学习记录格式或数据库；实体设备未人工复测。
