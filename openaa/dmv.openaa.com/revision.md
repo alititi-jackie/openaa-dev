@@ -1,10 +1,12 @@
-# OpenAA DMV · 完整功能表 V1.0
+# OpenAA DMV · 完整功能表 V1.1
 
 核查日期：2026-12-12
 仓库：alititi-jackie/openaa-dmv（main）
 代码基线：732cb15268079f63a677dcf21e543372dd6cfcb0
 正式域名：https://dmv.openaa.com/
 性质：源码核查版；未独立执行构建、浏览器测试或逐题官方来源复核。
+
+本次补充：2026-12-26（仅关于本站及共享品牌功能，其他功能保留上次核查基线）。
 
 ## 01. 定位及独立架构
 美国驾照知识学习站，按州提供题库、练习、模拟、标志、错题、办事指南。Next.js 16 App Router、React19、TypeScript、Tailwind4；静态题库 TS/JSON，浏览器 localStorage，无登录、云同步、Supabase 或管理后台。独立于主站登录版，不混用题库、凭据、部署或存储。
@@ -13,7 +15,7 @@
 首页标题、安装入口、StateSearch 选州（live 州使用实际题库计数，其他使用配置计数）、生态互链、首次考驾照说明、纽约免登录及主站登录入口、热门题库、FAQ及结构化数据。未上线州不能伪装成完整题库。纽约入口单独处理。
 
 ## 03. 公共外壳
-app/layout.tsx 统一 Header、Footer、StorageNotice、NavProgress、GlobalNavigationButtons、ServiceWorkerRegister。公共 CSS tokens/layout/header/footer/content/install/floating-navigation/theme；主题配置提前加载，安装及浮动导航后加载。同步脚本固定 UI 7fba4484dbc71f25091b64096803eb71720e1990（0.20.0）；同步品牌、七站名单、grid/share SVG 转 JSON。React 菜单自行管理打开、外部点击、Escape、当前站标记；分享头部使用 oa-icon 与公共SVG，非头部保留学习按钮样式。不得改主站或 Go 首页。
+app/layout.tsx 统一 Header、Footer、StorageNotice、NavProgress、GlobalNavigationButtons、ServiceWorkerRegister。公共 CSS tokens/layout/header/footer/content/install/floating-navigation/theme；主题配置提前加载，安装及浮动导航后加载。同步脚本固定 UI cf8b88f5d239e1bea18afd741db2f33c71b789d1（0.25.0）；同步品牌、八站名单、grid/share SVG 转 JSON。React 菜单自行管理打开、外部点击、Escape、当前站标记；分享头部使用 oa-icon 与公共SVG，非头部保留学习按钮样式。不得改主站或 Go 首页。
 
 ## 04. 路由
 七州 /california、/new-jersey、/pennsylvania、/massachusetts、/washington、/texas、/florida；各有 questions/practice/mock-test/signs/wrong-questions/guide。纽约 /ny 及相同六子页为显式独立路由；/new-york 指向主站 /dmv，/dmv 为本站历史入口。另有 /guide、/about、/privacy、/dmv-hours、/driving-test、/practice-test、/traffic-signs、/road-test、/chinese-license、/real-id、各州预定义 SEO slug、404、robots、sitemap。保留既有URL及纽约双入口。
@@ -58,11 +60,25 @@ browser-storage.ts 封装 localStorage、失败内存Map、失败通知；readId
 ## 17. 指南及生态
 StateGuideLayout、StateHero、StatePracticeLinks、RuleSection、各州 Rules/SEO 内容；综合指南及主题文章、官方机构链接、主站及生态服务互链。指南、费用、证件、语言、考试政策需要定期官方复核；本站不是政府网站。源码存在的页面不等于已逐篇核查内容。
 
+### 关于本站与 OpenAA 品牌（2026-12-26）
+
+/about 统一说明独立八州免费学习、模拟及交通标志、浏览器记录和纽约主站登录版的区别，明确本站非政府部门、正式政策以官方为准；保留 FAQ、结构化数据与纠错链接。Next.js 读取共享中文品牌及八站数据，新增 PR 关于页构建、链接和 sitemap 验证。
+
+本批代码：0e7e5d0ac42d221cb45b9719065f3949f1714fc2（[PR #342](https://github.com/alititi-jackie/openaa-dmv/pull/342)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验原记录为 UI-ABOUT-20261226（2027-01-01 转常规维护，未冒称已实测）；不等同于所有业务功能全面验收。
+
 ## 18. PWA与缓存
 manifest、安装引导、SW注册；openaa-dmv-v1 预缓存首页、manifest、图标；Next哈希资源及图片cache-first，页面network-first、离线回缓存或首页，其余同源GET stale-while-revalidate；跨域不接管，清理仅旧openaa-dmv缓存。已缓存页面可部分离线，非全站预下载。固定版本和同路径图片可能长期陈旧；其他同源GET离线未命中可能返回undefined。与公共network-only策略不同，保留离线价值须先评估。
 
 ## 19. SEO与统计
 SITE_URL 固定生产域名，环境模板不改变主域。metadata、canonical、OG、Twitter、JSON-LD、robots、sitemap；sitemap列州、纽约及SEO文章，排除external州但显式加入/ny，所有lastModified当前构建时间，需避免虚假更新信号。CONTENT_YEAR=2026，年度更新应与实际内容审查一致。加载主站 analytics/tracker.js，统计由主站维护，本站无统计后台。隐私说明需与真实采集一致。
+
+### MockDMVTest 英文引流站（2027-01-01，已上线）
+
+站长确认 [MockDMVTest.com](https://mockdmvtest.com/) 定位为 OpenAA DMV 的独立全英文 SEO 推广与流量入口，优先获取美国英文搜索用户；MockDMVTest 负责获客，OpenAA DMV（dmv.openaa.com）负责实际题库、练习、模拟考试、交通标志和错题复习，OpenAA 主站仍独立。外站使用独立仓库 [alititi-jackie/mockdmvtest-site](https://github.com/alititi-jackie/mockdmvtest-site)，GitHub Pages 静态部署，不另建完整题库、考试系统、登录或数据库，不作强制跳转。保留有独立实用价值的英文指南与示例题，避免重复内容、关键词堆砌和纯跳转页。
+
+2027-01-01 已验收外站全英文首页、八州独立落地页、五个备考指南及 14 个 sitemap URL；已实际打开八州模拟考试入口，均指向本站对应 `/<州>/mock-test/`，纽约使用 `/ny/mock-test/`，不可改为跳转主站的 `/new-york`。外站 [PR #1](https://github.com/alititi-jackie/mockdmvtest-site/pull/1) 已合并（`3d680c59fee94b4b01030587cc1828484b83e101`），[Pages 部署](https://github.com/alititi-jackie/mockdmvtest-site/actions/runs/53183795496) 通过。Google Search Console 已重新提交站点地图，确认发现 14 个 URL；首页重新抓取申请提交成功，不等于全部收录或保证排名。主要目标词：mock dmv test、dmv mock test、free dmv practice test、dmv permit practice test、dmv written test、dmv test questions and answers、driver's license test、dmv road signs practice test、州名+相应考试关键词。以后优先观察英文搜索曝光、点击、排名及已有统计能力下的导流效果，建议 30/90 天复核。
+
+本站现有题目可选择 English，但模拟考试操作界面仍主要为中文；外站引流后直接进入完整英文模式尚未实现，待讨论任务 DMV-010 另行记录。此次仅更新开发档案，不修改 OpenAA DMV 功能或历史功能表版本。
 
 ## 20. 构建与部署
 package-lock存在，CI Node24、npm ci、npm test、GITHUB_PAGES=true npm run build（out静态导出、尾斜杠、图片unoptimized）、本地静态服务8091执行 test-shell.mjs 和 run-browser-tests.sh，再上传Pages artifact并部署。main push及手动触发，未见PR触发或lint步骤。README部分仍描述Node22、Vercel及旧流水线，不能据此部署。基线及最近三次Actions成功：https://github.com/alititi-jackie/openaa-dmv/actions/runs/48456746151 。未独立复跑。
@@ -70,4 +86,4 @@ package-lock存在，CI Node24、npm ci、npm test、GITHUB_PAGES=true npm run b
 ## 21. 验收与维护
 保留题库稳定ID、州差异、纽约双入口、PA专属184题、语言限制、成绩与本地记录。回归覆盖数量、ID、英文选项、组卷、判分、存储、JSON-LD等；浏览器与真实设备、官方规则、图片来源、缓存升级另验。开发建议列tasks.md，未获确认不施工；本次未修改业务仓库。
 
-<div style="color:red">2026-12-26：UI-ABOUT-20261226。/about 统一说明独立八州免费学习、模拟及交通标志、浏览器记录和纽约主站登录版的区别，明确本站非政府部门、正式政策以官方为准；保留 FAQ、结构化数据与纠错链接。Next.js 读取共享中文品牌及八站数据，新增 PR 关于页构建、链接和 sitemap 验证。 代码 0e7e5d0ac42d221cb45b9719065f3949f1714fc2；正式构建部署及八站 HTML 测试通过；人工视觉复验保留在公共组件任务中。验收记录：https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475</div>
+<div style="color:red">2027-01-02：DMV-003/004/009 第一阶段，PR #344，合并 d2a80c3b51de5f0b2a7a364c48d4bdc94cb1ad15；取消过期自动下一题及无效续练写入、错题清空确认与州隔离复习统计、PR 全量 lint/构建/浏览器门禁和 README。PR CI 53316489469、正式部署 53316971540 通过。保持题库、规则、URL、普通学习数据；无数据库迁移。依赖审计另记 DMV-011；未改分支保护设置，未人工复测实体设备。</div>
