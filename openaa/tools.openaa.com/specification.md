@@ -1,10 +1,10 @@
-# OpenAA Tools 工具库 · 完整功能表 V1.1
+# OpenAA Tools 工具库 · 完整功能表 V1.2
 
-核查日期：2026-12-12
+核查日期：2027-01-02（纽约）
 仓库：alititi-jackie/openaa-tools（main）
-代码基线：c89b67050c9a06f326309998a5ee243772a53b7a
+代码基线：9ce8f1406fa18260c2a1b9f7fda2204be2aae60c
 正式域名：https://tools.openaa.com/
-性质：源码核查版；注册表已核对，未独立运行构建、逐项计算或逐篇攻略审校。
+性质：保留原完整功能表，隐私及缓存专项源码、独立构建、自动回归及发布通过；未逐项计算、逐篇攻略审校或人工真机验收。
 
 本次补充：2026-12-26（仅关于本站及共享品牌功能，其他功能保留上次核查基线）。
 
@@ -43,13 +43,13 @@ time-calculator.js四模式：时间换算（数字/混合/智能表达式）、
 四个历史地址：/usa/dmv/6-points-calculator.html、document-checker.html、real-id-checker.html、real-id-vs-standard-vs-enhanced.html（同目录）。纽约ID-44(2/26)积分、材料、REAL ID资格及证件比较；lib/dmv-eligibility.js及测试。正式资格由DMV及有关机构确认，不是政府审批。规则标签不代表实时核验。
 
 ## 10. 图片、二维码及密码
-图片压缩/格式转换、二维码生成/解码、停车联系二维码；本地vendor与浏览器能力，具体格式、容量、权限及兼容性需实际测试。密码生成器使用crypto.getRandomValues及拒绝采样，字符组选项、排除易混字符、熵估计、点击复制；模块自身不写存储，但公共engage监听结果，可能保存密码，列高优先级。选择字符组是允许集合，不保证每组至少出现一个。二维码及停车联系内容也须审查历史与分享隐私。
+图片压缩/格式转换、二维码生成/解码、停车联系二维码；本地vendor与浏览器能力，具体格式、容量、权限及兼容性需实际测试。密码生成器使用crypto.getRandomValues及拒绝采样，字符组选项、排除易混字符、熵估计、点击复制；模块及公共历史均不再保存密码，旧敏感历史按精确键清理，密码点击复制如实反馈。选择字符组是允许集合，不保证每组至少出现一个。二维码不再保存内容或恢复历史，二维码解码及挪车码亦禁止通用内容历史；下载、打印及既有联系方式分享保留。
 
 ## 11. 美国生活查询
 邮编api.zippopotam.us、区号areacode.fyi（README依赖说明，未实测外部服务）；中美时间/zoned-time、节日、农历等。纽约景点模块静态地点、分类、地址、部分官方链接及别名；品牌店独立注册。外部地址、营业、规则及服务可用性需定期核实。地图外链不是本站实时定位服务。
 
 ## 12. 收藏、最近及历史
-engage.js：openaa_tools_fav_v1最多50、recent_v1最多8、hist_<id>_v1最多5条；访问记录、首页重建卡片、收藏星标、结果MutationObserver保存输入及结果各120字符。当前仅qr-generator排除通用历史；敏感结果和错误提示可能被保存。收藏存储失败静默；旧损坏历史非数组可能导致unshift异常。独立账本只调用setupToolFav，未走普通工具最近使用流程，需确认是否应统一。保留既有键。
+engage.js：openaa_tools_fav_v1最多50、recent_v1最多8、hist_<id>_v1最多5条；普通计算工具记录输入及结果各120字符。密码生成、二维码生成/解码、挪车码禁止内容历史；新版公共页面仅尝试清理该四个历史键，不清空其他用户数据。历史损坏非数组或无效条目安全过滤，普通计算历史保留；收藏写入失败不显示假成功并给出提示。独立账本只调用setupToolFav，仍未统一最近使用流程。保留其他既有键。
 
 ## 13. 生活收支账本
 /usa/life-ledger/ 独立页面及/guide/，完整、开支、收入、汇款四显示模式共用三本数据，默认完整，openaa_life_ledger_display_mode_v1记忆。完整模式有开支/收入/汇款/汇总；记一笔、查看、导出分享；日期、金额、现金/银行卡、开支分类（购物/餐饮/交通/房屋/账单/其它）、备注；汇款美元、汇率、人民币及冲正。按月、年、全部筛选，显示当前月及汇总；主站登录版链接/profile/ledger，无自动同步。
@@ -67,7 +67,7 @@ Excel明细、统计、模板、全量/当前范围导出及分享，ledger-work
 seo-guides.json DMV攻略；tool-guides目录现有52份JSON文件（按树目录核查），实际篇数未逐文件统计，README的42份/424篇不可当作当前准确数量。guide-dates.json有614个日期键，不能直接当作现行文章数。guides.ts统一读取、toolIds[0]决定主路径/tools/<id>/<slug>/，DMV为/usa/dmv/<slug>/；支持中文/en/es、intro、sections HTML、FAQ、reviewed、publishedAt、sources、scope。日期来源与复核分开，禁止伪造更新日期。保留已有URL。
 
 ## 18. 分享、隐私及SEO
-通用分享canonical，首页保留category/q，Web Share取消不复制，失败clipboard再prompt；生活账本独立分享本页标题及URL。通用复制结果、打印、反馈；密码复制回退未检查execCommand结果。BaseLayout统一title/description/canonical/OG/Twitter/JSON-LD、主站统计tracker；账本独立metadata且未见加载该统计脚本。首页OCR描述与注册表不符，英文/西文攻略OG locale固定zh_CN需核查。隐私说明应覆盖真实外部请求和本地历史。
+通用分享canonical，首页保留category/q，Web Share取消不复制，失败clipboard再prompt；生活账本独立分享本页标题及URL。通用复制结果、打印、反馈；密码与通用复制结果复用 copyText，检查失败并明确提示。BaseLayout统一title/description/canonical/OG/Twitter/JSON-LD、主站统计tracker；账本独立metadata且未见加载该统计脚本。首页OCR描述与注册表不符，英文/西文攻略OG locale固定zh_CN需核查。隐私说明应覆盖真实外部请求和本地历史。
 
 ### 关于本站与 OpenAA 品牌（2026-12-26）
 
@@ -76,10 +76,16 @@ seo-guides.json DMV攻略；tool-guides目录现有52份JSON文件（按树目�
 本批代码：7eaca649cd0b3a72842fb0018f092957b6ea02d4（[PR #49](https://github.com/alititi-jackie/openaa-tools/pull/49)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验原记录为 UI-ABOUT-20261226（2027-01-01 转常规维护，未冒称已实测）；不等同于所有业务功能全面验收。
 
 ## 19. PWA与缓存
-BaseLayout实际注册根/sw.js（README称未注册已过时）；根worker预缓存首页及图标，哈希资源cache-first，isImageRequest将整个/usa/归入cache-first且早于导航判断，可能缓存旧HTML。postbuild为expense-record、usd-rmb、nyc-attractions、life-ledger四个作用域生成worker，版本commit或时间戳，预缓存全部_astro JS/CSS及页面资源；账本独立注册./sw.js并含guide。各scope清理自己的旧缓存，当前生成worker用全局caches.match，可能跨缓存取旧资源。须验证根与scope交接、升级、离线、容量及安装；不擅自取消离线功能。
+BaseLayout注册根/sw.js，根首页与图标预缓存，导航 network-first，带版本哈希静态资源及图片 cache-first，其他同源GET stale-while-revalidate；根缓存按发布版本更新，仅清理自身旧缓存。三个现行独立PWA（expense-record、usd-rmb、life-ledger）由postbuild生成版本化worker及预缓存（含动态JS/CSS，保留离线启动所需资产）；各scope仅查询当前自己的cache，导航优先网络、断网回本scope缓存，其他资源按类型缓存或优先更新。纽约景点原PWA迁往Nav，旧scope保留兼容worker、离线提示及联网后迁移引导；旧缓存仅清理其自身。缓存升级不修改账本、收藏等localStorage。已在合成网络中断测试、旧缓存隔离及迁移测试中通过，真实设备安装与升级未人工复验。
 
 ## 20. 构建与部署
-Node24、npm ci、Astro check、Node测试、prebuild同步UI、astro build+postbuild、Python静态校验；postbuild生成四个.html、sitemap、release.json（commit、攻略数、规则标签、构建时间）、四个scope worker。GitHub Actions main/PR/手动，validate、Chromium e2e，PR额外基线截图门禁，main部署Pages后production-acceptance核对release和真实页面。最近三次成功，基线：https://github.com/alititi-jackie/openaa-tools/actions/runs/48422055870 。未独立复跑或核对当前线上release。
+Node24、npm ci、Astro check、Node测试、prebuild同步UI、astro build+postbuild、Python静态校验；postbuild生成四个.html、sitemap、release.json（commit、攻略数、规则标签、构建时间）、三个在用scope worker及纽约迁移兼容worker。GitHub Actions main/PR/手动，validate、Chromium e2e，PR额外基线截图门禁，main部署Pages后production-acceptance核对release和真实页面。最近三次成功，基线：https://github.com/alititi-jackie/openaa-tools/actions/runs/48422055870 。本次已独立复跑并通过正式线上release核对，见下。
+
+### TOOLS-001/002 第一阶段验收（2027-01-02）
+
+2027-01-02：TOOLS-001/002 已实施并发布。密码、二维码生成/解码及挪车码禁止通用内容历史；删除二维码自有内容保存及恢复代码，加载新版公共页面时仅清除该四个精确历史键，保留收藏、最近工具、普通计算历史、账本和其他存储；拒绝损坏历史条目，收藏写入失败不显示假成功，复用复制组件并移除密码重复复制按钮。根导航 network-first、根缓存按发布版本生成且图片只识别图片；三现行独立PWA限制当前缓存查找并保留离线预缓存，纽约地址迁移旧入口继续保留恢复联网指向 Nav 的兼容 worker。保留已有注册62工具、URL、功能和账本数据；未新增登录、数据库。PR #51 首次216项浏览器测试通过、两项新增缓存测试失败；修正测试服务器模拟网络实际中断后，第二轮218项通过，8页×2宽度截图门禁通过。合并 9ce8f1406fa18260c2a1b9f7fda2204be2aae60c；PR CI 53341720681、正式发布及生产验收 53342113327 通过。Astro 0错误0警告2提示，38项Node、659 Astro页面构建及682静态页面校验通过；生产版本与44条DMV入口/攻略在390/1280px通过。隐私及离线专项为合成数据自动回归，未人工真机验收或逐项联网生产交互复验。
+
+[PR #51](https://github.com/alititi-jackie/openaa-tools/pull/51) · [PR CI](https://github.com/alititi-jackie/openaa-tools/actions/runs/53341720681) · [正式发布与生产验收](https://github.com/alititi-jackie/openaa-tools/actions/runs/53342113327)。
 
 ## 21. 测试及维护
-Node测试覆盖计算、时间、DMV、备份、账本、汇率、SEO、反馈及文件分享；浏览器测试覆盖目录、收藏、最近、导航、DMV、景点、停车二维码、账本显示模式、修复及记录工具。新增工具维护注册、模块、样式、攻略、测试及SEO；保护既有URL、用户数据、专用布局及缓存升级。实际计算、官方规则、外部服务和真实设备另验。待开发建议先讨论后实施，本次未改业务仓库。
+Node测试覆盖计算、时间、DMV、备份、账本、汇率、SEO、反馈及文件分享；浏览器测试覆盖目录、收藏、最近、导航、DMV、景点、停车二维码、账本显示模式、修复及记录工具。新增工具维护注册、模块、样式、攻略、测试及SEO；保护既有URL、用户数据、专用布局及缓存升级。实际计算、官方规则、外部服务和真实设备另验。后续账本与计算器专项按任务分别实施和验收，不因本次通过而视为已完成。

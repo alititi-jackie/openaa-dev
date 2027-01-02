@@ -1,10 +1,12 @@
-# OpenAA Tools 工具库 · 完整功能表 V1.0
+# OpenAA Tools 工具库 · 完整功能表 V1.1
 
 核查日期：2026-12-12
 仓库：alititi-jackie/openaa-tools（main）
 代码基线：c89b67050c9a06f326309998a5ee243772a53b7a
 正式域名：https://tools.openaa.com/
 性质：源码核查版；注册表已核对，未独立运行构建、逐项计算或逐篇攻略审校。
+
+本次补充：2026-12-26（仅关于本站及共享品牌功能，其他功能保留上次核查基线）。
 
 ## 01. 定位及架构
 美国华人免费中文在线工具库，Astro 7.3.5 静态HTML、TypeScript6、浏览器按需JS，无登录、业务数据库或跨设备自动同步。外部查询、统计及链接需要联网。独立于Box和主站登录工具；不混用存储或凭据。
@@ -26,7 +28,7 @@ DMV证件（4）：6-points-calculator、document-checker、real-id-checker、re
 除美国生活中的五个/usa/工具及DMV四件套外，注册路径为/tools/<id>/。以上为注册清单，不代表每项交互均已人工验收。
 
 ## 05. 公共外壳及交互
-BaseLayout统一Header/Footer、metadata、主题、公共CSS、安装、进度、actions、浮动导航、toast；ToolLayout统一面包屑、收藏、正文、相关攻略、相关工具、生态推荐、返回及分享；GuideLayout生成攻略。同步脚本固定UI 558f19c295c1589279cfdc0ce53622e2339d5d50，本地同步品牌及七站名单。site.ts仍自行绑定菜单及分享，需核查与公共actions重复绑定。独立生活账本不使用BaseLayout，保留专用移动布局、Header、独立进度/分享及SEO；不可直接覆盖其特殊交互。
+BaseLayout统一Header/Footer、metadata、主题、公共CSS、安装、进度、actions、浮动导航、toast；ToolLayout统一面包屑、收藏、正文、相关攻略、相关工具、生态推荐、返回及分享；GuideLayout生成攻略。同步脚本固定UI cf8b88f5d239e1bea18afd741db2f33c71b789d1（0.25.0），本地同步品牌及八站名单。site.ts仍自行绑定菜单及分享，需核查与公共actions重复绑定。独立生活账本不使用BaseLayout，保留专用移动布局、Header、独立进度/分享及SEO；不可直接覆盖其特殊交互。
 
 ## 06. 通用计算器
 features/calculator.js按工具ID动态加载lib/calculators/functions/<id>.js的calculate；按钮防重复、Enter计算、异常提示，standard/advanced共用输入、结果及格式。复杂工具独立模块；注册表指定modules/styles。输入、公式、边界、舍入、错误结果与复制需逐工具测试，不以静态构建代替计算正确性。
@@ -67,6 +69,12 @@ seo-guides.json DMV攻略；tool-guides目录现有52份JSON文件（按树目�
 ## 18. 分享、隐私及SEO
 通用分享canonical，首页保留category/q，Web Share取消不复制，失败clipboard再prompt；生活账本独立分享本页标题及URL。通用复制结果、打印、反馈；密码复制回退未检查execCommand结果。BaseLayout统一title/description/canonical/OG/Twitter/JSON-LD、主站统计tracker；账本独立metadata且未见加载该统计脚本。首页OCR描述与注册表不符，英文/西文攻略OG locale固定zh_CN需核查。隐私说明应覆盖真实外部请求和本地历史。
 
+### 关于本站与 OpenAA 品牌（2026-12-26）
+
+/about/ 说明美国华人生活工具主站定位、Box 通用工具辅助分工、免登录和本地记录；明确 Tools 本地账本与主站云端账本独立、不自动同步，部分联网查询工具依赖第三方。Astro 构建时复用公共静态片段，保留隐私及反馈。
+
+本批代码：7eaca649cd0b3a72842fb0018f092957b6ea02d4（[PR #49](https://github.com/alititi-jackie/openaa-tools/pull/49)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验原记录为 UI-ABOUT-20261226（2027-01-01 转常规维护，未冒称已实测）；不等同于所有业务功能全面验收。
+
 ## 19. PWA与缓存
 BaseLayout实际注册根/sw.js（README称未注册已过时）；根worker预缓存首页及图标，哈希资源cache-first，isImageRequest将整个/usa/归入cache-first且早于导航判断，可能缓存旧HTML。postbuild为expense-record、usd-rmb、nyc-attractions、life-ledger四个作用域生成worker，版本commit或时间戳，预缓存全部_astro JS/CSS及页面资源；账本独立注册./sw.js并含guide。各scope清理自己的旧缓存，当前生成worker用全局caches.match，可能跨缓存取旧资源。须验证根与scope交接、升级、离线、容量及安装；不擅自取消离线功能。
 
@@ -76,4 +84,4 @@ Node24、npm ci、Astro check、Node测试、prebuild同步UI、astro build+post
 ## 21. 测试及维护
 Node测试覆盖计算、时间、DMV、备份、账本、汇率、SEO、反馈及文件分享；浏览器测试覆盖目录、收藏、最近、导航、DMV、景点、停车二维码、账本显示模式、修复及记录工具。新增工具维护注册、模块、样式、攻略、测试及SEO；保护既有URL、用户数据、专用布局及缓存升级。实际计算、官方规则、外部服务和真实设备另验。待开发建议先讨论后实施，本次未改业务仓库。
 
-<div style="color:red">2026-12-26：UI-ABOUT-20261226。/about/ 说明美国华人生活工具主站定位、Box 通用工具辅助分工、免登录和本地记录；明确 Tools 本地账本与主站云端账本独立、不自动同步，部分联网查询工具依赖第三方。Astro 构建时复用公共静态片段，保留隐私及反馈。 代码 7eaca649cd0b3a72842fb0018f092957b6ea02d4；正式构建部署及八站 HTML 测试通过；人工视觉复验保留在公共组件任务中。验收记录：https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475</div>
+<div style="color:red">2027-01-02：TOOLS-001/002 已实施并发布。密码、二维码生成/解码及挪车码禁止通用内容历史；删除二维码自有内容保存及恢复代码，加载新版公共页面时仅清除该四个精确历史键，保留收藏、最近工具、普通计算历史、账本和其他存储；拒绝损坏历史条目，收藏写入失败不显示假成功，复用复制组件并移除密码重复复制按钮。根导航 network-first、根缓存按发布版本生成且图片只识别图片；三现行独立PWA限制当前缓存查找并保留离线预缓存，纽约地址迁移旧入口继续保留恢复联网指向 Nav 的兼容 worker。保留已有注册62工具、URL、功能和账本数据；未新增登录、数据库。PR #51 首次216项浏览器测试通过、两项新增缓存测试失败；修正测试服务器模拟网络实际中断后，第二轮218项通过，8页×2宽度截图门禁通过。合并 9ce8f1406fa18260c2a1b9f7fda2204be2aae60c；PR CI 53341720681、正式发布及生产验收 53342113327 通过。Astro 0错误0警告2提示，38项Node、659 Astro页面构建及682静态页面校验通过；生产版本与44条DMV入口/攻略在390/1280px通过。隐私及离线专项为合成数据自动回归，未人工真机验收或逐项联网生产交互复验。</div>
