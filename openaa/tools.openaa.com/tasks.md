@@ -48,7 +48,7 @@ Tools工具 · 待处理任务
 
 ## TOOLS-001 敏感计算历史、密码隐私与存储反馈
 
-状态：开发中
+状态：待验收
 
 提出日期：2026-12-12
 
@@ -60,13 +60,13 @@ Tools工具 · 待处理任务
 
 验收要求：生成/复制密码后无历史写入，其他正常历史不受影响。
 
-进度：2027-01-02 站长批准三阶段方案，本阶段开始实施及专项测试。
+进度：2027-01-02 站长批准；[PR #51](https://github.com/alititi-jackie/openaa-tools/pull/51)，提交 9dea76884c56c5a9aaded787f52a0807b9980c30；本地 Astro 检查零错误、38 项 Node、659 Astro 页面构建及682静态页面验证通过；[PR CI](https://github.com/alititi-jackie/openaa-tools/actions/runs/53341205864) 继续浏览器验收、截图门禁，未合并/上线。只清理四个敏感内容历史键，保留账本、普通计算历史、收藏、最近使用；三个现行独立PWA与纽约迁移旧入口分别保留。
 
 本轮复核：高优先级：src/features/password-generator.js 写入 #result、HTML 明示不写本地存储；src/lib/engage.js 的 NO_AUTO_HISTORY 只排除 qr-generator，MutationObserver 可读取密码并保存本地历史（需用合成密码浏览器复验，禁止读取真实用户历史）。合并 TOOLS-006/009：禁止敏感结果/输入自动留存，安全处理已存在的密码历史仅限该键；损坏列表、禁用存储、复制失败准确反馈。
 
 ## TOOLS-002 根及独立PWA缓存升级
 
-状态：开发中
+状态：待验收
 
 提出日期：2026-12-12
 
@@ -78,7 +78,7 @@ Tools工具 · 待处理任务
 
 验收要求：旧会话更新、四scope、根导航、断网及恢复通过。
 
-进度：2027-01-02 站长批准三阶段方案，本阶段开始实施及专项测试。
+进度：2027-01-02 站长批准；[PR #51](https://github.com/alititi-jackie/openaa-tools/pull/51)，提交 9dea76884c56c5a9aaded787f52a0807b9980c30；本地 Astro 检查零错误、38 项 Node、659 Astro 页面构建及682静态页面验证通过；[PR CI](https://github.com/alititi-jackie/openaa-tools/actions/runs/53341205864) 继续浏览器验收、截图门禁，未合并/上线。只清理四个敏感内容历史键，保留账本、普通计算历史、收藏、最近使用；三个现行独立PWA与纽约迁移旧入口分别保留。
 
 本轮复核：public/sw.js isImageRequest 将 /usa/ 全路径视为图片，先于 navigate 分支，有缓存旧 HTML 风险。保留根及独立 PWA scope 回归，保护本地账本。
 
