@@ -1,4 +1,4 @@
-# OpenAA Box 百宝箱 · 完整功能表 V1.1
+# OpenAA Box 百宝箱 · 完整功能表 V1.2
 
 核查日期：2026-12-12
 仓库：alititi-jackie/openaa-box（main）
@@ -6,7 +6,7 @@
 正式域名：https://box.openaa.com/
 性质：源码核查版；未逐工具执行或独立构建。
 
-本次补充：2026-12-26（仅关于本站及共享品牌功能，其他功能保留上次核查基线）。
+本次补充：2027-01-01（纽约；访问统计专项，其他功能保留此前核查基线）。
 
 ## 01. 定位与授权
 全球多语言免费在线工具箱，侧重文件、媒体、文本、数据及计算；与美国华人生活工具库 Tools 分开维护，互相推荐。基于 OmniTools MIT 项目，上游基线3bbca2fdc076d972ff21144e58dd6ef0480655f0；保留 LICENSE、public/LICENSE.txt及原版权。项目版本0.6.0。
@@ -72,6 +72,10 @@ build-pages.mjs遍历真实注册导入及meta，展开generic-calc，生成各�
 
 ## 17. 隐私与第三方
 关于及隐私页2026-12-09说明浏览器处理、第三方资源、SimplePDF、用户提供URL、偏好存储、GitHub Pages及反馈。应按实际工具网络行为细化，尤其嵌入PDF、OCR/背景移除模型、FFmpeg、图标及编辑器资源；不记录敏感输入，不在反馈提交密码或文件。第三方处理范围尚未网络实测。
+
+### 统一流量统计接入（2027-01-01）
+
+Vite index.html 单次加载脚本，生成工具及分类页面；构建校验 sitemap 全路由及双语隐私。工具输入与文件内容不上传统计接口。 共用 https://openaa.com/analytics/tracker.js 与 https://openaa.com/api/analytics/page-view，站点 ID box，显式生产域名校验。只采集符合条件的实际前台页面访问，不新增登录、数据库、心跳、轮询或实时连接，不读取输入、查询参数、文件或账号身份。访问统计与隐私说明同步，固定公共文案提交 4b3e63fcea580cd19aa519b025e6a854a591e895，原组件版本不强制升级。各站 PV/UV 在主站后台查看，新接入前历史不回填。[PR #12](https://github.com/alititi-jackie/openaa-box/pull/12) 合并 0d8fe38d5e0a135fd2b1c94b5d896ef5fdfa1b0e，[正式 Pages 发布](https://github.com/alititi-jackie/openaa-box/actions/runs/53227462401) 成功；线上首页确认脚本仅加载一次，无采集错误，真实页面访问在主站生产数据库出现记录。 本专项不代表全站业务及手机视觉全部重测。
 
 ## 18. 构建、部署与测试
 npm ci；prebuild同步UI；tsc && vite build；postbuild生成静态入口并verify-seo。main部署Pages，PR构建不部署；smoke重试release.json匹配提交并核对首页、图片resize、PDF split、favicon、中文翻译、sitemap HTTP响应。最近三次Actions成功，基线 https://github.com/alititi-jackie/openaa-box/actions/runs/48460072090 。Vitest、Playwright已配置但当前工作流未执行，不能称全部功能已测试。保留URL、授权、品牌、用户偏好；业务改动先批准。

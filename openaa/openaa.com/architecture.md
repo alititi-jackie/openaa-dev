@@ -239,7 +239,7 @@ Postgres 函数约 28 个：权限判定（`is_admin`、`has_admin_permission`�
 
 1. **帖子详情页 force-dynamic**（`app/(site)/{jobs,housing,marketplace,services}/[id]/page.tsx`、`ads/[slug]/page.tsx`）：每一次详情页访问（含搜索引擎爬虫）都是一次 Vercel 函数调用 + 至少 2 次 Supabase 查询（帖子 + 80 条上下文）。详情页通常是分类信息站流量大头。数据本身走 Public 客户端 fetch 缓存（300 秒），但页面渲染不缓存。改 ISR（revalidate 300 + 编辑/删除时 revalidatePath，现有 adminActions 已有失效机制可复用）可把绝大多数访问挡在 CDN。需注意：页面含管理员返回链接（`getAdminPostReturnHref` 读 searchParams）与登录态元素，改造时需把个性化部分拆到客户端或 Suspense 动态洞。
 2. **proxy 中间件全站 getUser**（`proxy.ts` + `lib/supabase/middleware.ts`）：matcher 覆盖除静态资源外的几乎所有请求，每个请求都调一次 Supabase Auth 校验/刷新会话。公开列表/详情/新闻页的匿名访问也付这个成本（函数调用 + Auth 请求）。可优化为：无 auth cookie 时直接放行；或仅对需登录路径（profile/admin/publish 等）执行刷新，公开路径跳过。注意 Supabase SSR 会话刷新语义，改造需回归登录态。
-3. **页面浏览采集**（`public/analytics/tracker.js` → `POST /api/analytics/page-view`，146 行，service role 写库 + 限流检查）：openaa.com、dmv、tools、go 四站每次页面浏览都打一次主站 Vercel 函数并写一行 DB。这是自建统计的固有成本，但量级随全站流量线性增长。可选优化：客户端采样/批量合并、只记路径聚合（DB 侧已有 unified analytics 聚合函数）、或把采集端点迁到 Supabase Edge Function/直连 RPC 绕开 Vercel。`SitePageViewTracker` 在主站内同样触发。
+3. **页面浏览采集**（`public/analytics/tracker.js` → `POST /api/analytics/page-view`，146 行，service role 写库 + 限流检查）：八个家族站点（OpenAA、Go、EN、Nav、DMV、Tools、Box、Number）实际页面浏览都打一次主站 Vercel 函数并写一行 DB。这是自建统计的固有成本，但量级随全站流量线性增长。可选优化：客户端采样/批量合并、只记路径聚合（DB 侧已有 unified analytics 聚合函数）、或把采集端点迁到 Supabase Edge Function/直连 RPC 绕开 Vercel。`SitePageViewTracker` 在主站内同样触发。
 4. **sitemap force-dynamic**（`app/sitemap.ts`）：每次抓取都执行函数（查询层有 3600 秒 fetch 缓存，DB 压力小，但函数调用照付）。改 `export const revalidate = 3600` 即可。
 5. 新闻浏览量、帖子浏览展示等小接口（`/api/news/views`、`/api/posts/view-display`）为客户端逐页请求，量级小于上述三项，但可合并进页面数据或延长缓存。
 
@@ -312,7 +312,7 @@ Postgres 函数约 28 个：权限判定（`is_admin`、`has_admin_permission`�
 1. **帖子详情页改 ISR**问题：四版块详情 + 广告详情 force-dynamic，每次访问（含爬虫）都跑函数。证据：`app/(site)/{jobs,housing,marketplace,services}/[id]/page.tsx`、`ads/[slug]/page.tsx`。改法：revalidate 300 + 编辑/删除/上下架时 revalidatePath 失效；管理员返回链接等个性化元素拆客户端。收益：详情流量大头转 CDN 缓存，函数调用量级下降。风险：中（需处理登录态元素与失效时机，回归四版块详情）。
 2. **proxy 中间件按需刷新会话**问题：几乎每请求 auth.getUser()。证据：`proxy.ts`、`lib/supabase/middleware.ts`。改法：无 auth cookie 直接放行；公开路径（列表/详情/新闻/导航）跳过刷新，仅登录相关路径执行。收益：匿名流量不再付函数+Auth 成本。风险：中（会话刷新语义需回归：登录保持、过期跳转）。
 3. **关闭 next/image 优化**问题：图片优化按次计费且上传已客户端压缩。证据：`next.config.ts` images.remotePatterns、20 处 `<Image>`。改法：`images.unoptimized: true` 或逐处 unoptimized，图片直连 Supabase/img 域名。收益：消除图片优化计费与 Vercel 图片带宽。风险：低（确认 5 处 sizes 依赖与 LCP 图尺寸，上传压缩已保证体积）。
-4. **浏览采集端点降本**问题：四站每页浏览 POST 主站函数写库。证据：`public/analytics/tracker.js`、`app/api/analytics/page-view/route.ts`。改法（三选一）：客户端采样（如 1/5）或批量合并；采集迁 Supabase Edge Function/RPC 直连；或只保留聚合计数。收益：函数调用随流量线性项被砍。风险：低-中（统计口径变化需站长确认）。
+4. **浏览采集端点降本**问题：八站实际页面浏览 POST 主站函数写库；2027-01-01 站长确认继续现有轻量采集，以下仅为历史备选方案，现阶段不实施。证据：`public/analytics/tracker.js`、`app/api/analytics/page-view/route.ts`。改法（三选一）：客户端采样（如 1/5）或批量合并；采集迁 Supabase Edge Function/RPC 直连；或只保留聚合计数。收益：函数调用随流量线性项被砍。风险：低-中（统计口径变化需站长确认）。
 
 ### P2（性能/可维护性/安全加固）
 
@@ -340,3 +340,8 @@ Postgres 函数约 28 个：权限判定（`is_admin`、`has_admin_permission`�
 
 - 本档案基于仓库代码静态审查，未连接生产数据库、未查 Vercel 后台用量、未做线上抓取验证；标注「未确认」项需在对应环境核实。
 - 仓库规模与行数为 HEAD aaf8be9 实测；后续提交会使数字变化。
+
+
+## 2027-01-01 访问统计专项补充
+
+主站访问概览新增只读用户统计 RPC 与按需分页；八站统一采集沿用 site_page_views、rate_limits、get_unified_analytics。数据库扩展白名单及 RPC，不新增表、心跳或轮询；生产迁移与实际部署验证见完整功能表第23节。其余架构数量与建议为历史核查快照，不代表已重新全量审计。
