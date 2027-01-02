@@ -1,12 +1,12 @@
-# OpenAA DMV · 完整功能表 V1.1
+# OpenAA DMV · 完整功能表 V1.2
 
-核查日期：2026-12-12
+核查日期：2027-01-02（纽约）
 仓库：alititi-jackie/openaa-dmv（main）
 代码基线：732cb15268079f63a677dcf21e543372dd6cfcb0
 正式域名：https://dmv.openaa.com/
-性质：源码核查版；未独立执行构建、浏览器测试或逐题官方来源复核。
+性质：原完整功能表加本次可靠性专项，专项独立构建、自动化回归与正式部署通过，未逐题人工官方来源复核或真机人工验收。
 
-本次补充：2026-12-26（仅关于本站及共享品牌功能，其他功能保留上次核查基线）。
+本次补充：2027-01-02（DMV-003/004/009，代码基线 d2a80c3b51de5f0b2a7a364c48d4bdc94cb1ad15；其余既有功能及 2026-12-26、2027-01-01 专项记录保留）。
 
 ## 01. 定位及独立架构
 美国驾照知识学习站，按州提供题库、练习、模拟、标志、错题、办事指南。Next.js 16 App Router、React19、TypeScript、Tailwind4；静态题库 TS/JSON，浏览器 localStorage，无登录、云同步、Supabase 或管理后台。独立于主站登录版，不混用题库、凭据、部署或存储。
@@ -21,7 +21,7 @@ app/layout.tsx 统一 Header、Footer、StorageNotice、NavProgress、GlobalNavi
 七州 /california、/new-jersey、/pennsylvania、/massachusetts、/washington、/texas、/florida；各有 questions/practice/mock-test/signs/wrong-questions/guide。纽约 /ny 及相同六子页为显式独立路由；/new-york 指向主站 /dmv，/dmv 为本站历史入口。另有 /guide、/about、/privacy、/dmv-hours、/driving-test、/practice-test、/traffic-signs、/road-test、/chinese-license、/real-id、各州预定义 SEO slug、404、robots、sitemap。保留既有URL及纽约双入口。
 
 ## 05. 题库规模及考试配置
-以 scripts/test.mjs 当前回归断言为数量依据（基线CI成功，未独立运行），而非旧README。纽约150、加州263、新泽西193、宾州184、麻州195、华盛顿190、德州180、佛州197，共1562条州题库记录，跨州共享题不视为独立原创题。README仍写NJ188、PA187，已列待讨论。
+以 scripts/test.mjs 当前回归断言为数量依据（基线CI成功，未独立运行），而非旧README。纽约150、加州263、新泽西193、宾州184、麻州195、华盛顿190、德州180、佛州197，共1562条州题库记录，跨州共享题不视为独立原创题。README 已按 NJ193、PA184 同步。
 纽约20题、4标志、总正确≥14且标志≥2；加州36/46两种历史参考练习模式，80%；NJ50/40；PA18/15；MA25/18、25分钟；WA40/32；TX30、70%练习；FL50/40、60分钟练习倒计时。CA/TX/FL ruleStatus practice；其余 verified 为代码维护标签，不代表本次官方政策核验。
 
 ## 06. 七州题库组合
@@ -37,7 +37,7 @@ zh/en/bilingual，按州保存；英文覆盖由 dmv-language.ts 判断，选项
 QuestionsClient：每页20题，全部/收藏/类别过滤；练习模式先作答后解析并计进度，学习模式直接显示答案不计正确率/完成/错题；模式及语言本地记忆；收藏、掌握、标志图片、进度统计。最新一次答题正确性更新 correct 集合，不是累计尝试次数正确率。标志页可独立记忆模式。
 
 ## 10. 随机与顺序练习
-PracticeClient 默认随机、可顺序；全部或收藏范围；种子洗牌、前后题、重新开始、即时答案解析、收藏、掌握、自动下一题（1600ms）、按州语言。显示完成数、正确率、收藏数、准备度。准备度=覆盖率×40+最近模拟分/100×40+掌握数/完成数×20，上限100；仅本站学习指标。顺序模式写 practice-index，但初始索引0，未见读取恢复；是否需要续练先确认。关闭自动下一题时现有定时器未清理，可能仍跳一次。
+PracticeClient 默认随机、可顺序；全部或收藏范围；种子洗牌、前后题、重新开始、即时答案解析、收藏、掌握、自动下一题（1600ms）、按州语言。显示完成数、正确率、收藏数、准备度。准备度=覆盖率×40+最近模拟分/100×40+掌握数/完成数×20，上限100；仅本站学习指标。不新增续练；去除无效 practice-index 写入，刷新默认随机。关闭自动下一题、切换范围和模式、重新开始或手动移动时取消旧定时器，仅实际排定自动跳题才显示提示。
 
 ## 11. 通用模拟考试
 MockTestClient、exam-config、exam-engine、random-seed；按州模式、题量、配额、判分组卷，CA选择模式后开始；语言限制；答题卡、未答跳转、移动操作、确认交卷、重新组卷、结果、分类成绩、逐题解析、本次错题复习。未答计错；交卷保存错题；仅完整非bilingual考试更新最近成绩，错题复习及中英对照不覆盖成绩。未提交答案内存保存，刷新离开放弃；清理旧resume键。保留既定行为，不擅自加入续考。
@@ -52,7 +52,7 @@ ExamTimer 根据 startedAt、当前时间、finishedAt 计算，秒级更新，�
 从州实际题库派生，不独立复制题源；QuestionSignImage、sign-library、sign-visuals 及 public/traffic-signs 本地资源。按稳定ID映射、alt、来源及图形语义维护；PA同题干不同图须保留。加州 SOURCES.md 记录来源，MIT代码许可证不自动覆盖素材权利。
 
 ## 15. 错题本
-练习/模拟错误进入州错题ID集合；WrongQuestionsClient 订阅 storage 及 openaa-dmv-wrong-update；重新答对后标记已会了移除，清空按钮当前直接清空，无确认。复习使用独立 review 进度命名空间，countAllProgress 避免移除后完成数倒退，但分母仍是当前错题数，可能出现已完成大于总数。清空错题未清复习进度，需确认统计周期。错题复习不覆盖正式模拟成绩。
+练习/模拟错误进入州错题ID集合；WrongQuestionsClient 订阅 storage 及 openaa-dmv-wrong-update；重新答对后标记已会了移除，清空前需确认，仅清当前州待复习错题及 review 的 answered/correct/mastered/favorites 独立记录；保留题库学习进度、普通收藏、成绩和其他州记录。复习使用独立 review 进度命名空间，已复习显示独立累计数而非与当前待复习总数相比，待复习数量单独显示。标记已会须在复习正确作答后移除，即使历史已掌握仍可移除。错题复习不覆盖正式模拟成绩。
 
 ## 16. 存储与兼容
 browser-storage.ts 封装 localStorage、失败内存Map、失败通知；readIds 去重并过滤非字符串，成绩兼容 exam:last-score、wrong:last-mock-score、last-score。州命名空间及现有ID保留；收藏/answered/correct/mastered/language/auto-next 等本地。无跨设备同步，存储失败或刷新可能丢失内存记录。不要删除真实学习数据做测试。
@@ -81,9 +81,9 @@ SITE_URL 固定生产域名，环境模板不改变主域。metadata、canonical
 本站现有题目可选择 English，但模拟考试操作界面仍主要为中文；外站引流后直接进入完整英文模式尚未实现，待讨论任务 DMV-010 另行记录。此次仅更新开发档案，不修改 OpenAA DMV 功能或历史功能表版本。
 
 ## 20. 构建与部署
-package-lock存在，CI Node24、npm ci、npm test、GITHUB_PAGES=true npm run build（out静态导出、尾斜杠、图片unoptimized）、本地静态服务8091执行 test-shell.mjs 和 run-browser-tests.sh，再上传Pages artifact并部署。main push及手动触发，未见PR触发或lint步骤。README部分仍描述Node22、Vercel及旧流水线，不能据此部署。基线及最近三次Actions成功：https://github.com/alititi-jackie/openaa-dmv/actions/runs/48456746151 。未独立复跑。
+package-lock存在，CI Node24、npm ci、npm test、GITHUB_PAGES=true npm run build（out静态导出、尾斜杠、图片unoptimized）、本地静态服务8091执行 test-shell.mjs 和 run-browser-tests.sh，再上传Pages artifact并部署。main push、PR 及手动触发；统一 npm ci、lint、Node 回归、静态构建、shell 和 Chromium 门禁，PR 不上传/部署，只有 main 验证成功后发布 Pages；分支保护设置未修改或独立确认。README 同步 Node24、题库数量、部署流程。PR #344 [合并前回归](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53316489469) 与 [正式部署](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53316971540) 通过，29 项 Node 回归及本地 153 页构建通过；lint 零错误、16项已有警告。npm audit --omit=dev 报告4个依赖告警（Next.js critical、sharp/source-map-js high、semver moderate），另立 DMV-011 评估更新；静态导出并非运行 Next.js 服务端，不据此宣称无风险。
 
 ## 21. 验收与维护
-保留题库稳定ID、州差异、纽约双入口、PA专属184题、语言限制、成绩与本地记录。回归覆盖数量、ID、英文选项、组卷、判分、存储、JSON-LD等；浏览器与真实设备、官方规则、图片来源、缓存升级另验。开发建议列tasks.md，未获确认不施工；本次未修改业务仓库。
+保留题库稳定ID、州差异、纽约双入口、PA专属184题、语言限制、成绩与本地记录。回归覆盖数量、ID、英文选项、组卷、判分、存储、JSON-LD等；浏览器与真实设备、官方规则、图片来源、缓存升级另验。开发建议列tasks.md，未获确认不施工；本批仅修改已批准的练习、错题可靠性及测试门禁，未改变题库、规则、URL或数据库。
 
-<div style="color:red">2027-01-02：DMV-003/004/009 第一阶段，PR #344，合并 d2a80c3b51de5f0b2a7a364c48d4bdc94cb1ad15；取消过期自动下一题及无效续练写入、错题清空确认与州隔离复习统计、PR 全量 lint/构建/浏览器门禁和 README。PR CI 53316489469、正式部署 53316971540 通过。保持题库、规则、URL、普通学习数据；无数据库迁移。依赖审计另记 DMV-011；未改分支保护设置，未人工复测实体设备。</div>
+<div style="color:red">2027-01-02：DMV-010 英文引流衔接完成。新增 /en/ 英文选州及八州五类英语学习路由，原组件与题库、州本机记录、组卷规则共享；进入英文路由默认英文题目，不覆盖原路由语言偏好，明确保留 TX/FL 限制和纽约独立判分。原中文URL不变。PR #345 合并 8bbbac72c522c052e86b11188b4140b851c36979，PR CI 53317396888 与正式部署及八州线上入口校验 53318024768 通过。MockDMVTest PR #2 合并 161fc78dafdf7bfb306a6589d044ee460f8c493a，25个不同跳转目标映射已核查，正式发布及八州引流链接核验 53318511611 通过。未新增数据库、登录或题库。关于及隐私仍指原中文页面并标注；无真实设备人工复测、未保证 SEO 排名。</div>

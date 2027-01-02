@@ -1,4 +1,4 @@
-# OpenAA DMV · 完整功能表 V1.2
+# OpenAA DMV · 完整功能表 V1.3
 
 核查日期：2027-01-02（纽约）
 仓库：alititi-jackie/openaa-dmv（main）
@@ -6,7 +6,7 @@
 正式域名：https://dmv.openaa.com/
 性质：原完整功能表加本次可靠性专项，专项独立构建、自动化回归与正式部署通过，未逐题人工官方来源复核或真机人工验收。
 
-本次补充：2027-01-02（DMV-003/004/009，代码基线 d2a80c3b51de5f0b2a7a364c48d4bdc94cb1ad15；其余既有功能及 2026-12-26、2027-01-01 专项记录保留）。
+本次补充：2027-01-02（DMV-010 英文学习入口，代码基线 8bbbac72c522c052e86b11188b4140b851c36979；同日 DMV-003/004/009 及此前专项功能保留）。
 
 ## 01. 定位及独立架构
 美国驾照知识学习站，按州提供题库、练习、模拟、标志、错题、办事指南。Next.js 16 App Router、React19、TypeScript、Tailwind4；静态题库 TS/JSON，浏览器 localStorage，无登录、云同步、Supabase 或管理后台。独立于主站登录版，不混用题库、凭据、部署或存储。
@@ -18,7 +18,7 @@
 app/layout.tsx 统一 Header、Footer、StorageNotice、NavProgress、GlobalNavigationButtons、ServiceWorkerRegister。公共 CSS tokens/layout/header/footer/content/install/floating-navigation/theme；主题配置提前加载，安装及浮动导航后加载。同步脚本固定 UI cf8b88f5d239e1bea18afd741db2f33c71b789d1（0.25.0）；同步品牌、八站名单、grid/share SVG 转 JSON。React 菜单自行管理打开、外部点击、Escape、当前站标记；分享头部使用 oa-icon 与公共SVG，非头部保留学习按钮样式。不得改主站或 Go 首页。
 
 ## 04. 路由
-七州 /california、/new-jersey、/pennsylvania、/massachusetts、/washington、/texas、/florida；各有 questions/practice/mock-test/signs/wrong-questions/guide。纽约 /ny 及相同六子页为显式独立路由；/new-york 指向主站 /dmv，/dmv 为本站历史入口。另有 /guide、/about、/privacy、/dmv-hours、/driving-test、/practice-test、/traffic-signs、/road-test、/chinese-license、/real-id、各州预定义 SEO slug、404、robots、sitemap。保留既有URL及纽约双入口。
+七州 /california、/new-jersey、/pennsylvania、/massachusetts、/washington、/texas、/florida；各有 questions/practice/mock-test/signs/wrong-questions/guide。纽约 /ny 及相同六子页为显式独立路由；/new-york 指向主站 /dmv，/dmv 为本站历史入口。另有 /guide、/about、/privacy、/dmv-hours、/driving-test、/practice-test、/traffic-signs、/road-test、/chinese-license、/real-id、各州预定义 SEO slug、404、robots、sitemap。保留既有URL及纽约双入口。新增 /en/ 英文选州、/en/{州}/mock-test、questions、practice、signs、wrong-questions 五类学习入口，纽约路径为 /en/ny；无重复题库，英文学习页复用原组件与资料。
 
 ## 05. 题库规模及考试配置
 以 scripts/test.mjs 当前回归断言为数量依据（基线CI成功，未独立运行），而非旧README。纽约150、加州263、新泽西193、宾州184、麻州195、华盛顿190、德州180、佛州197，共1562条州题库记录，跨州共享题不视为独立原创题。README 已按 NJ193、PA184 同步。
@@ -31,7 +31,7 @@ state-question-bank.ts 拒绝纽约；live州必须有专属配置。NJ专属+�
 data/new-york/openaa-ny-dmv-questions-v1.json、new-york-questions.ts、new-york-bank.ts、new-york-english.ts。稳定ID ny-openaa-1至150，概念及题干去重；回归约束150概念、25标志题、全部英文覆盖。new-york-engine.ts 种子组卷4标志+16非标志，再洗牌；双条件判分。通用题库与考试配置明确拒绝ny/new-york。纽约存储命名空间ny，不得迁成new-york。
 
 ## 08. 语言
-zh/en/bilingual，按州保存；英文覆盖由 dmv-language.ts 判断，选项位置与中文答案索引对应；不能跨州误套同ID图题。普通题库/练习可中文；TX、FL模拟仅en/bilingual、默认en，州页面有正式语言限制提醒。正式政策需官方复核。英文覆盖测试不等于翻译语义审校。
+zh/en/bilingual，按州保存；英文覆盖由 dmv-language.ts 判断，选项位置与中文答案索引对应；不能跨州误套同ID图题。普通题库/练习可中文；TX、FL模拟仅en/bilingual、默认en，州页面有正式语言限制提醒。正式政策需官方复核。英文覆盖测试不等于翻译语义审校。英文入口由路径明确选择英文操作界面和默认英文题目，界面与题目语言可独立；英文路径中手动切换题目语言不覆盖原中文入口的州语言偏好。页首 English/中文切换，中文保持原体验；英文页共享本州普通学习、错题及成绩记录。英文导航、题库、随机/顺序练习、模拟考试、倒计时、答题卡、交卷、结果、错误反馈及错题复习均采用共用组件本地化。原关于、隐私仍是中文内容，英文界面明确标注链接；外站办事指南不重复开发。
 
 ## 09. 完整题库
 QuestionsClient：每页20题，全部/收藏/类别过滤；练习模式先作答后解析并计进度，学习模式直接显示答案不计正确率/完成/错题；模式及语言本地记忆；收藏、掌握、标志图片、进度统计。最新一次答题正确性更新 correct 集合，不是累计尝试次数正确率。标志页可独立记忆模式。
@@ -78,10 +78,10 @@ SITE_URL 固定生产域名，环境模板不改变主域。metadata、canonical
 
 2027-01-01 已验收外站全英文首页、八州独立落地页、五个备考指南及 14 个 sitemap URL；已实际打开八州模拟考试入口，均指向本站对应 `/<州>/mock-test/`，纽约使用 `/ny/mock-test/`，不可改为跳转主站的 `/new-york`。外站 [PR #1](https://github.com/alititi-jackie/mockdmvtest-site/pull/1) 已合并（`3d680c59fee94b4b01030587cc1828484b83e101`），[Pages 部署](https://github.com/alititi-jackie/mockdmvtest-site/actions/runs/53183795496) 通过。Google Search Console 已重新提交站点地图，确认发现 14 个 URL；首页重新抓取申请提交成功，不等于全部收录或保证排名。主要目标词：mock dmv test、dmv mock test、free dmv practice test、dmv permit practice test、dmv written test、dmv test questions and answers、driver's license test、dmv road signs practice test、州名+相应考试关键词。以后优先观察英文搜索曝光、点击、排名及已有统计能力下的导流效果，建议 30/90 天复核。
 
-本站现有题目可选择 English，但模拟考试操作界面仍主要为中文；外站引流后直接进入完整英文模式尚未实现，待讨论任务 DMV-010 另行记录。此次仅更新开发档案，不修改 OpenAA DMV 功能或历史功能表版本。
+2027-01-02 已完成 DMV-010：[OpenAA DMV 英文选州](https://dmv.openaa.com/en/)，各州模拟、题库、练习、标志及错题均有英文操作入口；/en/ 及可公开学习页独立 canonical 并纳入 sitemap，英文错题页 noindex。原中文 URL 与主站不变。MockDMVTest [PR #2](https://github.com/alititi-jackie/mockdmvtest-site/pull/2) 已将全站 25 个不同 OpenAA DMV 跳转目的地指向英文选州与八州考试/题库/标志，仍保留原有指南、SEO 内容和 14 个 sitemap URL。[外站正式部署及八州引流链接校验](https://github.com/alititi-jackie/mockdmvtest-site/actions/runs/53318511611) 通过。实际流量、搜索排名及30/90天趋势按已有统计常规观察，不承诺排名。
 
 ## 20. 构建与部署
-package-lock存在，CI Node24、npm ci、npm test、GITHUB_PAGES=true npm run build（out静态导出、尾斜杠、图片unoptimized）、本地静态服务8091执行 test-shell.mjs 和 run-browser-tests.sh，再上传Pages artifact并部署。main push、PR 及手动触发；统一 npm ci、lint、Node 回归、静态构建、shell 和 Chromium 门禁，PR 不上传/部署，只有 main 验证成功后发布 Pages；分支保护设置未修改或独立确认。README 同步 Node24、题库数量、部署流程。PR #344 [合并前回归](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53316489469) 与 [正式部署](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53316971540) 通过，29 项 Node 回归及本地 153 页构建通过；lint 零错误、16项已有警告。npm audit --omit=dev 报告4个依赖告警（Next.js critical、sharp/source-map-js high、semver moderate），另立 DMV-011 评估更新；静态导出并非运行 Next.js 服务端，不据此宣称无风险。
+package-lock存在，CI Node24、npm ci、npm test、GITHUB_PAGES=true npm run build（out静态导出、尾斜杠、图片unoptimized）、本地静态服务8091执行 test-shell.mjs 和 run-browser-tests.sh，再上传Pages artifact并部署。main push、PR 及手动触发；统一 npm ci、lint、Node 回归、静态构建、shell 和 Chromium 门禁，PR 不上传/部署，只有 main 验证成功后发布 Pages；分支保护设置未修改或独立确认。README 同步 Node24、题库数量、部署流程。PR #344 [合并前回归](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53316489469) 与 [正式部署](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53316971540) 通过，29 项 Node 回归及本地 153 页构建通过；lint 零错误、16项已有警告。npm audit --omit=dev 报告4个依赖告警（Next.js critical、sharp/source-map-js high、semver moderate），另立 DMV-011 评估更新；静态导出并非运行 Next.js 服务端，不据此宣称无风险。英文阶段 [PR #345](https://github.com/alititi-jackie/openaa-dmv/pull/345) [CI 53317396888](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53317396888) 通过：29 Node 项、21 浏览器回归组（含八州英文作答/交卷/评分/复习和原57路线手机/桌面，无页面错误）、194静态页构建；[正式部署53318024768](https://github.com/alititi-jackie/openaa-dmv/actions/runs/53318024768) 通过并逐一 HTTP 核对八州新版英文入口。首轮英文 PR 因确认按钮残留中文未通过；修正后完整通过。
 
 ## 21. 验收与维护
-保留题库稳定ID、州差异、纽约双入口、PA专属184题、语言限制、成绩与本地记录。回归覆盖数量、ID、英文选项、组卷、判分、存储、JSON-LD等；浏览器与真实设备、官方规则、图片来源、缓存升级另验。开发建议列tasks.md，未获确认不施工；本批仅修改已批准的练习、错题可靠性及测试门禁，未改变题库、规则、URL或数据库。
+保留题库稳定ID、州差异、纽约双入口、PA专属184题、语言限制、成绩与本地记录。回归覆盖数量、ID、英文选项、组卷、判分、存储、JSON-LD等；浏览器与真实设备、官方规则、图片来源、缓存升级另验。开发建议列tasks.md，未获确认不施工；本日修改已批准的练习、错题可靠性、测试门禁及英文学习模式，新增英文路径但保留原中文路径，未改变题库、规则、本地学习记录格式或数据库；实体设备未人工复测。
