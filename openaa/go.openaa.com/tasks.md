@@ -46,32 +46,18 @@ Go导航 · 待处理任务
 
 
 
-## GO-004 地名验证与可复现构建
+## 2027-01-02 GO-004 专项验收
 
-状态：待验收
-
-提出日期：2026-12-12
-
-优先级：中
-
-发现的问题：主构建显式执行旅游验证但未执行 places validate。
-
-开发建议：核对生成顺序、索引与 sitemap，再将地名验证纳入 CI。
-
-验收要求：错误数据、重复 canonical、无效索引能阻止发布。
-
-进度：2027-01-02 站长确认实施。已核对 main f3ae066b4f0e 和成功的构建部署；开始地名源数据、最终索引校验及依赖锁定。保持冻结区、现有 URL 与内容不变。
-
-本次实施：2027-01-02 [PR #32](https://github.com/alititi-jackie/openaa-go/pull/32)，提交 8cea274a3806。源数据校验、最终网页/canonical/两份搜索索引/Sitemap 校验纳入构建，异常数据与产物拒绝测试、地名搜索回归及正式部署校验加入 CI；锁定 Node 22.23.5/npm 10.9.9 和 package-lock.json，使用 npm ci。无业务数据、URL、首页冻结区、公共 UI 改动。
-
-已测试：本地双次构建、109 个地名页面/96 条地名索引/108 条可索引网页及负例通过；[PR CI 53303990259](https://github.com/alititi-jackie/openaa-go/actions/runs/53303990259) 固定版本安装、构建、负例、Chrome 手机/桌面视口回归及真实 Tools/Nav 导航通过；ZIP 用隔离测试索引验证（现有精选记录均未填写 ZIP），不写入正式数据。未完成：整站旧基线路由对照、合并及正式部署复验；不计为已归档。
+当前暂无待处理任务（0项）。GO-004 与并入的 GO-005 已完成验证及正式发布，详细证据见已归档事项和完整功能表 V1.2。
 
 ## 本轮已归档事项（不计入待办）
+
+- **GO-004 地名验证与可复现构建**：验收通过，含 GO-005。[PR #32](https://github.com/alititi-jackie/openaa-go/pull/32)，[PR #33](https://github.com/alititi-jackie/openaa-go/pull/33) 修正线上 Sitemap XML 命名空间解析；首次 53304795117 网页发布成功、该后置校验失败，后续独立校验修复。正式提交 961bce68e4e76960f3672f62ab83f2143b26696e；[PR CI 53303990259](https://github.com/alititi-jackie/openaa-go/actions/runs/53303990259)、[正式部署 53305034358](https://github.com/alititi-jackie/openaa-go/actions/runs/53305034358) 及 [修复 PR CI 53304880032](https://github.com/alititi-jackie/openaa-go/actions/runs/53304880032) 通过。**已测试**：锁定 Node/npm、npm ci、两次构建一致、真实源数据与 109 地名页/96 搜索记录/108 可索引页面对应、异常输入和产物拒绝、Chrome 手机/桌面视口中英拼音/ZIP 测试索引及无结果、详情链接、历史路由/SEO/截图对照、部署后索引/Sitemap 和代表页面。**未实测**：真机、全部地名事实和 ZIP 地理真实性；现有记录无 ZIP，测试使用隔离索引。未修改首页、内容、URL、公共 UI，无数据库迁移。
 
 - **GO-001 公共组件跟版**：已替代：PR #20/#25 接入生成器与更新公共组件，#27–29 更新关于/隐私；不追旧 0.20.1 版本。
 - **GO-002 APP 商店切换搜索链接**：已失效：PR #18 删除 Go 原 nav 内容；apps/index.html、nav/apps.html 明确跳转 Nav 常用 APP，原 Go 商店切换无须修。
 - **GO-003 分享与提示重复实现**：转常规：guides/share.js 已区分 AbortError 并检测复制结果；无具体重复触发证据，不强行改冻结首页/独立栏目。
-- **GO-005 构建依赖可复现**：并入 GO-004：static.yml npm install --no-package-lock 确有可复现性改进空间，和构建校验一起处理，不留重复任务。
+- **GO-005 构建依赖可复现**：并入 GO-004，已验收：固定 Node 22.23.5/npm 10.9.9、package-lock.json 和 npm ci；不留重复任务。
 - **GO-006 开发文档更新及 README**：文档转日常维护：当前已有 Dev 档案及实际 tools/build.mjs、CI 说明，不另为旧108路由估数立项。
 - **GO-007 首页历史规则差异**：取消：首屏冻结区已有站长确定的独立设计，历史按钮差异不是 bug；不自行改首页。
 - **GO-008 公共样式残留与主题适配**：取消：PR #20/#25 已引入公共模板；旧专用样式不能仅凭重名删除，具体视觉缺陷出现再修。

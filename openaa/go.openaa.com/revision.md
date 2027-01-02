@@ -1,10 +1,12 @@
-# Go 导航 · 完整功能表 V1.0
+# Go 搜索 · 完整功能表 V1.1
 
 核查日期：2026-12-12
 仓库：alititi-jackie/openaa-go（main）
 代码基线：c0fb1c9249bb549ece0103a7627bc135d121f8bc
 正式域名：https://go.openaa.com/
 性质：源码核查版，未独立运行构建或浏览器、未逐篇核实内容及外链。
+
+本次补充：2026-12-26（仅关于本站及共享品牌功能，其他功能保留上次核查基线）。
 
 ## 01. 定位与技术架构
 美国华人上网入口、搜索跳转、生活指南、中文地名、旅游攻略及常用导航。无登录、业务数据库或独立后台。GitHub Pages 发布 dist；Node >=22.12，Astro 5.16.6、Cheerio 1.0.0、pinyin-pro 3.26.0、Playwright 1.51.1、TypeScript 5.9.3。首页与导航静态 HTML，指南 Astro，地名旅游数据生成。源码与产物分离，不提交 dist/screens/node_modules/.go-cache。
@@ -25,7 +27,13 @@ Google/Bing/百度/AI（Perplexity）/OpenAA 五引擎，Google 默认；下拉�
 tools/sections.json 唯一栏目登记：Go首页、生活指南、中文地名、旅游攻略、常用导航；关于、反馈、隐私不进入一级导航。普通页 data-go-header/footer 占位，build.mjs 注入共享模板、家族名单、SVG、一级导航、页脚；Astro 通过 Guide.astro/shell.ts 渲染同类外壳。版心560/760/960/1040，oa-layout、主题、安装、悬浮导航、toast；指南/旅游加载条。页脚在柱子层，不能放窄 wrap 内。导航栏目额外加载 subnav.css。
 
 ## 07. 家族组件与版本
-sync-home-ui.mjs 固定 dd3c46cc01e5926abb6b4d2e6a862461d0045594；构建从 GitHub 拉取原资源并本地发布，校验 logo/favicon 字节；同步 sites.json 七站、grid/share SVG、actions、tokens/layout/header/footer/navigation/controls/content/feedback、install、floating-navigation、progress、toast、subnav、主题与404。首页仅替换名单和图标，不改变冻结几何。当前版本尚未跟进最新 0.20.1。主站独立，不将 Go 专用组件擅自上收公共库。
+sync-home-ui.mjs 固定 cf8b88f5d239e1bea18afd741db2f33c71b789d1（0.25.0）；构建从 GitHub 拉取原资源并本地发布，校验 logo/favicon 字节；同步 sites.json 八站、grid/share SVG、actions、tokens/layout/header/footer/navigation/controls/content/feedback、install、floating-navigation、progress、toast、subnav、主题与404。首页仅替换名单和图标，不改变冻结几何。本批升级至 0.25.0。主站独立，不将 Go 专用组件擅自上收公共库。
+
+### 关于本站与 OpenAA 品牌（2026-12-26）
+
+/about/ 区分快速搜索及生活指南、Nav 导航的职责，构建工具注入公共关于 OpenAA 片段并保留本站反馈、免责声明。首页冻结区不改几何布局；页脚改用正确的 Go 搜索称呼。原有跨站导航测试改为等待筛选真正完成，原断言保留。
+
+本批代码：11a4ddc7843764eaa7738f51204eb9c0ac6859f0（[PR #27](https://github.com/alititi-jackie/openaa-go/pull/27)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验原记录为 UI-ABOUT-20261226（2027-01-01 转常规维护，未冒称已实测）；不等同于所有业务功能全面验收。
 
 ## 08. 主题
 共享 theme.css、go-home.css、config.json 转 config.js、theme.js；经典/超简/深夜黑与节日装饰，生产由固定版本配置决定；本站不独立改开关。home-preview.html 构建生成，data-oa-preview 允许模拟主题/日期，noindex，移除 manifest/统计并禁用首页 SW 注册。主题不得改变首页几何，深夜黑不正式启用。
@@ -66,4 +74,4 @@ browser-test.mjs 本地HTTP、阻止外链与SW，320/375/390/430/1280/1440 六�
 ## 20. 待开发与维护
 已将本次发现的具体问题列入 tasks.md，先核对最新源码、按任务验收，不改变冻结区或既有 URL；涉及历史要求冲突先由站长确认。完成后更新最新完整表、原表红字及任务数量。未修改业务代码，未逐项检查线上渲染、真实设备、全部内容与外链。
 
-<div style="color:red">2026-12-26：UI-ABOUT-20261226。/about/ 区分快速搜索及生活指南、Nav 导航的职责，构建工具注入公共关于 OpenAA 片段并保留本站反馈、免责声明。首页冻结区不改几何布局；页脚改用正确的 Go 搜索称呼。原有跨站导航测试改为等待筛选真正完成，原断言保留。 代码 11a4ddc7843764eaa7738f51204eb9c0ac6859f0；正式构建部署及八站 HTML 测试通过；人工视觉复验保留在公共组件任务中。验收记录：https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475</div>
+<div style="color:red">2027-01-02：GO-004 / GO-005，PR #32/#33（961bce68e4e76960f3672f62ab83f2143b26696e）。完善地名源数据、生成后页面与搜索索引/Sitemap 检查、错误拒绝回归、锁定 Node/npm/依赖、正式发布自动验收；PR CI 53303990259 和 53304880032、main 部署 53305034358 均通过。现有界面、内容和 URL 不改；ZIP 仅隔离测试数据，未核实全部真实地名事实、未测真机。无数据库迁移。</div>
