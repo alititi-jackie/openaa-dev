@@ -54,7 +54,8 @@ def main():
                 return match[0]
             count = counts[domain]
             cls = "task-number zero" if count == 0 else "task-number"
-            return match[1] + f'待开发任务：<span class="{cls}">{count}项</span>' + match[3]
+            label = "待处理任务" if home == ROOT / "openaa" / "index.html" else "待开发任务"
+            return match[1] + f'{label}：<span class="{cls}">{count}项</span>' + match[3]
         updated = re.sub(r'(<a\b[^>]*\bdata-task-count="([^"]+)"[^>]*>).*?(</a>)', update_count, original)
         if updated != original:
             if args.check:

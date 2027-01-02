@@ -33,7 +33,7 @@ sync-home-ui.mjs 固定 cf8b88f5d239e1bea18afd741db2f33c71b789d1（0.25.0）；�
 
 /about/ 区分快速搜索及生活指南、Nav 导航的职责，构建工具注入公共关于 OpenAA 片段并保留本站反馈、免责声明。首页冻结区不改几何布局；页脚改用正确的 Go 搜索称呼。原有跨站导航测试改为等待筛选真正完成，原断言保留。
 
-本批代码：11a4ddc7843764eaa7738f51204eb9c0ac6859f0（[PR #27](https://github.com/alititi-jackie/openaa-go/pull/27)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验统一记录在 OpenAA UI 的 UI-ABOUT-20261226；不等同于所有业务功能全面验收。
+本批代码：11a4ddc7843764eaa7738f51204eb9c0ac6859f0（[PR #27](https://github.com/alititi-jackie/openaa-go/pull/27)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验原记录为 UI-ABOUT-20261226（2027-01-01 转常规维护，未冒称已实测）；不等同于所有业务功能全面验收。
 
 ## 08. 主题
 共享 theme.css、go-home.css、config.json 转 config.js、theme.js；经典/超简/深夜黑与节日装饰，生产由固定版本配置决定；本站不独立改开关。home-preview.html 构建生成，data-oa-preview 允许模拟主题/日期，noindex，移除 manifest/统计并禁用首页 SW 注册。主题不得改变首页几何，深夜黑不正式启用。

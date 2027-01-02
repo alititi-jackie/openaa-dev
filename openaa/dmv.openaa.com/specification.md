@@ -64,7 +64,7 @@ StateGuideLayout、StateHero、StatePracticeLinks、RuleSection、各州 Rules/S
 
 /about 统一说明独立八州免费学习、模拟及交通标志、浏览器记录和纽约主站登录版的区别，明确本站非政府部门、正式政策以官方为准；保留 FAQ、结构化数据与纠错链接。Next.js 读取共享中文品牌及八站数据，新增 PR 关于页构建、链接和 sitemap 验证。
 
-本批代码：0e7e5d0ac42d221cb45b9719065f3949f1714fc2（[PR #342](https://github.com/alititi-jackie/openaa-dmv/pull/342)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验统一记录在 OpenAA UI 的 UI-ABOUT-20261226；不等同于所有业务功能全面验收。
+本批代码：0e7e5d0ac42d221cb45b9719065f3949f1714fc2（[PR #342](https://github.com/alititi-jackie/openaa-dmv/pull/342)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验原记录为 UI-ABOUT-20261226（2027-01-01 转常规维护，未冒称已实测）；不等同于所有业务功能全面验收。
 
 ## 18. PWA与缓存
 manifest、安装引导、SW注册；openaa-dmv-v1 预缓存首页、manifest、图标；Next哈希资源及图片cache-first，页面network-first、离线回缓存或首页，其余同源GET stale-while-revalidate；跨域不接管，清理仅旧openaa-dmv缓存。已缓存页面可部分离线，非全站预下载。固定版本和同路径图片可能长期陈旧；其他同源GET离线未命中可能返回undefined。与公共network-only策略不同，保留离线价值须先评估。
