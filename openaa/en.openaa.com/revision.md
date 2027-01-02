@@ -1,4 +1,4 @@
-# EN 英语 · 完整功能表 V1.1
+# EN 英语 · 完整功能表 V1.2
 
 核查日期：2026-12-12
 仓库：alititi-jackie/openaa-en（main）
@@ -6,7 +6,7 @@
 正式域名：https://en.openaa.com/
 性质：源码核查版；未独立运行构建、真实设备测试或逐条审校学习资料。
 
-本次补充：2026-12-26（仅关于本站及共享品牌功能，其他功能保留上次核查基线）。
+本次补充：2027-01-01（纽约；访问统计专项，其他功能保留此前核查基线）。
 
 ## 01. 定位与架构
 面向美国华人的免费生活英语查询与学习网站。Astro 静态生成、GitHub Pages 发布 dist，无登录、业务数据库或后台。package.json 声明 Astro ^7.3.8、sitemap ^3.7.4、TypeScript ^5.6.0、Playwright 1.51.1；CI Node22。实际安装版本以构建为准。
@@ -57,7 +57,7 @@ ui.js 全局事件委托处理 data-share/data-copy/data-fav/data-speak 等；na
 
 /about/ 丰富生活及工作英语、词汇、常用句子、情景与发音学习、免登录和本地学习记录说明，调用公共静态关于片段及八站介绍，保留联系、隐私等入口。
 
-本批代码：92a276d04e91f53384b65f112de52fa58e0c963b（[PR #10](https://github.com/alititi-jackie/openaa-en/pull/10)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验统一记录在 OpenAA UI 的 UI-ABOUT-20261226；不等同于所有业务功能全面验收。
+本批代码：92a276d04e91f53384b65f112de52fa58e0c963b（[PR #10](https://github.com/alititi-jackie/openaa-en/pull/10)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验原记录为 UI-ABOUT-20261226（2027-01-01 转常规维护，未冒称已实测）；不等同于所有业务功能全面验收。
 
 ## 16. PWA
 /favicon/site.webmanifest，BaseLayout 引用安装组件，ui.js 注册 /sw.js。当前缓存名 openaa-en-v1，索引与页面 network-first，静态资源 stale-while-revalidate；仅成功响应入缓存，激活删除其他缓存名。并非完整离线包；缓存未命中离线时页面/索引可能无响应。与公共 network-only 规范存在差异，须评估保留学习离线能力或统一策略，不擅自删除用户功能。
@@ -65,10 +65,14 @@ ui.js 全局事件委托处理 data-share/data-copy/data-fav/data-speak 等；na
 ## 17. SEO
 SeoHead 统一 title/description/canonical/OG/JSON-LD 等，正式域名 en.openaa.com，尾斜杠 always。Astro sitemap 排除404，首页及 phrases lastmod 固定2026-10-28，guides 固定2026-11-27；alias-sitemap.mjs 生成 sitemap.xml。收藏 noindex，其他 noindex 页面是否被 sitemap 排除需检查产物。保留现有URL、百度验证文件、robots 与 canonical；不伪造更新日期。
 
+### 统一流量统计接入（2027-01-01）
+
+BaseLayout.astro 仅加载一次 defer 采集脚本，构建校验首页及隐私等页面。 共用 https://openaa.com/analytics/tracker.js 与 https://openaa.com/api/analytics/page-view，站点 ID en，显式生产域名校验。只采集符合条件的实际前台页面访问，不新增登录、数据库、心跳、轮询或实时连接，不读取输入、查询参数、文件或账号身份。访问统计与隐私说明同步，固定公共文案提交 4b3e63fcea580cd19aa519b025e6a854a591e895，原组件版本不强制升级。各站 PV/UV 在主站后台查看，新接入前历史不回填。[PR #12](https://github.com/alititi-jackie/openaa-en/pull/12) 合并 2c8bfbddec987a8485bada7d0148b33196342fed，[正式 Pages 发布](https://github.com/alititi-jackie/openaa-en/actions/runs/53227471866) 成功；线上首页确认脚本仅加载一次，无采集错误，真实页面访问在主站生产数据库出现记录。 本专项不代表全站业务及手机视觉全部重测。
+
 ## 18. 构建发布
 prebuild copy-assets + sync-openaa-ui；build gen-search + astro build + alias-sitemap；validate 校验必备文件、sitemap索引、title/canonical、内部链接及 href 静态资源，description/404缺失仅警告。GitHub Actions main/PR/手动，Node22 npm install，build/validate，PR 基线 worktree 对比截图并上传，非PR上传 dist、main 部署 Pages。最近三次运行成功，基线 https://github.com/alititi-jackie/openaa-en/actions/runs/48534886440 。未独立复跑；npm check 未见进入 CI，未见锁文件。
 
 ## 19. 维护与验收
 保留所有既有学习内容、URL、本地数据及 EN 专用组件。跟版后验证手机/桌面、搜索、收藏、语音、菜单、分享、安装、SEO、旧缓存更新。新增内容校验 ID、分类、关联、索引与可生成详情的一致性。源码发现的问题列 tasks.md 待讨论，获站长确认再施工；本次未改业务代码。
 
-<div style="color:red">2027-01-01（纽约）：统一流量统计与隐私说明接入；[PR #12](https://github.com/alititi-jackie/openaa-en/pull/12) 合并 2c8bfbddec987a8485bada7d0148b33196342fed，[正式 Pages 发布](https://github.com/alititi-jackie/openaa-en/actions/runs/53227471866) 成功；线上首页确认脚本仅加载一次，无采集错误，真实页面访问在主站生产数据库出现记录。 既有任务及业务规则不变。</div>
+<div style="color:red">2027-01-02：EN-002/003/004（含并入的 EN-005）已实施：统一中英文搜索归一化及异步失效、按朗读结束事件重复和语速同步、复用公共复制/分享/菜单并保护本机收藏与历史、修复 EN 专属离线缓存及未命中反馈，增加索引校验、单元和浏览器回归及上线核验。PR #13 合并 d6fa4ff8afa3c0a34c2c56459656c5a7d8e5159c；PR CI 53309963943、正式部署及线上核验 53310146662 均通过。保留页面布局、学习内容、URL、localStorage 键与格式，无数据库迁移。实体手机 Safari/Android 及实际扬声器发音未人工复验，逐条内容审校不属于本批。旧 v1 缓存在新版激活后清理，需联网重访以建立 v2 缓存。</div>
