@@ -1,4 +1,4 @@
-# OpenAA 主站 · 完整功能表 V1.2
+# OpenAA 主站 · 完整功能表 V1.3
 
 核查日期：2026-12-14（V1.0 为 2026-12-12）
 业务仓库：alititi-jackie/openaa-app
@@ -6,7 +6,7 @@
 正式域名：https://openaa.com/
 性质：源码、路由树、模块说明及 CI 核查版；不是生产验收证明。未逐行审计所有模块，未连接生产数据库或核验 Vercel 当前部署。
 
-本次补充：2026-12-26（仅关于本站及共享品牌功能，其他功能保留上次核查基线）。
+本次补充：2027-01-01（纽约；访问统计专项，其他功能保留此前核查基线）。
 
 ## 01. 定位与架构
 面向美国华人，重点纽约及周边，移动优先生活信息平台。Next.js App Router 16.4.6、React 19.2.6、TypeScript、Tailwind 4、Lucide、Swiper、qrcode（DMV 分享卡）、@mui/x-internal-exceljs-fork（账本 Excel 导入导出）、Supabase Auth/Postgres/RLS/Storage、Vercel；Node 22/npm ci。主站独立组件，不依赖 openaa-ui；其它站可按批准方案复用主站组件。app/(site) 前台、app/admin 后台、app/api HTTP、features 业务查询/动作/映射、components UI、lib 基础设施。四类帖子共享逻辑。
@@ -66,7 +66,7 @@ features/posts、components/posts、components/forms：列表卡片、频道筛�
 /ads/[slug]、/api/ads；后台管理首页及频道广告位、图片外链、跳转、起止时间、启用状态及占位图。/feedback、/contact、/api/support/tickets 支持线索、建议、广告合作咨询及回复管理员；消息中心处理举报、反馈及主动联系。
 
 ## 20. 管理后台与权限
-/admin、/admin/dashboard、/admin/analytics；角色 super_admin/admin/editor/moderator/support。有效 admin_roles + active profile + 数据库 RPC has_admin_module/has_admin_permission；requireAdmin 区分配置缺失、未登录、无权限、授权。管理员授权仅超级管理员；角色默认模块可调整，限制豁免含每日发帖及保留昵称；至少保留一名启用超级管理员是配置规则，实际数据库约束需验收。不得靠邮箱、前端隐藏或 ADMIN_TOKEN 获权。后台模块：用户发布、回收站、新闻、导航、首页、用户、管理员授权、消息、广告、审计。管理员状态端点 /api/admin；Dashboard 显示消息中心待处理计数。
+/admin、/admin/dashboard、/admin/analytics；角色 super_admin/admin/editor/moderator/support。有效 admin_roles + active profile + 数据库 RPC has_admin_module/has_admin_permission；requireAdmin 区分配置缺失、未登录、无权限、授权。管理员授权仅超级管理员；角色默认模块可调整，限制豁免含每日发帖及保留昵称；至少保留一名启用超级管理员是配置规则，实际数据库约束需验收。不得靠邮箱、前端隐藏或 ADMIN_TOKEN 获权。后台模块：用户发布、回收站、新闻、导航、首页、用户、管理员授权、消息、广告、审计。管理员状态端点 /api/admin；Dashboard 显示消息中心待处理计数；访问概览及各站流量中心入口见第23节。
 
 ## 21. 后台内容及用户管理
 /admin/user-posts 审核、通过/拒绝、下架、恢复、删除、联系方式权限；/admin/users 查看资料、联系方式、备注、受限/封禁/恢复；/admin/admins 授权、角色、模块、权限点、停用恢复；/admin/audit-logs 操作追溯。后台公共组件集中 components/admin，具体动作由 features 各模块负责。
@@ -75,7 +75,19 @@ features/posts、components/posts、components/forms：列表卡片、频道筛�
 /admin/recycle-bin，支持 post/news/navigation/ads/reports/feedback/notifications/image-cleanup 八类；帖子及新闻筛选全部、超期、带图片、图片异常，保留期设置、健康检查、孤立收藏提示；帖子恢复先隐藏，永久删除不可恢复，帖子永久删除按钮受超级管理员权限控制。图片清理按来源、搜索、分页、权限及引用保护。保留期代码可调上限 3650 天，具体生产值需查数据库，不能从历史默认值推断。后台菜单回收站露 6 类快捷入口，ads/notifications 仅页内 tab。用户数据不得清库。
 
 ## 23. 浏览量与统一统计
-/admin/analytics 四站 OpenAA/DMV/Tools/Go；America/New_York 今天/昨天/7/30 天，PV、各站浏览器 UV、趋势、Top50、来源主机、设备/浏览器/OS/国家地区；跨站 UV 不是去重人数。tracker.js 仅生产允许域名，路径变化、刷新、bfcache、可见性处理，不收集查询参数、输入、点击文字或 cookies；接收 4KiB、来源/路径/ID 验证、常见 bot 过滤、原子限流、UUID 幂等；统计行不存 IP，限流表使用 IP。地理来自 Vercel 头，未知不推断。内容 PV 由 site_page_views 触发器归因 post/news，防重复；帖子展示 detail/list 默认开启，后台与作者仍显示，失败隐藏公开数字，不影响采集。原 dashboard 仅主站。生产四站接入与迁移状态未核验。
+/admin/analytics 八站 OpenAA、Go、EN、Nav、DMV、Tools、Box、Number；America/New_York 今天/昨天/7/30 天，PV、各站浏览器 UV、趋势、Top50、来源主机、设备/浏览器/OS/国家地区；跨站 UV 不是去重人数。tracker.js 仅生产允许域名，路径变化、刷新、bfcache、可见性处理，不收集查询参数、输入、点击文字或 cookies；接收 4KiB、来源/路径/ID 验证、常见 bot 过滤、原子限流、UUID 幂等；统计行不存 IP，限流表使用 IP。地理来自 Vercel 头，未知不推断。内容 PV 由 site_page_views 触发器归因 post/news，防重复；帖子展示 detail/list 默认开启，后台与作者仍显示，失败隐藏公开数字，不影响采集。Dashboard 仅统计主站前台，不混入七个子站数据。
+
+### 访问概览及用户统计（第一阶段）
+
+十项指标：今日访客、今日浏览、7天访客、5分钟活跃、今日登录、今日活跃、今日新增、7天活跃、30天活跃、总用户数。640px 起五列两行，小屏三列自动换行；蓝色指标可点击，统计说明默认收起。按纽约自然日统计，7/30天含今日。今日登录按 profiles.last_login_at、今日新增按 created_at、总用户按 profiles 统计；活跃注册用户以主站实际前台访问的 user_id 去重，不等于登录次数。“5分钟活跃”仅指最近5分钟有前台页面访问记录，注册账号与未登录访客分别计数；后台停留、已登录但无访问记录均不代表在线。未登录访客按 visitor_id 去重，只展示数量，不列出身份。无实时连接、心跳、自动轮询。
+
+用户名单按需加载，每页20条，展示昵称、登录/注册/最近访问时间及近5分钟活跃状态，刷新展示最新统计和时间，链接现有用户管理；总用户数直达该管理页。只读 SECURITY INVOKER RPC get_dashboard_user_activity 同时要求管理员、users 模块及 view_users 权限；无权限隐藏名单相关数据，匿名执行被拒，名单不返回邮箱/IP；迁移缺失时流量统计仍可用，用户统计明确不可用。保留旧访问记录，不新增表或采集请求。
+
+### 八站统一流量中心
+
+features/analytics/shared.ts 的 ANALYTICS_SITES、tracker 域名、数据库 CHECK/RPC 均使用明确八站白名单；主站 site ID 为 openaa，其余 go/en/nav/dmv/tools/box/number。与四宫格顺序对应，但主站独立维护，无 openaa-ui 运行依赖。点击站点名称筛选并保留日期范围；无采集记录显示“—”，新站自接入起统计，不补造历史。各站 UV 是浏览器去重口径，不是跨站去重人数；新站静态免登录，不采集账号。采集继续一份 SDK 与现有 /api/analytics/page-view、site_page_views、限流表，Nav CSP 仅放行精确脚本和采集地址。资源开销随实际访问量增长，继续观察用量与数据增长；不采用采样、批量、迁移采集或心跳等复杂方案（原 OPENAA-013 本阶段不实施）。新增站须单独批准、核对名单与隐私，再先迁移、发布主站、发布子站、实际验收。
+
+2027-01-01（纽约）：PR #141、#142、#143、#144 均已合并；主站八站统计正式部署提交 c0bc0665d21e85b672fec49be45abb0ebf7f05e0，CI [53226857682](https://github.com/alititi-jackie/openaa-app/actions/runs/53226857682) 及 Vercel 生产部署通过。生产两项迁移 202701010001_dashboard_user_activity.sql、202701010002_extend_family_analytics.sql 已应用。八站汇总查询、站点白名单及匿名 RPC 拒绝已核实；四个新增站真实访问均入库。后台登录态实际界面与手机视觉仍待验收（OPENAA-027）。
 
 ## 24. SEO、PWA 与法律
 主域 openaa.com，canonical/sitemap/JSON-LD（落点：全站 layout、新闻详情、DMV 结构化数据）；/app 为 App 下载页（noindex）；后台及私有页 noindex；robots/sitemap/manifest/sw。about/privacy/terms/community-guidelines/legal consent。安装、更新、离线提示组件存在；public/sw.js 安装 skipWaiting、激活删除该 origin 缓存并 claim、fetch 无缓存实现，不承诺离线。原生商店、支付、订单、会员不属当前实现。
@@ -84,18 +96,18 @@ features/posts、components/posts、components/forms：列表卡片、频道筛�
 
 保留独立 Next.js 组件；scripts/sync-family-sites.mjs 同步固定版本 sites.json 与 about.json 至 data/，/about 读取共同标语及品牌正文、提供八站完整简介和主站核心服务、账户与云端账本说明。保留原联系方式、反馈、SEO 与页面 URL，不引入公共 UI。
 
-本批代码：ee3bae409d3f242458a856a979669aa2bf0b71d0（[PR #135](https://github.com/alititi-jackie/openaa-app/pull/135)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验统一记录在 OpenAA UI 的 UI-ABOUT-20261226；不等同于所有业务功能全面验收。
+本批代码：ee3bae409d3f242458a856a979669aa2bf0b71d0（[PR #135](https://github.com/alititi-jackie/openaa-app/pull/135)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验原记录为 UI-ABOUT-20261226（2027-01-01 转常规维护，未冒称已实测）；不等同于所有业务功能全面验收。
 
 ## 25. 数据库及安全
-supabase/migrations 共 47 个迁移文件，最新为 20261207065000_navigation_arrows；RLS、Storage、服务端受控 service role，app_private 内部函数不公开。生产不可 reset 或重放 baseline/种子。全新建库 001 存在前向外键依赖，隔离测试重排不等于修复。先核对实际迁移、备份、隔离演练、兼容部署、再验收；代码回滚不回滚数据库。环境变量仅记名称与用途，不记录凭据。
+历史基线为 47 个迁移文件；本专项新增 202701010001_dashboard_user_activity.sql、202701010002_extend_family_analytics.sql，生产已应用；不以历史文件数量代表当前实际数量。RLS、Storage、服务端受控 service role，app_private 内部函数不公开。生产不可 reset 或重放 baseline/种子。全新建库 001 存在前向外键依赖，隔离测试重排不等于修复。先核对实际迁移、备份、隔离演练、兼容部署、再验收；代码回滚不回滚数据库。环境变量仅记名称与用途，不记录凭据。
 
 ## 26. 构建与验收
-CI Node22：npm ci、test:permissions、personal-ledger、ledger-workbook、test:content-views、npm audit --omit=dev、lint、typecheck、unit test、audit:admin、build。当前基线 CI 成功：https://github.com/alititi-jackie/openaa-app/actions/runs/48125044124 。CI 用占位 Supabase 配置，不连接生产；analytics-db.mjs 仍未列入 CI。Vercel 当前部署、真实 Auth、Storage、RLS、业务回归未独立核验。
+CI Node22：npm ci、test:permissions、personal-ledger、ledger-workbook、test:content-views、npm audit --omit=dev、lint、typecheck、unit test、audit:admin、build。当前基线 CI 成功：https://github.com/alititi-jackie/openaa-app/actions/runs/48125044124 。CI 用占位 Supabase 配置，不连接生产；本专项已将 analytics-db.mjs 接入 CI（PR #141），覆盖实际迁移、隔离数据库 RLS、聚合、幂等、时区及用户统计权限；PR #144 的 CI 与 Vercel 正式部署通过。实际后台登录 UI 人工验收待完成；其他历史 Auth、Storage、业务回归非本次全面验收范围。
 
 ## 27. 核查问题与任务索引
-核查问题与优化建议统一维护在待开发任务（tasks.md），功能表不再自维护清单。2026-12-14 已立项 OPENAA-001 至 009 并逐项复核，新增 OPENAA-010 至 024（待讨论，含 Vercel 用量四项优先）；技术结构与优化依据见技术架构页（architecture.md）。生产环境验收（Vercel 部署、真实 Auth、Storage、RLS、跨设备同步）仍需授权环境专项进行。
+核查问题与优化建议统一维护在待开发任务（tasks.md），功能表不再自维护清单。2026-12-14 原始审查任务已于 2027-01-01 逐项复核清理，最新有效任务及已归档理由以 tasks.md 为准；技术结构与优化依据见技术架构页（architecture.md）。生产环境验收（Vercel 部署、真实 Auth、Storage、RLS、跨设备同步）仍需授权环境专项进行。
 
 ## 28. 维护与证据索引
 README.md、package.json、.github/workflows/ci.yml、app/(site)/page.tsx、components/layout/Header.tsx、BottomNav.tsx、app/(site)/profile/page.tsx、features/posts/README.md、channelConfig.ts、features/navigation/reorder.ts、20261207065000_navigation_arrows.sql、features/admin/adminModules.ts、lib/permissions/admin.ts、features/admins/adminRoleConfig.ts、app/admin/recycle-bin/page.tsx、app/api/dmv/state/route.ts、features/ledger/model.ts/store.ts、features/analytics/README.md、lib/config/featureFlags.ts、public/sw.js、supabase/README.md。完整路由树已读取，未逐行读取全部组件；细节未核实处保留待专项核查标记。变更后同步最新功能表、原表红字、任务状态。
 
-<div style="color:red">2027-01-01（纽约）：访问概览第一阶段及全站统计：PR #141 用户统计与名单；#142 紧凑布局；#143 更名5分钟活跃；#144 八站统一统计。两项生产迁移与 CI、Vercel 部署、四新站访问入库通过；OPENAA-006 统计数据库测试已纳入 CI，扩围 E2E 仍需核查；OPENAA-013 站长决定维持现有轻量采集，不实施备选降本方案；新增 OPENAA-027 仅保留后台人工验收。2027-01-01（纽约）：PR #141、#142、#143、#144 均已合并；主站八站统计正式部署提交 c0bc0665d21e85b672fec49be45abb0ebf7f05e0，CI [53226857682](https://github.com/alititi-jackie/openaa-app/actions/runs/53226857682) 及 Vercel 生产部署通过。生产两项迁移 202701010001_dashboard_user_activity.sql、202701010002_extend_family_analytics.sql 已应用。八站汇总查询、站点白名单及匿名 RPC 拒绝已核实；四个新增站真实访问均入库。后台登录态实际界面与手机视觉仍待验收（OPENAA-027）。</div>
+<div style="color:red">2027-01-01（纽约）：主站维护专项 [PR #145](https://github.com/alititi-jackie/openaa-app/pull/145)（003/004/007/018）、[PR #146](https://github.com/alititi-jackie/openaa-app/pull/146) 与 [PR #148](https://github.com/alititi-jackie/openaa-app/pull/148)（001、补充排序/分享/图片回归）、[PR #147](https://github.com/alititi-jackie/openaa-app/pull/147)（002）实际合并；main 9e4c599eb38323b3ff3823b2e0472d162423e67d，CI 与 Vercel 成功；生产新增 20270102033235_dmv_atomic_state，仅两个调用者权限函数，无清库或历史种子重放。002、003、007 隔离/自动化验收通过归档；001、004、018、027 保留真实场景验收。访问统计 22:39 只读核对八站均有真实记录；后台浏览器403，未完成实际登录视觉验收。本次更新功能表 V1.4。</div>
