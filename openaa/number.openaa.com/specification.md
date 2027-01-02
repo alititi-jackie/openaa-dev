@@ -1,4 +1,4 @@
-# OpenAA Number 手机靓号 · 完整功能表 V1.1
+# OpenAA Number 手机靓号 · 完整功能表 V1.2
 
 核查日期：2026-12-12
 仓库：alititi-jackie/openaa-number（main）
@@ -6,7 +6,7 @@
 正式域名：https://number.openaa.com/
 性质：源码核查版，未独立构建或生产浏览器验收。
 
-本次补充：2026-12-26（仅关于本站及共享品牌功能，其他功能保留上次核查基线）。
+本次补充：2027-01-01（纽约；访问统计专项，其他功能保留此前核查基线）。
 
 ## 01. 定位
 面向美国华人展示美国手机靓号，重点纽约三连号、四连号及全美精品好记号；网页仅部分库存，实际可售与价格以咨询确认为准。不提供在线订单、支付或自动转网系统。
@@ -61,6 +61,10 @@ manifest及公共安装交互；本站install.js注册sw.js。导航网络优先
 
 ## 16. 安全与隐私
 公开展示号码及价格是业务设计；无在线支付、客户账号、转网凭证存储。咨询通过外部联系方式。购买规则与隐私页需定期复核，不公开供应商内部资料；构建检查禁止旧域名及指定内部来源名。原始HTML为受信仓库内容，新增外部内容需审查。
+
+### 统一流量统计接入（2027-01-01）
+
+Astro BaseLayout 统一单次 defer 加载脚本，静态页面构建校验；不采集咨询内容、手机号搜索输入或用户资料。 共用 https://openaa.com/analytics/tracker.js 与 https://openaa.com/api/analytics/page-view，站点 ID number，显式生产域名校验。只采集符合条件的实际前台页面访问，不新增登录、数据库、心跳、轮询或实时连接，不读取输入、查询参数、文件或账号身份。访问统计与隐私说明同步，固定公共文案提交 4b3e63fcea580cd19aa519b025e6a854a591e895，原组件版本不强制升级。各站 PV/UV 在主站后台查看，新接入前历史不回填。[PR #16](https://github.com/alititi-jackie/openaa-number/pull/16) 合并 6edbad5183a2f2cdf5cd99acd5f4a78d9d236053，[正式 Pages 发布](https://github.com/alititi-jackie/openaa-number/actions/runs/53227458503) 成功；线上首页确认脚本仅加载一次，无采集错误，真实页面访问在主站生产数据库出现记录。 本专项不代表全站业务及手机视觉全部重测。
 
 ## 17. 构建及部署
 npm install、prebuild同步固定UI、astro build、alias-sitemap、validate。validate检查68页（不含404）、sitemap 68 URL、CNAME、robots、title、canonical、图片alt、内部链接、静态资源、号码总数及分组数量；description过短仅警告。PR构建base并运行Chromium截图门禁，保存截图；main直接push不运行PR渲染门禁。Pages artifact按run_attempt命名，main部署。最近三次Actions成功，基线 https://github.com/alititi-jackie/openaa-number/actions/runs/48416002613 。尚未独立运行测试或确认线上当前提交。

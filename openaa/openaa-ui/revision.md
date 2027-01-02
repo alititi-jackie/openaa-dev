@@ -1,8 +1,8 @@
 # OpenAA UI · 公共组件库完整功能表
 
-档案版本：V1.4
+档案版本：V1.5
 核查日期：2026-12-15
-实际组件版本：0.26.0（VERSION）
+实际组件版本：0.26.1（VERSION）
 仓库：alititi-jackie/openaa-ui，main
 其他功能核查基线：ec537329ffa7e6b7e（0.23.1）；本批关于功能提交：cf8b88f5d239e1bea18afd741db2f33c71b789d1（0.25.0）
 预览站：https://ui.openaa.com/
@@ -10,9 +10,16 @@
 
 本次补充：2026-12-26（仅关于本站及共享品牌功能，其他功能保留上次核查基线）。
 
+## 最高优先级：主站独立开发、子站统一开发（2026-12-26 站长确认）
+
+- **OpenAA 主站（openaa.com / openaa-app）是独立项目，不属于 openaa-ui 的统一开发、同步、批量修改或发布范围。** 主站独立维护 UI、页面结构、导航、用户账号、登录、数据库、后台、业务功能与反馈。任何子站公共组件、样式、模板、SEO、PWA 或文案更新均不得自动改动主站仓库、后台数据或触发主站部署。
+- **默认统一开发范围是七个子站：** Go、EN、Nav、DMV、Tools、Box、Number。共用部分由 openaa-ui 维护，按各站接入范围、固定版本和已批准例外逐站同步；各站专用业务及数据继续独立。Go 首页冻结区、Box 自有全宽布局等既定例外保留。Domains 仍按已有单独跟版约定处理，不擅自加入七站批量任务。
+- **八站家族链接/品牌名单等于展示范围，不等于开发或发布范围。** 主站可作为视觉与品牌参考；历史上经站长明确授权的主站品牌、名单、关于与隐私文案数据同步属于单独任务，不构成以后自动修改主站的授权。涉及主站须由站长明确要求，单独核查、开发、测试和部署；不得以“全系”“统一”“跟版”等措辞隐含主站授权。
+- **反馈：主站始终使用 https://openaa.com/feedback；七个子站使用 https://go.openaa.com/feedback/?site=<id>。** 不将主站反馈、账号、后台或业务数据迁入 Go。与本条冲突的历史规范以本条为准。
+
 ## 01. 定位与范围
 
-静态 CSS、原生 JavaScript、SVG、品牌资源、HTML 模板及主题配置的共享设计系统；无业务数据库、用户权限或独立业务后台。各业务站本地固定提交同步，禁止运行时跨站加载公共 CSS。新增公共资源须站长批准；单站专用组件留本站。主站不使用本库，独立维护，只作为部分视觉基准及家族链接。Go 内页、EN、DMV、Tools、Number、Domains 六站采用公共框架；Box 部分接入 tokens、页首、返回顶部，保留全宽及自有页脚，不要求对齐公共页首。Go 根首页保留独立几何布局，复用品牌、名单、行为与主题。Domains 仍跟版，但不列入菜单或页脚八站名单。Nav 采用公共框架并已用生成器原型验证方案 B。共享库发布不等于各站发布。
+静态 CSS、原生 JavaScript、SVG、品牌资源、HTML 模板及主题配置的共享设计系统；无业务数据库、用户权限或独立业务后台。各业务站本地固定提交同步，禁止运行时跨站加载公共 CSS。新增公共资源须站长批准；单站专用组件留本站。主站不属于本库统一开发、同步或发布范围，独立维护，仅作为视觉基准、家族链接以及明确单独批准的数据参考。Go 内页、EN、DMV、Tools、Number、Domains 六站采用公共框架；Box 部分接入 tokens、页首、返回顶部，保留全宽及自有页脚，不要求对齐公共页首。Go 根首页保留独立几何布局，复用品牌、名单、行为与主题。Domains 仍跟版，但不列入菜单或页脚八站名单。Nav 采用公共框架并已用生成器原型验证方案 B。共享库发布不等于各站发布。
 
 ## 02. 家族名单
 
@@ -38,7 +45,7 @@ header.css、templates/header.html。oa-header 吸顶 top 0、z-index 100；oa-h
 
 ## 06. 公共页脚
 
-footer.css、templates/footer.html、shell.mjs renderFooter：三行完整规定并由生成器输出。第一行定死四项、无插槽（2026-12-15 站长定）：关于本站 /about/、隐私政策 /privacy/、联系与反馈 https://go.openaa.com/feedback/?site=<siteId>（指定指向 go 站）、添加到桌面按钮（data-install）；EN 页脚「我的收藏」接入时删除。第二行家族行按 sites.json 生成，当前站 aria-current。第三行「© 年 OpenAA · 站名 · 标语」，年份构建时 UTC。顶部间距 48px，内边距 24px 16px 28px，链接 14px、版权 12px。DMV 专属介绍及州列表保留在公共页脚之前。Box 自有页脚例外，但名单数据与反馈 site 参数须跟版修正。
+footer.css、templates/footer.html、shell.mjs renderFooter：三行完整规定并由生成器输出。第一行定死四项、无插槽（2026-12-15 站长定）：关于本站 /about/、隐私政策 /privacy/、子站联系与反馈 https://go.openaa.com/feedback/?site=<siteId>（主站例外，继续使用 https://openaa.com/feedback）、添加到桌面按钮（data-install）；EN 页脚「我的收藏」接入时删除。第二行家族行按 sites.json 生成，当前站 aria-current。第三行「© 年 OpenAA · 站名 · 标语」，年份构建时 UTC。顶部间距 48px，内边距 24px 16px 28px，链接 14px、版权 12px。DMV 专属介绍及州列表保留在公共页脚之前。Box 自有页脚例外，但名单数据与反馈 site 参数须跟版修正。
 
 ## 07. 菜单、复制与分享行为
 
@@ -112,6 +119,8 @@ VERSION、README.md、AGENTS.md、sites.json；tokens.css、layout.css、header.
 
 privacy.json 按站点选择适用条款，统一更新时间、数据管理、第三方服务、信息保护、反馈及政策更新说明。UI 0.26.0 提供 getPrivacyContent(siteId,locale,options) 与 renderPrivacyContent，返回正文而不改变既有布局。Box 中英文同步；主站仅消费固定版本的数据。四站（主站、Go、DMV、Tools）实际存在访问统计，另四站不新增统计；主站统计客户端仅传来源 origin（不含路径和查询参数），原有服务器安全日志与账号数据不改变。Nav 保留搜索网址及定位权限的实际说明。发布与手机电脑验收分别记录，不以构建通过代替正式验收。
 
-<div style="color:red">2026-12-26：主站反馈例外。站长确认原主站 /feedback 不走 Go 反馈。公共组件 0.26.1 和主站隐私页分别修正，七个子站保持现有入口，未改反馈表单、记录和后台处理。相关 PR：openaa-ui #9、openaa-app #137。正式验收见隐私政策检查。</div>
+## 25. 主站反馈入口例外（2026-12-26）
 
-<div style="color:red">2026-12-26：站长再次明确主站独立开发，七个子站统一开发为最高优先级固定规范。此为规范澄清，不改变业务功能、公共组件版本、部署或待办数量。</div>
+站长确认：OpenAA 主站所有反馈及隐私请求使用原主站 /feedback 页面，保持原反馈表单与处理流程；不得跳转至 Go 反馈页或使用 site=main。Go、EN、Nav、DMV、Tools、Box、Number 等子站继续使用 Go 的 /feedback/?site=<id>。公共 UI 0.26.1 的 getFeedbackUrl、隐私渲染和页脚生成器均遵守这项规则；其他子站输出不变，无须为这次例外单独升级发布。主站保留独立架构。
+
+<div style="color:red">2027-01-01（纽约）：八站统计范围及隐私规范已更新；PR #12 合并，公共组件版本与样式不变。四新增站部署和实际入库通过；主站仍独立，旧视觉复验任务不关闭。</div>

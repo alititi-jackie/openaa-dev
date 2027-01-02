@@ -1,10 +1,12 @@
-# OpenAA Number 手机靓号 · 完整功能表 V1.0
+# OpenAA Number 手机靓号 · 完整功能表 V1.1
 
 核查日期：2026-12-12
 仓库：alititi-jackie/openaa-number（main）
 代码基线：c5fdebc909f4af43e94557aba9ca2a2aefc408bd
 正式域名：https://number.openaa.com/
 性质：源码核查版，未独立构建或生产浏览器验收。
+
+本次补充：2026-12-26（仅关于本站及共享品牌功能，其他功能保留上次核查基线）。
 
 ## 01. 定位
 面向美国华人展示美国手机靓号，重点纽约三连号、四连号及全美精品好记号；网页仅部分库存，实际可售与价格以咨询确认为准。不提供在线订单、支付或自动转网系统。
@@ -39,8 +41,14 @@ NumberCard.astro统一格式，去非数字及11位前导1，十位格式(区号
 ## 11. 内容与指南
 src/data/guides.json注册62篇；src/content/guides/*.html原始正文，guide-dates.json发布日期/更新日期，guide-faq.json FAQ。动态静态路径/guides/[slug]/；指南目录、各州及DC、纽约区号、价格、转网、购买、号码类型、商业号码等。GuideLayout统一文章宽度、搜索、页首及页脚，enhanceBody补lead/crumbs及日期。正文缺失时当前回退空字符串，日期缺失可能构建报错；应建立完整性校验。另有about、privacy、purchase-guide、purchase-notice及指南目录，首页共68个正常页面，独立404。
 
+### 关于本站与 OpenAA 品牌（2026-12-26）
+
+/about/ 完善美国手机靓号、区号与号型、选号咨询及购买转网步骤，明确报价库存须确认、无在线支付及自动转网；保持电话微信和网站反馈区分，Astro 构建时复用公共品牌片段、完整八站简介。
+
+本批代码：cdc0bfc452e9629c94fd27b534c3fd1d18613e3d（[PR #12](https://github.com/alititi-jackie/openaa-number/pull/12)）。固定共享源：OpenAA UI 0.25.0（cf8b88f5d239e1bea18afd741db2f33c71b789d1）。PR 与正式部署检查通过； [八站正式页面 HTTP 验收](https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475) 通过：新版品牌文案、正文完整八站链接、无新窗口 target。人工视觉复验统一记录在 OpenAA UI 的 UI-ABOUT-20261226；不等同于所有业务功能全面验收。
+
 ## 12. 公共组件
-固定openaa-ui提交7fba4484dbc71f25091b64096803eb71720e1990（0.20.0），构建同步tokens、layout、header/footer、导航、控件、文章、反馈、主题、toast、安装、浮动导航、进度、品牌资产及七站名单。Header.astro左品牌右四方格/分享，Number当前项；二级导航全部号码、三连号、四连号、精品号、联系、购买须知、选号指南。首页ResizeObserver测量吸顶高度，搜索时搜索及结果区紧接导航；IntersectionObserver更新分类高亮。BaseLayout同时加载旧ui.js和公共actions.js，需核查重复事件；保留号码业务交互独立。
+固定openaa-ui提交cf8b88f5d239e1bea18afd741db2f33c71b789d1（0.25.0），构建同步tokens、layout、header/footer、导航、控件、文章、反馈、主题、toast、安装、浮动导航、进度、品牌资产及八站名单。Header.astro左品牌右四方格/分享，Number当前项；二级导航全部号码、三连号、四连号、精品号、联系、购买须知、选号指南。首页ResizeObserver测量吸顶高度，搜索时搜索及结果区紧接导航；IntersectionObserver更新分类高亮。BaseLayout同时加载旧ui.js和公共actions.js，需核查重复事件；保留号码业务交互独立。
 
 ## 13. 样式与响应式
 home.css含旧全局reset、app-shell宽度560/760/960/1040及后续1040覆盖、背景/阴影/页脚重复规则；chrome.css/site.css及公共样式共同生效。不得仅按文本判断最终视觉，需截图与实际计算样式验证。清理时保持用户确认的卡片外观、号码大小、角标、价格、吸顶无间隙及移动端操作。
@@ -60,4 +68,4 @@ npm install、prebuild同步固定UI、astro build、alias-sitemap、validate。
 ## 18. 维护要求
 README当前为空。建议补充号码字段、增删改、售出、降价、日期、指南维护、构建验收、回滚及公共组件升级。任何业务规则修改先经站长批准，保留原URL、既有卡片及购买流程。待开发建议见tasks.md。
 
-<div style="color:red">2026-12-26：UI-ABOUT-20261226。/about/ 完善美国手机靓号、区号与号型、选号咨询及购买转网步骤，明确报价库存须确认、无在线支付及自动转网；保持电话微信和网站反馈区分，Astro 构建时复用公共品牌片段、完整八站简介。 代码 cdc0bfc452e9629c94fd27b534c3fd1d18613e3d；正式构建部署及八站 HTML 测试通过；人工视觉复验保留在公共组件任务中。验收记录：https://github.com/alititi-jackie/openaa-dev/actions/runs/51991041475</div>
+<div style="color:red">2027-01-01（纽约）：统一流量统计与隐私说明接入；[PR #16](https://github.com/alititi-jackie/openaa-number/pull/16) 合并 6edbad5183a2f2cdf5cd99acd5f4a78d9d236053，[正式 Pages 发布](https://github.com/alititi-jackie/openaa-number/actions/runs/53227458503) 成功；线上首页确认脚本仅加载一次，无采集错误，真实页面访问在主站生产数据库出现记录。 既有任务及业务规则不变。</div>
